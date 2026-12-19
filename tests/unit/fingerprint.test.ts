@@ -2,12 +2,14 @@ import { describe, expect, it } from 'vitest';
 import { htmlToText, RUN, shingleHashes, words } from '../../scripts/lib/fingerprint';
 
 describe('fingerprint', () => {
-  it('reads the visible text of HTML, entities decoded, invalid ones kept', () => {
+  it('reads the visible text of HTML as a browser does, invalid references included', () => {
     const text = htmlToText('<p>Caf&eacute; <b>cr&#232;me</b>&nbsp;&amp; th&#xE9;</p><script>x()</script>');
     expect(text).toContain('crème');
     expect(text).toContain('& thé');
     expect(text).not.toContain('x()');
-    expect(htmlToText('&#1114112; &#xD800; &#0;')).toBe('&#1114112; &#xD800; &#0;');
+    // Out-of-range, surrogate and null references become U+FFFD, as in a browser, without throwing.
+    expect(htmlToText('&#1114112; &#xD800; &#0;')).toBe('\uFFFD \uFFFD \uFFFD');
+    expect(htmlToText('<p>a</p><script>b</script >c')).not.toContain('b');
   });
 
   it('normalizes words: case and punctuation do not matter', () => {

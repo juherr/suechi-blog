@@ -4,25 +4,29 @@
 // scripts/fingerprint-protected.mjs (run where the private posts are) and
 // scripts/check-site.mjs (run on dist/), so both normalize the same way.
 import { createHash } from 'node:crypto';
+import { parseFragment, type DefaultTreeAdapterMap } from 'parse5';
 
 /** Words in a run. Short enough to catch a copied sentence, long enough to be distinctive. */
 export const RUN = 8;
 /** Hex characters kept from each hash (64 bits): enough to avoid chance matches. */
 const HEX = 16;
 
-const NAMED: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
+type Node = DefaultTreeAdapterMap['node'];
 
-const codePoint = (n: number, raw: string) =>
-  Number.isInteger(n) && n > 0 && n <= 0x10ffff && (n < 0xd800 || n > 0xdfff) ? String.fromCodePoint(n) : raw;
-
-/** Visible text of an HTML or Markdown fragment. Unknown or invalid entities are kept as they are. */
+/**
+ * Visible text of an HTML or Markdown fragment, parsed as a browser would
+ * (parse5): text nodes only, outside <script>, <style> and <template>. This is
+ * text extraction for fingerprints, never HTML sanitizing.
+ */
 export function htmlToText(html: string): string {
-  return html
-    .replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, ' ')
-    .replace(/<[^>]*>/g, ' ')
-    .replace(/&#(\d+);/g, (raw, n: string) => codePoint(Number(n), raw))
-    .replace(/&#x([\da-f]+);/gi, (raw, n: string) => codePoint(parseInt(n, 16), raw))
-    .replace(/&([a-z]+);/gi, (raw, name: string) => NAMED[name.toLowerCase()] ?? raw);
+  const parts: string[] = [];
+  const walk = (node: Node) => {
+    if (node.nodeName === '#text' && 'value' in node) parts.push(node.value);
+    if ('tagName' in node && ['script', 'style', 'template'].includes(node.tagName)) return;
+    if ('childNodes' in node) node.childNodes.forEach(walk);
+  };
+  walk(parseFragment(html));
+  return parts.join(' ');
 }
 
 /** Lower-case words, accents kept, punctuation dropped. */
