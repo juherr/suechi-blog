@@ -1,0 +1,10 @@
+# Tool versions for local work and CI (`mise install`). CI installs the
+# same versions with jdx/mise-action, so local and CI commands match.
+[tools]
+# Node.js Active LTS, as the standard requires. npm ships with it.
+node = "26.15.1"
+npm = "11.21.3"
+# Workflow, secret and dependency checks (CI job "repository").
+actionlint = "1.7.12"
+zizmor = "1.33.1"
+gitleaks = "8.30.1"
