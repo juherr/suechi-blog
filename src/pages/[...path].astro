@@ -180,12 +180,18 @@ export const getStaticPaths = (async () => {
     Day: 'archives',
   };
   const named = [
-    ...posts.map((entry) => ({ title: entry.data.title, qualifier: longDate(postDay(entry)), rank: 0 })),
-    ...pages.map((entry) => ({ title: entry.data.title, qualifier: 'page', rank: 0 })),
+    ...posts.map((entry) => ({
+      title: entry.data.title,
+      qualifier: longDate(postDay(entry)),
+      rank: 0,
+      id: entry.data.permalink,
+    })),
+    ...pages.map((entry) => ({ title: entry.data.title, qualifier: 'page', rank: 0, id: entry.data.permalink })),
     ...listed.map((archive) => ({
       title: archive.title,
       qualifier: kinds[archive.heading.label] ?? 'archives',
       rank: 1,
+      id: archive.base,
     })),
   ];
   const titles = uniqueTitles(
@@ -193,6 +199,7 @@ export const getStaticPaths = (async () => {
     (item) => item.title,
     (item) => item.qualifier,
     (item) => item.rank,
+    (item) => item.id,
   );
   const postTitles = titles.slice(0, posts.length);
   const pageTitles = titles.slice(posts.length, posts.length + pages.length);
