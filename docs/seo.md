@@ -12,6 +12,7 @@ build : ce texte explique les choix, il ne les remplace pas.
 | `astro.config.mjs`                      | `SITE_ENV`, filtre du sitemap, polices                    |
 | `scripts/check-seo.mjs` (`test:seo`)    | contrôle du site construit                                |
 | `lighthouserc.json` (`test:lighthouse`) | budgets de performance                                    |
+| `.github/workflows/live-check.yml`      | mesure informative du site déployé                        |
 
 ## Préproduction et production : `SITE_ENV`
 
@@ -32,7 +33,23 @@ blog), chaque build dépend de la variable `SITE_ENV` :
   peut au contraire apparaître dans Google, sans description.
 - Les liens canoniques, le sitemap et le flux RSS pointent toujours vers
   `https://blog.sue-chi.fr` : la préproduction annonce elle-même que la page
-  de référence est l'ancienne adresse.
+  de référence est l'ancienne adresse. Cette origine est écrite une seule
+  fois, `SITE_ORIGIN` dans `src/lib/seo.ts` (utilisée par `astro.config.mjs`
+  et `test:seo`) ; `test:seo` la compare à un nom d'hôte attendu écrit à part,
+  pour qu'une faute de frappe ne passe pas.
+- Le sitemap n'est **annoncé** qu'en production : ni ligne `Sitemap:` dans
+  `robots.txt`, ni `<link rel="sitemap">` dans les pages d'un build de
+  préproduction. Le fichier `sitemap-index.xml` est quand même construit,
+  pour que `test:seo` vérifie son contenu dans les deux modes ; sans annonce
+  et avec `noindex` partout, il ne fait rien indexer.
+- Le flux RSS (`/rss.xml`, et sa copie `/feed/`) est du XML : il ne peut pas
+  porter de balise `noindex` et n'est pas couvert par le contrôle des pages
+  HTML. Ses liens pointent vers `blog.sue-chi.fr`, jamais vers la
+  préproduction.
+- `SITE_ENV` dit comment le build a été fait, pas quel nom d'hôte le sert.
+  Une préproduction encore joignable après la bascule servirait donc des
+  pages indexables : la procédure de bascule (plus bas) fait disparaître
+  `nouveau.sue-chi.fr` et le vérifie.
 - En CI, le job « quality » (dont le site est publié) construit avec
   `SITE_ENV = ${{ vars.SITE_ENV || 'preproduction' }}`. Le job « lighthouse »
   construit en `production` pour mesurer le site tel que Google le verra ;
@@ -42,33 +59,37 @@ En local : `npm run build` donne la préproduction,
 `SITE_ENV=production npm run build` la production. `npm run test:seo` lit la
 même variable : lancer les deux commandes avec la même valeur.
 
-## Politique d'indexation (à valider par Julien)
+## Politique d'indexation
 
-Principe : garder dans l'index tout ce que l'ancien blog pouvait y avoir
-d'utile, et ne retirer que les pages qui recopient d'autres pages ou qui n'ont
-pas de contenu propre. Toutes les pages restent accessibles et leurs liens
-suivis (`follow`).
+Décision (revue de Julien sur la PR #11) : **garder la politique de
+WordPress** tant qu'aucune donnée ne justifie d'en changer. WordPress (sans
+extension SEO, seulement Jetpack) laissait indexer toutes ses archives et
+n'excluait que ses résultats de recherche ; la migration fidèle (avant cette
+PR) n'avait aucune balise robots. Toutes les pages restent accessibles et
+leurs liens suivis (`follow`).
 
-| Pages                                                   | Indexées | Pourquoi                                                                    |
-| ------------------------------------------------------- | -------- | --------------------------------------------------------------------------- |
-| Articles (354) et pages (3)                             | oui      | le contenu du blog                                                          |
-| Accueil et `/page/N/`                                   | oui      | chaque page a sa propre liste et son canonical vers elle-même               |
-| Catégories, étiquettes et leurs pages `/page/N/`        | oui      | points d'entrée par thème (Kenya, Australie…), comme sur WordPress          |
-| Projet photo 2012, 2013, 2014                           | oui      | entrées du menu                                                             |
-| Archives par date `/2013/`, `/2013/04/`, `/2013/04/14/` | non      | les mêmes articles que l'accueil, triés par date ; plus de 300 pages minces |
-| Archive de l'auteur `/author/sue/`                      | non      | une seule autrice : copie exacte de l'accueil                               |
-| Recherche `/search/`                                    | non      | résultats construits dans le navigateur, page vide pour un robot            |
-| Page 404, copie du flux à `/feed/`                      | non      | pas des pages de contenu                                                    |
+| Pages                                                   | Indexées | Pourquoi                                                           |
+| ------------------------------------------------------- | -------- | ------------------------------------------------------------------ |
+| Articles (354) et pages (3)                             | oui      | le contenu du blog                                                 |
+| Accueil et `/page/N/`                                   | oui      | chaque page a sa propre liste et son canonical vers elle-même      |
+| Catégories, étiquettes et leurs pages `/page/N/`        | oui      | points d'entrée par thème (Kenya, Australie…), comme sur WordPress |
+| Projet photo 2012, 2013, 2014                           | oui      | entrées du menu                                                    |
+| Archives par date `/2013/`, `/2013/04/`, `/2013/04/14/` | oui      | indexées sur WordPress ; à revoir avec les données (ci-dessous)    |
+| Archive de l'auteur `/author/sue/`                      | oui      | indexée sur WordPress ; à revoir avec les données                  |
+| Recherche `/search/`                                    | non      | WordPress l'excluait aussi ; page vide pour un robot               |
+| Page 404, copie du flux à `/feed/`                      | non      | pas des pages de contenu                                           |
 
-Résultat : 754 pages indexables sur 1 173, toutes dans le sitemap. Points à
-trancher :
+Résultat : 1 171 pages indexables sur 1 173, toutes dans le sitemap.
 
-- **Étiquettes à un seul article** : beaucoup des 366 étiquettes n'ont qu'un
-  article ; elles restent indexées pour ne rien retirer de ce que WordPress
-  exposait. Les passer en `noindex` est possible (règle dans `src/lib/seo.ts`),
-  à décider avec les chiffres de la Search Console après la bascule.
-- **Archives par date** : si la Search Console montre qu'elles apportaient
-  des visites sur l'ancien blog, retirer la première règle de `NOT_INDEXED`.
+**Élagage éventuel, plus tard et à part.** Les archives par date, l'archive
+de l'auteur et les étiquettes à un seul article recopient d'autres pages.
+Les retirer de l'index est un changement de référencement, pas un nettoyage
+technique : il ne se fera qu'avec des preuves, dans une PR séparée. Avant la
+bascule, exporter de la Search Console de l'ancien blog (Performances >
+Pages, 16 mois) les pages d'atterrissage avec leurs clics et impressions.
+Une famille de pages qui n'apporte aucune visite pourra alors passer en
+`noindex, follow` (règle `NOT_INDEXED` de `src/lib/seo.ts`), en suivant
+l'effet sur 28 jours.
 
 ## Titres et descriptions
 
@@ -114,10 +135,16 @@ trancher :
 
 Sur `dist/`, pour le `SITE_ENV` du build : la balise robots de chaque page
 suit la politique ; un seul titre et une seule description, uniques ; un
-canonical vers la page elle-même ; `og:url` = canonical, `og:image` absolue
-et présente dans le build ; JSON-LD valide (un `BlogPosting` par article) ; le
-sitemap liste exactement les pages indexables, chacune une fois ;
-`robots.txt` correspond à l'environnement ; chaque article du flux RSS est une
+canonical vers la page elle-même ; `og:url` = canonical, `og:description` =
+description, `og:image` absolue et présente dans le build ; JSON-LD valide,
+avec un objet `Blog` sur l'accueil (nom, adresse, autrice) et exactement un
+`BlogPosting` complet par article (titre, dates ISO 8601 dont la
+modification n'est pas antérieure à la publication, `url` et
+`mainEntityOfPage` = canonical, autrice, rattachement au `Blog`) ; le sitemap
+liste exactement les pages indexables, chacune une fois ; il n'est annoncé
+(`robots.txt` et `<link rel="sitemap">`) qu'en production ;
+`robots.txt` correspond à l'environnement ; l'origine du site est bien
+`https://blog.sue-chi.fr` ; chaque article du flux RSS est une
 page indexable ; `/feed/` est identique à `/rss.xml`. Le contrôle tourne dans
 `npm run verify` et dans les jobs CI « quality » (préproduction) et
 « lighthouse » (production).
@@ -159,6 +186,17 @@ recherche), puis par page un LCP, un CLS et un poids maximum, fixés à environ
 artefacts du job (7 jours) : rien n'est envoyé sur un serveur Lighthouse
 public. En local : `npm run build && npm run test:lighthouse` (Chrome ou
 Chromium requis, `CHROME_PATH` pour en désigner un).
+
+Ces budgets sont une mesure de laboratoire, reproductible : les services
+tiers (Gravatar, Giscus, GoatCounter) y sont bloqués. Le workflow
+**Live check** (`.github/workflows/live-check.yml`, `lighthouserc.live.json`)
+mesure en plus le site déployé, services compris, chaque lundi et à la
+demande (Actions > Live check > Run workflow, avec l'adresse à mesurer). Il
+n'émet que des avertissements et ne bloque ni merge ni déploiement : il sert
+à confirmer les gains annoncés une fois en ligne. Le chargement différé de
+Giscus se vérifie en plus à la main après chaque déploiement qui le touche :
+ouvrir un article, constater qu'aucune requête vers giscus.app ne part avant
+l'ouverture des commentaires, puis que le fil s'affiche.
 
 Dette connue, mesurée mais pas corrigée ici : le CLS de la recherche (0,22,
 les résultats s'insèrent au-dessus du message d'état) et de l'article « Bleu »
@@ -260,11 +298,22 @@ fait.
 4. Settings > Pages > Custom domain : `blog.sue-chi.fr`, puis cocher
    « Enforce HTTPS » dès que le certificat est émis.
 5. Chez l'hébergeur DNS : `blog.sue-chi.fr` en CNAME vers `juherr.github.io`.
-   GitHub Pages ne sert qu'un domaine par site : `nouveau.sue-chi.fr`
-   afficherait une erreur 404, supprimer son enregistrement DNS.
-6. Contrôler en ligne : `https://blog.sue-chi.fr/robots.txt` contient la ligne
-   `Sitemap:`, une page d'article n'a plus de `<meta name="robots">`, une
-   archive par date a `noindex, follow`.
+   GitHub Pages ne sert qu'un domaine personnalisé par site : une fois le
+   domaine changé, `nouveau.sue-chi.fr` ne sert plus le blog. Supprimer son
+   enregistrement DNS (ou, s'il passe par Cloudflare, le rediriger en 301 vers
+   `https://blog.sue-chi.fr`, chemin conservé). Ne jamais le faire servir par
+   une autre copie du site.
+6. Contrôler en ligne, sur le domaine final (pas sur `dist/`) :
+   `https://blog.sue-chi.fr/robots.txt` contient la ligne `Sitemap:` ; une
+   page d'article n'a pas de `<meta name="robots">`, son canonical et son
+   `og:url` sont sur `https://blog.sue-chi.fr` ; `/search/` a
+   `noindex, follow` ; `/rss.xml` répond 200 et ses liens sont sur
+   `blog.sue-chi.fr`.
+7. Contrôler que la préproduction a disparu :
+   `curl -sI https://nouveau.sue-chi.fr/` doit répondre une erreur (nom
+   inconnu, ou 404 de GitHub Pages) ou une 301 vers `https://blog.sue-chi.fr/`,
+   jamais 200 avec une page du blog. Refaire ce contrôle une semaine après
+   (caches DNS).
 
 Les adresses des articles, pages, catégories et étiquettes sont celles de
 WordPress : aucune redirection n'est nécessaire. Les anciennes adresses
@@ -282,17 +331,16 @@ courts.
    garder : son historique sert de point de comparaison.
 2. **Sitemap** : Indexation > Sitemaps, soumettre
    `https://blog.sue-chi.fr/sitemap-index.xml`, puis vérifier « Réussite » et
-   le nombre d'URL découvertes (754 aujourd'hui).
+   le nombre d'URL découvertes (1 171 aujourd'hui).
 3. **Inspection d'URL** : inspecter l'accueil, un article, une étiquette et
-   une archive par date. Attendu : les trois premiers « indexables », canonical
-   choisi par Google = canonical déclaré ; l'archive « exclue par la balise
-   noindex ». Demander l'indexation de l'accueil et de quelques articles
+   une archive par date. Attendu : les quatre « indexables », canonical
+   choisi par Google = canonical déclaré. Demander l'indexation de l'accueil et de quelques articles
    importants.
 4. **Pages (indexation)**, chaque semaine le premier mois : surveiller « Page
    en double sans URL canonique sélectionnée par l'utilisateur », « Introuvable
    (404) » (une ancienne adresse WordPress oubliée : la comparer à la liste de
    la migration) et « Explorée, actuellement non indexée ». Les exclusions par
-   `noindex` sont attendues pour les dates, l'auteur et la recherche.
+   `noindex` ne sont attendues que pour la recherche.
 5. **Signaux Web essentiels** : le rapport se remplit avec les visites réelles
    (Chrome) au bout de quelques semaines ; un blog peu visité peut rester sans
    données. Les budgets Lighthouse de la CI restent la référence en attendant.

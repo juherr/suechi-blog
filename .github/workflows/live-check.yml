@@ -1,0 +1,63 @@
+# Lighthouse on the deployed site, with its real third-party services
+# (Giscus, Gravatar, GoatCounter if set): the production experience, as a
+# complement to the reproducible lab budgets of the Quality gate (ci.yml),
+# which block those services. Informative only: it never blocks a merge or a
+# deployment, and its reports stay in the run (docs/seo.md).
+name: Live check
+
+on:
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: Address of the deployed site
+        required: true
+        default: https://nouveau.sue-chi.fr
+  schedule:
+    - cron: '17 6 * * 1'
+
+permissions: {}
+
+concurrency:
+  group: live-check
+  cancel-in-progress: true
+
+jobs:
+  lighthouse:
+    name: Lighthouse on the deployed site (informative)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    continue-on-error: true
+    env:
+      BASE_URL: ${{ inputs.base_url || 'https://nouveau.sue-chi.fr' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          version: 2026.11.10
+          install_args: node npm
+          cache: false
+      - name: Install dependencies
+        run: npm ci
+      - name: Lighthouse (mobile, warnings only)
+        run: |
+          case "$BASE_URL" in
+            https://*) ;;
+            *) echo "base_url must start with https://" >&2; exit 1 ;;
+          esac
+          urls=()
+          for path in / /2014/02/14/australia-11-avril-2012-melbourne/ /2012/03/18/projet-photo-52-11-bleu/ /search/?q=australie; do
+            urls+=("--url=${BASE_URL%/}$path")
+          done
+          npx lhci collect --config=./lighthouserc.live.json "${urls[@]}"
+          npx lhci assert --config=./lighthouserc.live.json
+      - name: Keep the Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: lighthouse-live-reports
+          path: .lighthouseci/
+          include-hidden-files: true
+          retention-days: 14
