@@ -32,10 +32,15 @@ npm run format     # corrige la mise en forme
 ```
 
 `test:e2e` lance Chromium (`npx playwright install chromium` la première
-fois). `test:html` tolère seulement les erreurs déjà présentes dans le HTML
-WordPress des articles, listées dans `tests/html-validate-known.json` :
-toute nouvelle erreur fait échouer le contrôle, et une erreur corrigée doit
-être retirée de la liste (`node scripts/validate-html.mjs --update`).
+fois). `test:html` n'accepte aucune erreur dans le HTML du thème. Il tolère
+seulement les erreurs déjà présentes dans le HTML WordPress des articles et
+des commentaires, listées une par une dans `tests/html-validate-known.json`
+sous une empreinte « règle | message | balise visée, telle qu'écrite ».
+Une erreur nouvelle fait échouer le contrôle, même si elle remplace une
+erreur corrigée de la même règle sur la même page ; une erreur corrigée doit
+être retirée de la liste (`node scripts/validate-html.mjs --update`). Seule
+exception : un article qui laisse une balise ouverte rend invalide la suite
+de sa page ; ces erreurs sont listées avec les siennes, marquées `cascade`.
 
 La CI (`.github/workflows/ci.yml`) lance les mêmes commandes, plus
 actionlint, zizmor, gitleaks et OSV-Scanner (exceptions motivées et datées
