@@ -5,6 +5,7 @@ import '../styles/spun.css';
 import site from '../data/site.json';
 import Sidebar from '../components/Sidebar.astro';
 import Lightbox from '../components/Lightbox.astro';
+import { Font } from 'astro:assets';
 import { SITE_ENV } from 'astro:env/server';
 import { goatcounterCode } from '../lib/services';
 import { robotsMeta, siteEnv } from '../lib/seo';
@@ -65,6 +66,8 @@ const jsonLd = post
         author,
       }
     : undefined;
+// Fonts are self-hosted (astro.config.mjs). Only the two that every page shows
+// at once are preloaded: the site title (Playfair Display) and the text (Quicksand).
 // GoatCounter counts visits only on the production site, once its code is set.
 const analytics = env === 'production' ? goatcounterCode : '';
 ---
@@ -96,12 +99,9 @@ const analytics = env === 'production' ? goatcounterCode : '';
     )}
     <link rel="alternate" type="application/rss+xml" title={`${site.name} » Flux`} href="/rss.xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Overlock:ital@0;1&family=Quicksand:wght@300&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap"
-    />
+    <Font cssVariable="--font-playfair" preload />
+    <Font cssVariable="--font-quicksand" preload />
+    <Font cssVariable="--font-overlock" />
   </head>
   <body class={bodyClass}>
     <div id="page" class="hfeed site">

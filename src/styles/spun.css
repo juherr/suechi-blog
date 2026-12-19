@@ -131,7 +131,7 @@ input,
 select,
 textarea {
   color: #666;
-  font-family: 'Overlock', Baskerville, 'Playfair Display', 'Times New Roman', serif;
+  font-family: var(--font-overlock);
   font-size: 1.6rem;
   font-weight: 300;
   line-height: 1.5;
@@ -150,7 +150,7 @@ h4,
 h5,
 h6 {
   clear: both;
-  font-family: 'Overlock', arial, sans-serif;
+  font-family: var(--font-overlock);
   font-style: italic;
   margin: 1em 0;
 }
@@ -169,7 +169,7 @@ h4 {
 }
 h5,
 h6 {
-  font-family: Quicksand, Arial, Helvetica, sans-serif;
+  font-family: var(--font-quicksand);
   -webkit-text-stroke: 0.35px;
   font-style: normal;
   text-transform: uppercase;
@@ -183,7 +183,7 @@ h6 {
 p,
 li,
 blockquote {
-  font-family: 'Overlock', arial, sans-serif;
+  font-family: var(--font-overlock);
 }
 hr {
   background-color: #ccc;
@@ -429,7 +429,7 @@ a:active {
   clear: none;
   display: inline-block;
   float: left;
-  font-family: Baskerville, 'Playfair Display', 'Times New Roman', serif;
+  font-family: Baskerville, var(--font-playfair);
   font-size: 2.4rem;
   font-style: italic;
   font-weight: normal;
@@ -445,7 +445,7 @@ a:active {
   color: #999;
   display: block;
   float: right;
-  font-family: Quicksand, Helvetica, Arial, sans-serif;
+  font-family: var(--font-quicksand);
   -webkit-text-stroke: 0.35px;
   font-size: 1.4rem;
   margin: 0;
@@ -526,7 +526,7 @@ a:active {
   border-radius: 0;
   color: #444;
   float: right;
-  font-family: Quicksand, Helvetica, Arial, sans-serif;
+  font-family: var(--font-quicksand);
   font-size: 1.4rem;
   padding: 0;
   text-transform: uppercase;
@@ -547,7 +547,7 @@ a:active {
 .site-footer {
   color: #333;
   clear: both;
-  font-family: Quicksand, Helvetica, Arial, sans-serif;
+  font-family: var(--font-quicksand);
   -webkit-text-stroke: 0.35px;
   font-size: 1.2rem;
   padding: 100px 0 50px;
@@ -601,7 +601,7 @@ a:active {
 .hentry .thumbnail-title {
   color: #fff;
   display: block;
-  font-family: Baskerville, 'Playfair Display', 'Times New Roman', serif;
+  font-family: Baskerville, var(--font-playfair);
   font-size: 2.5rem;
   font-style: italic;
   line-height: 32px;
@@ -626,7 +626,7 @@ a:active {
   color: rgba(255, 255, 255, 0.45);
   display: block;
   float: left;
-  font-family: Baskerville, 'Playfair Display', 'Times New Roman', serif;
+  font-family: Baskerville, var(--font-playfair);
   font-size: 3.6rem;
   line-height: 16px;
   margin: 10px;
@@ -658,7 +658,7 @@ a:active {
 .entry-title,
 .entry-title a {
   color: #444;
-  font-family: Baskerville, 'Playfair Display', 'Times New Roman', serif;
+  font-family: Baskerville, var(--font-playfair);
   font-size: 3.2rem;
   font-style: italic;
   line-height: 1em;
@@ -705,7 +705,7 @@ video {
 .entry-meta {
   clear: both;
   color: #999;
-  font-family: Quicksand, Helvetica, Arial, sans-serif;
+  font-family: var(--font-quicksand);
   -webkit-text-stroke: 0.35px;
   font-size: 1.2rem;
   margin: 50px 0 0;
@@ -866,7 +866,7 @@ video {
   margin: 2em 0 0;
 }
 .sharedaddy .sd-title {
-  font-family: Quicksand, Helvetica, Arial, sans-serif;
+  font-family: var(--font-quicksand);
   font-size: 1.2rem;
   font-style: normal;
   margin: 0 0 0.5em;
@@ -965,7 +965,7 @@ li.comment {
 }
 .comment-meta {
   color: #444;
-  font-family: Quicksand, Helvetica, Arial, sans-serif;
+  font-family: var(--font-quicksand);
   -webkit-text-stroke: 0.35px;
   font-size: 1.2rem;
   text-transform: uppercase;
@@ -992,7 +992,7 @@ li.comment {
 .infinite-status {
   clear: both;
   color: #999;
-  font-family: Quicksand, Helvetica, Arial, sans-serif;
+  font-family: var(--font-quicksand);
   font-size: 1.2rem;
   padding: 2em 0;
   text-align: center;
@@ -1078,7 +1078,7 @@ body.widgets-open {
 .search-status {
   clear: both;
   color: #999;
-  font-family: Quicksand, Helvetica, Arial, sans-serif;
+  font-family: var(--font-quicksand);
   font-size: 1.4rem;
   padding: 2em 10px 0;
   text-transform: uppercase;
@@ -1119,7 +1119,7 @@ body.widgets-open {
 }
 .lightbox figcaption {
   color: #ccc;
-  font-family: Quicksand, Helvetica, Arial, sans-serif;
+  font-family: var(--font-quicksand);
   font-size: 1.3rem;
   margin-top: 1em;
 }
