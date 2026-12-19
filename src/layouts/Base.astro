@@ -47,7 +47,11 @@ const jsonLd = post
       headline: post.data.title,
       description: metaDescription || undefined,
       datePublished: post.data.date.toISOString(),
-      dateModified: (post.data.updated ?? post.data.date).toISOString(),
+      // A scheduled WordPress post can have been last edited before its
+      // publication date: schema.org dates never go back in time.
+      dateModified: new Date(
+        Math.max(post.data.date.getTime(), (post.data.updated ?? post.data.date).getTime()),
+      ).toISOString(),
       author,
       image: shareImage ? absolute(shareImage) : undefined,
       url: canonical,
@@ -98,7 +102,8 @@ const analytics = env === 'production' ? goatcounterCode : '';
       <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />
     )}
     <link rel="alternate" type="application/rss+xml" title={`${site.name} » Flux`} href="/rss.xml" />
-    <link rel="sitemap" href="/sitemap-index.xml" />
+    {/* The sitemap is only announced by a production build (docs/seo.md). */}
+    {env === 'production' && <link rel="sitemap" href="/sitemap-index.xml" />}
     <Font cssVariable="--font-playfair" preload />
     <Font cssVariable="--font-quicksand" preload />
     <Font cssVariable="--font-overlock" />
