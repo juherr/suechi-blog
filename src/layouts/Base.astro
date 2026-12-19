@@ -5,22 +5,68 @@ import '../styles/spun.css';
 import site from '../data/site.json';
 import Sidebar from '../components/Sidebar.astro';
 import Lightbox from '../components/Lightbox.astro';
+import { SITE_ENV } from 'astro:env/server';
 import { goatcounterCode } from '../lib/services';
+import { robotsMeta, siteEnv } from '../lib/seo';
+import { thumbnail, type Post } from '../lib/content';
 
 interface Props {
   title?: string;
   description?: string;
   permalink?: string;
+  /** Featured image of a post or page, a site path such as /wp-content/uploads/... */
   image?: string;
+  /** The post shown, for its Open Graph and schema.org (JSON-LD) data. */
+  post?: Post;
   /** WordPress body classes that the theme styles: single, page, blog, archive, error404 */
   bodyClass?: string;
 }
 
-const { title, description, permalink, image, bodyClass = 'blog' } = Astro.props;
+const { title, description, permalink, image, post, bodyClass = 'blog' } = Astro.props;
+const env = siteEnv(SITE_ENV);
 const fullTitle = title ? `${title} | ${site.name}` : site.name;
-const canonical = permalink && Astro.site ? new URL(permalink, Astro.site).href : undefined;
+const absolute = (path: string) => new URL(path, Astro.site ?? site.home).href;
+const canonical = permalink ? absolute(permalink) : undefined;
 const metaDescription = description || site.description;
 const current = Astro.url.pathname;
+// "noindex" on every page of a preview build, and on the pages that
+// production keeps out of search results (src/lib/seo.ts).
+const robots = robotsMeta(current, env);
+// Shared on social networks: the featured image, else the post's own grid
+// thumbnail (360 x 360, cut from one of its photos). No image is made up.
+const shareImage = image ?? (post ? thumbnail(post) : undefined);
+const isHome = permalink === '/';
+// schema.org data, only from facts the site already shows: the blog on the
+// home page, each post with its dates and its author, Sue.
+const author = { '@type': 'Person', name: 'Sue' };
+const jsonLd = post
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'BlogPosting',
+      headline: post.data.title,
+      description: metaDescription || undefined,
+      datePublished: post.data.date.toISOString(),
+      dateModified: (post.data.updated ?? post.data.date).toISOString(),
+      author,
+      image: shareImage ? absolute(shareImage) : undefined,
+      url: canonical,
+      mainEntityOfPage: canonical,
+      inLanguage: 'fr-FR',
+      isPartOf: { '@type': 'Blog', name: site.name, url: absolute('/') },
+    }
+  : isHome
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'Blog',
+        name: site.name,
+        description: site.description || undefined,
+        url: absolute('/'),
+        inLanguage: 'fr-FR',
+        author,
+      }
+    : undefined;
+// GoatCounter counts visits only on the production site, once its code is set.
+const analytics = env === 'production' ? goatcounterCode : '';
 ---
 
 <!doctype html>
@@ -33,13 +79,21 @@ const current = Astro.url.pathname;
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
+    {robots && <meta name="robots" content={robots} />}
     {metaDescription && <meta name="description" content={metaDescription} />}
     {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content={post ? 'article' : 'website'} />
     <meta property="og:title" content={title || site.name} />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:locale" content="fr_FR" />
+    {canonical && <meta property="og:url" content={canonical} />}
     {metaDescription && <meta property="og:description" content={metaDescription} />}
-    {image && Astro.site && <meta property="og:image" content={new URL(image, Astro.site).href} />}
+    {shareImage && <meta property="og:image" content={absolute(shareImage)} />}
+    {post && <meta property="article:published_time" content={post.data.date.toISOString()} />}
+    <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
+    {jsonLd && (
+      <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />
+    )}
     <link rel="alternate" type="application/rss+xml" title={`${site.name} » Flux`} href="/rss.xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -128,12 +182,12 @@ const current = Astro.url.pathname;
     </div>
 
     <Lightbox />
-    {goatcounterCode && (
+    {analytics && (
       <script
         is:inline
-        data-goatcounter={`https://${goatcounterCode}.goatcounter.com/count`}
+        data-goatcounter={`https://${analytics}.goatcounter.com/count`}
         async
-        src="//gc.zgo.at/count.js"
+        src="https://gc.zgo.at/count.js"
       ></script>
     )}
 

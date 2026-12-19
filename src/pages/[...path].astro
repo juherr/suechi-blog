@@ -16,6 +16,7 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Entry from '../components/Entry.astro';
 import PostGrid from '../components/PostGrid.astro';
+import site from '../data/site.json';
 import terms from '../data/terms.json';
 import {
   allPosts,
@@ -28,9 +29,12 @@ import {
   type Page,
   type Post,
 } from '../lib/content';
+import { entryDescription, uniqueTitles } from '../lib/seo';
 
 interface Archive {
   title: string;
+  /** Meta description of its first page, a factual sentence. */
+  description: string;
   heading: { label: string; value: string };
   posts: Post[];
   base: string;
@@ -38,7 +42,7 @@ interface Archive {
 }
 
 /** What each generated URL renders: one member per kind of WordPress page. */
-type Route =
+type Route = { title: string; description: string } & (
   | {
       kind: 'entry';
       entry: CollectionEntry<'posts'> | CollectionEntry<'pages'>;
@@ -46,12 +50,24 @@ type Route =
       next?: Post;
     }
   | { kind: 'archive'; archive: Omit<Archive, 'posts'>; page: Page }
-  | { kind: 'home'; page: Page };
+  | { kind: 'home'; page: Page }
+);
 
 export const getStaticPaths = (async () => {
   // URLs owned by the other files of src/pages/ and by public/. Declared here:
   // Astro runs getStaticPaths on its own, without the rest of the frontmatter.
-  const RESERVED = new Set(['', 'search', 'feed', 'rss.xml', 'wp-ids.json', '404', 'pagefind', 'thumbs', 'wp-content']);
+  const RESERVED = new Set([
+    '',
+    'search',
+    'feed',
+    'rss.xml',
+    'wp-ids.json',
+    'robots.txt',
+    '404',
+    'pagefind',
+    'thumbs',
+    'wp-content',
+  ]);
   const posts = await allPosts();
   const pages = await getCollection('pages');
   const owners = new Map<string, string>();
@@ -67,15 +83,11 @@ export const getStaticPaths = (async () => {
     routes.push({ params: { path }, props });
   };
 
-  // Posts link to their neighbours: previous is older, next is newer.
-  posts.forEach((entry, i) =>
-    add(entry.data.permalink, { kind: 'entry', entry, previous: posts[i + 1], next: posts[i - 1] }, `post ${entry.id}`),
-  );
-  for (const entry of pages) add(entry.data.permalink, { kind: 'entry', entry }, `page ${entry.id}`);
   const archives: Archive[] = [];
   for (const term of terms.categories) {
     archives.push({
       title: term.name,
+      description: `Articles de la catégorie « ${term.name} » du blog de Sue.`,
       heading: { label: 'Category', value: term.name },
       posts: posts.filter((p) => p.data.categories.includes(term.name)),
       base: term.permalink,
@@ -85,6 +97,7 @@ export const getStaticPaths = (async () => {
   for (const term of terms.tags) {
     archives.push({
       title: term.name,
+      description: `Articles avec l'étiquette « ${term.name} » sur le blog de Sue.`,
       heading: { label: 'Tag', value: term.name },
       posts: posts.filter((p) => p.data.tags.includes(term.name)),
       base: term.permalink,
@@ -95,6 +108,7 @@ export const getStaticPaths = (async () => {
   // WordPress also listed every post of the only author at /author/sue/.
   archives.push({
     title: 'Sue',
+    description: 'Tous les articles de Sue.',
     heading: { label: 'Author', value: 'Sue' },
     posts,
     base: '/author/sue/',
@@ -111,6 +125,7 @@ export const getStaticPaths = (async () => {
   for (const [year, inProject] of Object.entries(photoProject)) {
     archives.push({
       title: `Projet photo ${year}`,
+      description: `Articles du projet photo ${year} de Sue.`,
       heading: { label: 'Projet photo', value: year },
       posts: posts.filter((p) => dateParts(p).year === year && inProject(p)),
       base: `/projet-photo/${year}/`,
@@ -118,24 +133,31 @@ export const getStaticPaths = (async () => {
     });
   }
 
-  const byDate = new Map<string, { posts: Post[]; label: string; value: string; title: string }>();
+  const byDate = new Map<string, { posts: Post[]; label: string; value: string; title: string; when: string }>();
   for (const post of posts) {
     const { year, month, day } = dateParts(post);
     const shown = postDay(post);
-    const keys: [string, string, string, string][] = [
-      [`/${year}/`, 'Year', year, year],
-      [`/${year}/${month}/`, 'Month', monthYear(shown), `${monthYear(shown).split(' ')[0]} | ${year}`],
-      [`/${year}/${month}/${day}/`, 'Day', longDate(shown), longDate(shown)],
+    const keys: [string, string, string, string, string][] = [
+      [`/${year}/`, 'Year', year, year, `en ${year}`],
+      [
+        `/${year}/${month}/`,
+        'Month',
+        monthYear(shown),
+        `${monthYear(shown).split(' ')[0]} | ${year}`,
+        `en ${monthYear(shown)}`,
+      ],
+      [`/${year}/${month}/${day}/`, 'Day', longDate(shown), longDate(shown), `le ${longDate(shown)}`],
     ];
-    for (const [base, label, value, title] of keys) {
+    for (const [base, label, value, title, when] of keys) {
       let archive = byDate.get(base);
-      if (!archive) byDate.set(base, (archive = { posts: [], label, value, title }));
+      if (!archive) byDate.set(base, (archive = { posts: [], label, value, title, when }));
       archive.posts.push(post);
     }
   }
   for (const [base, d] of byDate) {
     archives.push({
       title: d.title,
+      description: `Articles publiés ${d.when} sur le blog de Sue.`,
       heading: { label: d.label, value: d.value },
       posts: d.posts,
       base,
@@ -143,16 +165,91 @@ export const getStaticPaths = (async () => {
     });
   }
 
-  for (const { posts: archivePosts, ...archive } of archives) {
-    // Tags used only by the password-protected posts left out of the site.
-    if (archivePosts.length === 0) continue;
+  // Tags used only by the password-protected posts left out of the site.
+  const listed = archives.filter((archive) => archive.posts.length > 0);
+
+  // No two pages share a <title>: posts with the same title get their date,
+  // an archive named like a post or page gets its kind ("Douceur (étiquette)").
+  const kinds: Record<string, string> = {
+    Category: 'catégorie',
+    Tag: 'étiquette',
+    Author: 'auteur',
+    'Projet photo': 'articles',
+    Year: 'archives',
+    Month: 'archives',
+    Day: 'archives',
+  };
+  const named = [
+    ...posts.map((entry) => ({ title: entry.data.title, qualifier: longDate(postDay(entry)), rank: 0 })),
+    ...pages.map((entry) => ({ title: entry.data.title, qualifier: 'page', rank: 0 })),
+    ...listed.map((archive) => ({
+      title: archive.title,
+      qualifier: kinds[archive.heading.label] ?? 'archives',
+      rank: 1,
+    })),
+  ];
+  const titles = uniqueTitles(
+    named,
+    (item) => item.title,
+    (item) => item.qualifier,
+    (item) => item.rank,
+  );
+  const postTitles = titles.slice(0, posts.length);
+  const pageTitles = titles.slice(posts.length, posts.length + pages.length);
+  const archiveTitles = titles.slice(posts.length + pages.length);
+  const paged = (text: string, n: number) => (n > 1 ? `${text} Page ${n}.` : text);
+  const fallback = (entry: CollectionEntry<'posts'> | CollectionEntry<'pages'>) =>
+    `« ${entry.data.title} », publié le ${longDate(entry.collection === 'posts' ? postDay(entry) : entry.data.date)} sur ${site.name}.`;
+  const describe = (entry: CollectionEntry<'posts'> | CollectionEntry<'pages'>) =>
+    entryDescription({ excerpt: entry.data.excerpt, html: entry.rendered?.html ?? '', fallback: fallback(entry) });
+
+  // Posts link to their neighbours: previous is older, next is newer.
+  posts.forEach((entry, i) =>
+    add(
+      entry.data.permalink,
+      {
+        kind: 'entry',
+        title: postTitles[i] ?? entry.data.title,
+        description: describe(entry),
+        entry,
+        previous: posts[i + 1],
+        next: posts[i - 1],
+      },
+      `post ${entry.id}`,
+    ),
+  );
+  pages.forEach((entry, i) =>
+    add(
+      entry.data.permalink,
+      { kind: 'entry', title: pageTitles[i] ?? entry.data.title, description: describe(entry), entry },
+      `page ${entry.id}`,
+    ),
+  );
+  listed.forEach(({ posts: archivePosts, ...archive }, i) => {
+    const title = archiveTitles[i] ?? archive.title;
     for (const page of paginate(archivePosts, archive.base)) {
-      add(page.path, { kind: 'archive', archive, page }, `archive ${archive.base} page ${page.n}`);
+      add(
+        page.path,
+        {
+          kind: 'archive',
+          title: page.n > 1 ? `${title} | Page ${page.n}` : title,
+          description: paged(archive.description, page.n),
+          archive,
+          page,
+        },
+        `archive ${archive.base} page ${page.n}`,
+      );
     }
-  }
+  });
 
   // Home pages after the first one (the first is src/pages/index.astro).
-  for (const page of paginate(posts, '/').slice(1)) add(page.path, { kind: 'home', page }, `home page ${page.n}`);
+  for (const page of paginate(posts, '/').slice(1)) {
+    add(
+      page.path,
+      { kind: 'home', title: `Page ${page.n}`, description: paged(site.description, page.n), page },
+      `home page ${page.n}`,
+    );
+  }
 
   return routes;
 }) satisfies GetStaticPaths;
@@ -163,10 +260,11 @@ const props = Astro.props;
 
 {props.kind === 'entry' && (
   <Base
-    title={props.entry.data.title}
-    description={props.entry.data.excerpt}
+    title={props.title}
+    description={props.description}
     permalink={props.entry.data.permalink}
     image={props.entry.data.featuredImage}
+    post={props.entry.collection === 'posts' ? props.entry : undefined}
     bodyClass={props.entry.collection === 'posts' ? 'single single-post' : 'page'}
   >
     <Entry entry={props.entry} previous={props.previous} next={props.next} />
@@ -174,7 +272,8 @@ const props = Astro.props;
 )}
 {props.kind === 'archive' && (
   <Base
-    title={props.page.n > 1 ? `${props.archive.title} | Page ${props.page.n}` : props.archive.title}
+    title={props.title}
+    description={props.description}
     permalink={props.page.path}
     bodyClass={props.archive.bodyClass}
   >
@@ -187,7 +286,7 @@ const props = Astro.props;
   </Base>
 )}
 {props.kind === 'home' && (
-  <Base title={`Page ${props.page.n}`} permalink={props.page.path} bodyClass="blog paged">
+  <Base title={props.title} description={props.description} permalink={props.page.path} bodyClass="blog paged">
     <PostGrid posts={props.page.posts} older={props.page.older} newer={props.page.newer} />
   </Base>
 )}
