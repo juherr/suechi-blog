@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { commentDate, commentHtml, threaded, type WpComment } from '../../src/lib/comments';
+import { authorLink, commentDate, commentHtml, threaded, type WpComment } from '../../src/lib/comments';
 
 const comment = (id: number, parent: number | null = null): WpComment => ({
   id,
@@ -77,5 +77,14 @@ describe('commentDate', () => {
 
   it('returns unexpected values as they are', () => {
     expect(commentDate('hier')).toBe('hier');
+  });
+});
+
+describe('authorLink', () => {
+  it('drops the bare http:// that WordPress did not link', () => {
+    expect(authorLink('http://')).toBeNull();
+    expect(authorLink('https://')).toBeNull();
+    expect(authorLink(null)).toBeNull();
+    expect(authorLink('http://www.sue-chi.fr')).toBe('http://www.sue-chi.fr');
   });
 });

@@ -45,6 +45,8 @@ jobs:
         run: npm run check
       - name: Lint and formatting
         run: npm run lint
+      - name: Architecture decision records (Structured MADR)
+        run: npm run check:adr
       - name: Unit tests
         run: npm run test:unit
       # The round thumbnails are rebuilt from the images at every build (about
@@ -57,6 +59,9 @@ jobs:
         run: npm run test:html
       - name: SEO checks (indexing, sitemap, titles, structured data)
         run: npm run test:seo
+      # Links, anchors, the old WordPress URLs, comments and galleries (tests/legacy-urls.json).
+      - name: Site and WordPress parity checks
+        run: npm run test:site
       - name: Known vulnerabilities (high and critical)
         run: npm run audit
       # The site that passed the checks above is the one that gets published.

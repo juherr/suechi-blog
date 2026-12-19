@@ -1,6 +1,7 @@
 import { defineConfig, envField, fontProviders } from 'astro/config';
 import { readFileSync } from 'node:fs';
 import sitemap from '@astrojs/sitemap';
+import sitemapAliases from './src/integrations/sitemap-aliases.ts';
 import { isIndexable, SITE_ORIGIN } from './src/lib/seo.ts';
 
 /** A font family of a @fontsource package, latin subset, as Astro font variants. */
@@ -58,5 +59,9 @@ export default defineConfig({
   ],
   // The sitemap lists exactly the pages that production lets search engines
   // index (src/lib/seo.ts), checked by npm run test:seo.
-  integrations: [sitemap({ filter: (page) => isIndexable(new URL(page).pathname) })],
+  integrations: [
+    sitemap({ filter: (page) => isIndexable(new URL(page).pathname) }),
+    // After sitemap(): copies its index to the old WordPress addresses.
+    sitemapAliases(),
+  ],
 });

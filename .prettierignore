@@ -16,3 +16,5 @@ src/data/thumbs.json
 public/
 # Written by scripts/validate-html.mjs --update
 tests/html-validate-known.json
+# Written by scripts/fingerprint-protected.mjs
+tests/protected-fingerprints.json
