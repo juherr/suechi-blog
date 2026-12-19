@@ -253,7 +253,8 @@ Fonts d'Astro et le fournisseur `local`, depuis les paquets npm figés par
 - Lecteurs intégrés (3 articles, YouTube et Deezer) : chargés en HTTPS au
   rendu (un navigateur bloque un cadre `http://` dans une page `https://`),
   en différé, et nommés d'après leur service (« Vidéo YouTube »,
-  « Lecteur Deezer »). Le fichier Markdown garde le HTML d'origine. Le
+  « Lecteur Deezer »). La vidéo YouTube passe par `youtube-nocookie.com`.
+  Le fichier Markdown garde le HTML d'origine. Le
   fonctionnement de l'ancien lecteur Deezer (`/plugins/player`) n'a pas pu
   être vérifié d'ici : à contrôler sur la préproduction.
 
@@ -283,8 +284,12 @@ fait.
 - **Gravatar** : les avatars des anciens commentaires sont chargés depuis
   secure.gravatar.com (en différé), ce qui transmet à Gravatar l'adresse IP
   du lecteur et la page lue. **YouTube et Deezer** : leurs lecteurs ne se
-  chargent qu'en arrivant à l'écran, mais déposent alors leurs propres
-  traceurs.
+  chargent qu'en arrivant à l'écran. La vidéo YouTube passe par
+  `youtube-nocookie.com`, le mode de confidentialité renforcée de YouTube :
+  il réduit le suivi avant la lecture, mais le lecteur reste chargé depuis
+  les serveurs de Google, qui reçoivent donc des requêtes (adresse IP, page)
+  dès son affichage. Le lecteur Deezer dépose ses propres traceurs dès son
+  chargement.
 - Si GoatCounter est activé, ou si une page « vie privée » est publiée, elle
   doit citer ces quatre services.
 
