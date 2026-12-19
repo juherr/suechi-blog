@@ -85,7 +85,8 @@ const PLAYERS: Record<string, string> = {
 // Attribute of one start tag written as a string (the <iframe> tags matched below).
 const tagAttr = (tag: string, name: string) => tag.match(new RegExp(`\\s${name}="([^"]*)"`, 'i'))?.[1];
 
-// YouTube's privacy-enhanced host: no cookie is set until the visitor plays the video.
+// YouTube's privacy-enhanced mode: less tracking before the video is played,
+// but the player still loads from Google and talks to it.
 const YOUTUBE_NOCOOKIE = 'www.youtube-nocookie.com';
 
 /**

@@ -282,8 +282,11 @@ fait.
   secure.gravatar.com (en différé), ce qui transmet à Gravatar l'adresse IP
   du lecteur et la page lue. **YouTube et Deezer** : leurs lecteurs ne se
   chargent qu'en arrivant à l'écran. La vidéo YouTube passe par
-  `youtube-nocookie.com`, qui ne dépose de cookie qu'à la lecture ; le
-  lecteur Deezer dépose ses propres traceurs dès son chargement.
+  `youtube-nocookie.com`, le mode de confidentialité renforcée de YouTube :
+  il réduit le suivi avant la lecture, mais le lecteur reste chargé depuis
+  les serveurs de Google, qui reçoivent donc des requêtes (adresse IP, page)
+  dès son affichage. Le lecteur Deezer dépose ses propres traceurs dès son
+  chargement.
 - Si GoatCounter est activé, ou si une page « vie privée » est publiée, elle
   doit citer ces quatre services.
 
