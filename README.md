@@ -6,7 +6,7 @@ avec son thème d'origine (Spun) et ses adresses d'origine. Voir
 
 ## Lancer le site en local
 
-Node.js 18.20 ou plus récent.
+Node.js 22.23 ou plus récent (Astro 7).
 
 ```sh
 npm install
