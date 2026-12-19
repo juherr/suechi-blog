@@ -9,6 +9,29 @@
  * drawn with plain characters), Jetpack galleries made responsive.
  */
 
+/*
+ * Titles: Baskerville where the system has it (Apple), else Playfair Display.
+ * While Playfair Display loads, Times New Roman stands in, resized to its
+ * measures so the titles do not move when it arrives. Astro 7.4 generated
+ * this face; since 7.4.14 it skips italic faces, and Playfair Display only
+ * has its 400 italic. Measures as Astro computed them from that file
+ * (capsize): re-measure them if the face in astro.config.mjs changes.
+ */
+@font-face {
+  font-family: 'Playfair Display fallback';
+  src: local('Times New Roman');
+  font-display: swap;
+  font-weight: 400;
+  font-style: italic;
+  size-adjust: 105.6%;
+  ascent-override: 102.4621%;
+  descent-override: 23.7689%;
+  line-gap-override: 0%;
+}
+:root {
+  --font-title: Baskerville, var(--font-playfair), 'Playfair Display fallback', serif;
+}
+
 /* =Reset */
 html,
 body,
@@ -429,7 +452,7 @@ a:active {
   clear: none;
   display: inline-block;
   float: left;
-  font-family: Baskerville, var(--font-playfair);
+  font-family: var(--font-title);
   font-size: 2.4rem;
   font-style: italic;
   font-weight: normal;
@@ -601,7 +624,7 @@ a:active {
 .hentry .thumbnail-title {
   color: #fff;
   display: block;
-  font-family: Baskerville, var(--font-playfair);
+  font-family: var(--font-title);
   font-size: 2.5rem;
   font-style: italic;
   line-height: 32px;
@@ -626,7 +649,7 @@ a:active {
   color: rgba(255, 255, 255, 0.45);
   display: block;
   float: left;
-  font-family: Baskerville, var(--font-playfair);
+  font-family: var(--font-title);
   font-size: 3.6rem;
   line-height: 16px;
   margin: 10px;
@@ -658,7 +681,7 @@ a:active {
 .entry-title,
 .entry-title a {
   color: #444;
-  font-family: Baskerville, var(--font-playfair);
+  font-family: var(--font-title);
   font-size: 3.2rem;
   font-style: italic;
   line-height: 1em;

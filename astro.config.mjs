@@ -12,7 +12,7 @@ function fontsource(name, cssVariable, fallback, faces) {
     provider: fontProviders.local(),
     name,
     cssVariable,
-    fallbacks: [fallback],
+    fallbacks: fallback ? [fallback] : [],
     options: {
       variants: faces.map(([weight, style]) => ({
         weight,
@@ -55,7 +55,10 @@ export default defineConfig({
       [400, 'italic'],
     ]),
     fontsource('Quicksand', '--font-quicksand', 'sans-serif', [[300, 'normal']]),
-    fontsource('Playfair Display', '--font-playfair', 'serif', [[400, 'italic']]),
+    // No fallback here: since Astro 7.4.14 an italic face gets no adjusted
+    // fallback, and Playfair Display only has one. src/styles/spun.css
+    // declares it by hand, after this family, in --font-title.
+    fontsource('Playfair Display', '--font-playfair', null, [[400, 'italic']]),
   ],
   // The sitemap lists exactly the pages that production lets search engines
   // index (src/lib/seo.ts), checked by npm run test:seo.
