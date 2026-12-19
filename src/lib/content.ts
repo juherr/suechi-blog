@@ -4,10 +4,19 @@ import terms from '../data/terms.json';
 // src/data/thumbs.json is generated before each build by scripts/make-thumbs.mjs
 // (post id -> thumbnail URL). Read through a glob so that type checking and
 // unit tests work before the first build, when the file does not exist yet.
+// Outside unit tests a missing or empty map is an error: without it every
+// grid would silently render without thumbnails.
 const thumbs: Record<string, string> =
   Object.values(
     import.meta.glob<Record<string, string>>('../data/thumbs.json', { eager: true, import: 'default' }),
   )[0] ?? {};
+
+if (import.meta.env.MODE !== 'test' && Object.keys(thumbs).length === 0) {
+  throw new Error(
+    'src/data/thumbs.json is missing or empty. Run `node scripts/make-thumbs.mjs` ' +
+      '(`npm run build` and `npm run dev` do it first).',
+  );
+}
 
 export type Post = CollectionEntry<'posts'>;
 export type Term = (typeof terms.categories)[number];
