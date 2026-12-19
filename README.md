@@ -24,7 +24,8 @@ npm run verify     # tout ce qui suit, dans cet ordre
 npm run check      # types : astro check, TypeScript strict
 npm run lint       # ESLint (astro, typescript-eslint, jsx-a11y) et Prettier
 npm run test:unit  # Vitest : commentaires, dates, pagination, liens d'images
-npm run build
+npm run build      # génère les vignettes, puis le site (échoue sans vignettes)
+npm run test:thumbs  # chaque vignette générée est affichée et présente dans dist/
 npm run test:html  # html-validate sur dist/ (voir ci-dessous)
 npm run test:e2e   # Playwright et axe (WCAG 2.2 AA), ordinateur et mobile
 npm run audit      # npm audit, vulnérabilités hautes et critiques

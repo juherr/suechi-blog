@@ -47,6 +47,8 @@ jobs:
       # 5 seconds, byte for byte reproducible): no cache that could go stale.
       - name: Build
         run: npm run build
+      - name: Thumbnails shown and present in dist
+        run: npm run test:thumbs
       - name: HTML validation
         run: npm run test:html
       - name: Known vulnerabilities (high and critical)
