@@ -32,7 +32,10 @@ JavaScript dans le navigateur (`location.replace()`), dans
   vers l'article, en gardant l'ancre du commentaire ; `/page/21/` et les autres
   pages d'archives au-delà de la dernière (les archives sont plus courtes depuis
   le retrait des 51 articles protégés) vers la première page de l'archive ;
-  `/trackback/`, `/amp/` et `/embed/` vers l'article.
+  `/trackback/`, `/amp/` et `/embed/` vers l'article. La page 404 vérifie
+  d'abord que la cible existe (requête `HEAD` à l'hébergeur) : une adresse
+  inconnue avec un de ces suffixes, comme `/n-existe-pas/page/2/`, reste une
+  404 au lieu de masquer un lien cassé.
 
 Ces replis **ne sont pas des 301** :
 

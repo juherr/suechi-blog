@@ -1,10 +1,12 @@
 // Checks the live hosting of the site over HTTP: status codes, the
-// trailing-slash redirect, the 404 page, HTTPS and content types.
+// trailing-slash redirect, the 404 page, HTTPS, content types, canonical
+// links and robots directives.
 // Usage: node scripts/check-hosting.mjs https://nouveau.sue-chi.fr
-// No dependencies (Node's fetch). It only sends GET requests.
+// No dependencies (Node's fetch). It only sends GET and HEAD requests.
 //
 // It cannot run the JavaScript fallbacks (/?p=123, /post/comment-page-1/):
-// those answer 200 or 404 here and are checked by tests/e2e.
+// it checks that they answer 404 over HTTP (they are not 301s), and
+// tests/e2e checks where the browser goes.
 import { readFileSync } from 'node:fs';
 
 const base = process.argv[2]?.replace(/\/$/, '');
@@ -96,11 +98,46 @@ if (base.startsWith('https://')) {
   }
 }
 
+// Canonical links always name the final domain, whatever host serves the
+// page. Robots directives depend on SITE_ENV: reported, and on the final
+// domain the home page and posts must be indexable.
+const FINAL = 'https://blog.sue-chi.fr';
+for (const path of ['/', post, '/category/les-voyages/']) {
+  try {
+    const { body } = await get(path, { follow: true });
+    const canonical = body.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+    if (canonical !== FINAL + path)
+      record('fail', path, `canonical ${canonical ?? 'missing'}, expected ${FINAL + path}`);
+    else record('ok', path, `canonical ${canonical}`);
+    const robots = body.match(/<meta name="robots" content="([^"]+)"/)?.[1];
+    record('info', path, `robots ${robots ?? '(none: indexable)'}`);
+    if (base === FINAL && path !== '/category/les-voyages/' && robots?.includes('noindex')) {
+      record('fail', path, 'the final domain serves noindex: set SITE_ENV=production and deploy');
+    }
+  } catch (error) {
+    record('fail', path, `request failed: ${error.cause?.code ?? error.message}`);
+  }
+}
+
+// The 404 page asks the host with HEAD whether a fallback target exists.
+try {
+  const r = await fetch(base + post, { method: 'HEAD', redirect: 'manual' });
+  record(r.ok ? 'ok' : 'fail', `HEAD ${post}`, `status ${r.status}`);
+} catch (error) {
+  record('fail', `HEAD ${post}`, `request failed: ${error.cause?.code ?? error.message}`);
+}
+
+// Fallbacks are not redirects: over HTTP they are plain 404s.
+for (const { path } of legacy.fallback.filter((_, i) => i % 40 === 0)) await expect(path, 404, { type: html });
+
 // A sample of the old WordPress URLs: every 25th of the inventory.
 for (const path of legacy.urls.filter((_, i) => i % 25 === 0)) await expect(path, 200, { type: html });
 
 for (const { level, path, message } of results) console.log(`${level.toUpperCase().padEnd(4)} ${path}  ${message}`);
 const failures = results.filter((r) => r.level === 'fail').length;
 const warnings = results.filter((r) => r.level === 'warn').length;
-console.log(`\n${results.length - failures - warnings} ok, ${warnings} warning(s), ${failures} failure(s) on ${base}`);
+const infos = results.filter((r) => r.level === 'info').length;
+console.log(
+  `\n${results.length - failures - warnings - infos} ok, ${warnings} warning(s), ${failures} failure(s) on ${base}`,
+);
 process.exit(failures ? 1 : 0);

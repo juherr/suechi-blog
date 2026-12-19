@@ -51,12 +51,24 @@ Content: 357 entries in wp-ids.json, 677 comments on 175 posts, 66 galleries wit
   `/article/comment-page-1/` que WordPress donnait aux commentaires, et
   15 pages d'archives au-delà de la dernière page (par exemple `/page/19/` à
   `/page/21/`). La page 404 les renvoie vers l'article ou l'archive
-  (`src/lib/legacy.ts`, testé par Vitest et Playwright).
+  (`src/lib/legacy.ts`). Le contrôle exécute la vraie fonction de la page 404
+  sur chacune des 190 adresses et compare la cible obtenue à celle attendue,
+  paramètres et ancre `#comment-N` compris. La page 404 ne renvoie que vers
+  une page qui existe (elle le demande à l'hébergeur par une requête `HEAD`) :
+  une adresse inconnue comme `/n-existe-pas/page/2/` ou `/n-existe-pas/amp/`
+  reste une 404, ce que le contrôle vérifie aussi. Vitest et Playwright
+  testent les mêmes cas.
 - **Adresses absentes** (`absent`, 439) : articles protégés, étiquettes et
   archives qui ne contenaient qu'eux, pages de pièces jointes, étiquettes et
   catégorie vides. Elles sont stockées sous forme d'empreintes SHA-256, parce
   que l'adresse d'un article est faite de son titre. Le contrôle échoue si
-  l'une d'elles est construite.
+  l'une d'elles est construite, ou si un fichier de `dist/` pointe vers un
+  article protégé : liens des pages, plans du site, flux, `/wp-ids.json` et
+  index de recherche Pagefind (fragments décompressés) sont lus et chaque
+  chemin du site qu'ils contiennent est comparé aux empreintes.
+- **Texte des articles protégés** : voir plus bas. Ce contrôle n'a **pas
+  encore été exécuté** : il demande un fichier d'empreintes fait sur
+  l'ordinateur qui a le projet privé.
 - **Commentaires** : pour chacun des 677, l'ancre `#comment-N` existe sur la
   page de l'article et montre l'auteur et la date attendus ; chaque réponse
   est imbriquée sous le commentaire auquel elle répond (96 réponses).
@@ -65,7 +77,31 @@ Content: 357 entries in wp-ids.json, 677 comments on 175 posts, 66 galleries wit
   les 357 `wordpressId` (articles et pages), ce qui fait marcher `/?p=` et
   `/?page_id=`.
 - **Plans du site** : `/sitemap.xml` et `/wp-sitemap.xml`, adresses des index
-  WordPress (Jetpack), sont des copies de `/sitemap-index.xml`.
+  WordPress (Jetpack), sont des copies de `/sitemap-index.xml`, faites à la fin
+  du build par `src/integrations/sitemap-aliases.ts` : elles suivent l'index
+  réel, même si `@astrojs/sitemap` écrit un jour plusieurs fichiers.
+
+### Ce que le contrôle garantit pour les articles protégés
+
+Les adresses empreintées garantissent qu'aucune page d'article protégé n'est
+publiée et que rien ne pointe vers une telle adresse. Elles ne disent rien du
+**texte** : un passage copié dans un autre article, une page ou l'index de
+recherche ne serait pas vu. Pour cela, `test:site` lit, s'il existe,
+`tests/protected-fingerprints.json` : des empreintes SHA-256 tronquées de
+suites de 8 mots des articles protégés (une suite sur quatre, donc tout
+passage copié de 11 mots ou plus est trouvé). Le fichier ne contient ni
+texte, ni titre, ni adresse ; les suites qui existent aussi dans les articles
+ou commentaires publics sont écartées.
+
+Le fichier se fait sur le Mac de Julien, depuis le clone du dépôt :
+
+```sh
+node scripts/fingerprint-protected.mjs ~/Projects/Perso/sue-chi-prive/src/content/posts
+npm run build && npm run test:site
+```
+
+puis on committe `tests/protected-fingerprints.json`. Tant qu'il est absent,
+`test:site` l'écrit (« protected text: not checked »).
 
 ## Échantillon comparé à la main
 

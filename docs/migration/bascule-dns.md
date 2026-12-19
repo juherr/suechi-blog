@@ -72,6 +72,16 @@ dig +short blog.sue-chi.fr        # juherr.github.io, ou les adresses du CDN s'i
 npm run check:hosting -- https://blog.sue-chi.fr
 ```
 
+Ce contrôle est le seul qui mesure les vrais statuts HTTP du domaine final :
+`dist/` et les tests ne le peuvent pas. Il vérifie les pages (200), la
+redirection `/x` vers `/x/` (301), la page 404 (404), `http://` vers
+`https://` (301), les flux et plans du site et leurs types, l'adresse
+canonique (toujours `https://blog.sue-chi.fr/…`) et l'absence de `noindex`
+sur l'accueil et les articles. Il vérifie aussi que les anciennes adresses
+rattrapées par la page 404 répondent bien 404 : `location.replace()` envoie
+le visiteur plus loin dans le navigateur, mais **ce n'est pas une
+redirection 301** (voir `redirections.md`).
+
 Puis, dans un navigateur :
 
 - [ ] l'accueil, un article avec galerie, un article avec commentaires ;
