@@ -52,6 +52,9 @@ export async function getStaticPaths() {
     });
   }
 
+  // WordPress also listed every post of the only author at /author/sue/.
+  archives.push({ title: 'Sue', heading: { label: 'Author', value: 'Sue' }, posts, base: '/author/sue/', bodyClass: 'archive author' });
+
   const byDate = new Map<string, { posts: Post[]; label: string; value: string; title: string }>();
   for (const post of posts) {
     const { year, month, day } = dateParts(post);

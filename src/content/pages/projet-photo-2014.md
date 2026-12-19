@@ -9,5 +9,5 @@ wordpressId: 5240
 postsIndex: true
 ---
 
-<p><a href="/tag/PPR/"><img class="aligncenter size-full wp-image-5017" alt="Cliquez ici" src="/wp-content/uploads/2014/01/PPR_logo.jpg" width="209" height="142" /></a></p>
+<p><a href="/tag/ppr/"><img class="aligncenter size-full wp-image-5017" alt="Cliquez ici" src="/wp-content/uploads/2014/01/PPR_logo.jpg" width="209" height="142" /></a></p>
 

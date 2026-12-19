@@ -1,8 +1,0 @@
-# Old WordPress URLs and where they live now. Read by Netlify and Cloudflare Pages.
-# serve.mjs applies the same list from redirects.json.
-/feed /rss.xml 301
-/feed/ /rss.xml 301
-/rss/ /rss.xml 301
-/sitemap.xml /sitemap-index.xml 301
-/sitemap_index.xml /sitemap-index.xml 301
-/wp-sitemap.xml /sitemap-index.xml 301

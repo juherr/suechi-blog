@@ -159,6 +159,14 @@ async function render(item) {
 
   let html = texturize(autop(body.trim()));
   html = html.replace(/(?:<p>)?GALLERYBLOCK(\d+)(?:<\/p>)?/g, (_m, i) => blocks[Number(i)]);
+  // Links to WordPress attachment pages (/2012/12/16/post/photo/) that wrap
+  // a photo now open the photo itself: those pages do not exist any more.
+  html = html.replace(
+    /<a ([^>]*?)href="(\/\d{4}\/\d{2}\/\d{2}\/[^/"]+\/[^/"]+\/)"([^>]*)>(\s*<img[^>]*?src="([^"]+)")/g,
+    (_m, before, _href, after, img, src) => `<a ${before}href="${src}"${after}>${img}`,
+  );
+  // WordPress matched tag URLs whatever their case.
+  html = html.replace(/href="\/tag\/([^"]+)"/g, (_m, slug) => `href="/tag/${slug.toLowerCase()}"`);
   html = await fixImages(html);
   // Blank lines would end the HTML block for the Markdown parser.
   return html.replace(/\n{2,}/g, '\n');
