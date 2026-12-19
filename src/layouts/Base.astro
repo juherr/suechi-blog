@@ -56,11 +56,31 @@ const current = Astro.url.pathname;
           <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu">Menu</button>
           <a class="screen-reader-text" href="#content">Aller au contenu</a>
           <ul class="menu" id="main-menu">
-            {site.nav.map((item) => (
-              <li class={item.href === current ? 'current_page_item' : undefined}>
-                <a href={item.href}>{item.title}</a>
-              </li>
-            ))}
+            {site.nav.map((item, i) =>
+              item.children ? (
+                <li
+                  class:list={[
+                    'menu-item-has-children',
+                    { current_page_ancestor: item.children.some((child) => child.href === current) },
+                  ]}
+                >
+                  <button class="sub-menu-toggle" type="button" aria-expanded="false" aria-controls={`sub-menu-${i}`}>
+                    {item.title}
+                  </button>
+                  <ul class="sub-menu" id={`sub-menu-${i}`}>
+                    {item.children.map((child) => (
+                      <li class={child.href === current ? 'current_page_item' : undefined}>
+                        <a href={child.href}>{child.title}</a>
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              ) : (
+                <li class={item.href === current ? 'current_page_item' : undefined}>
+                  <a href={item.href}>{item.title}</a>
+                </li>
+              ),
+            )}
           </ul>
         </nav>
       </header>
@@ -104,6 +124,27 @@ const current = Astro.url.pathname;
       menuButton?.addEventListener('click', () => {
         const open = menu?.classList.toggle('open') ?? false;
         menuButton.setAttribute('aria-expanded', String(open));
+      });
+      // "Projet photo" opens its list of years on hover (CSS) or on click/tap.
+      for (const button of document.querySelectorAll<HTMLButtonElement>('.sub-menu-toggle')) {
+        const item = button.parentElement!;
+        button.addEventListener('click', () => {
+          const open = item.classList.toggle('open');
+          button.setAttribute('aria-expanded', String(open));
+        });
+        item.addEventListener('focusout', (event) => {
+          if (!item.contains(event.relatedTarget as Node | null)) {
+            item.classList.remove('open');
+            button.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+      document.addEventListener('keydown', (event) => {
+        if (event.key !== 'Escape') return;
+        for (const item of document.querySelectorAll('.menu-item-has-children.open')) {
+          item.classList.remove('open');
+          item.querySelector('.sub-menu-toggle')?.setAttribute('aria-expanded', 'false');
+        }
       });
     </script>
   </body>

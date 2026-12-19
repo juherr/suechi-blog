@@ -55,6 +55,23 @@ export async function getStaticPaths() {
   // WordPress also listed every post of the only author at /author/sue/.
   archives.push({ title: 'Sue', heading: { label: 'Author', value: 'Sue' }, posts, base: '/author/sue/', bodyClass: 'archive author' });
 
+  // The menu's "Projet photo" years: the weekly photo challenge of 2012 and
+  // 2013 (Projet Photo 52) and of 2014 (PPR 2014), found by title or tag.
+  const photoProject: Record<string, (p: Post) => boolean> = {
+    '2012': (p) => /^projet photo 52/i.test(p.data.title) || p.data.tags.includes('projet photo 52'),
+    '2013': (p) => /^projet photo 52/i.test(p.data.title) || p.data.tags.some((t) => t.startsWith('projet photo 52')),
+    '2014': (p) => /^PPR/i.test(p.data.title) || p.data.tags.some((t) => /^PPR/i.test(t)),
+  };
+  for (const [year, inProject] of Object.entries(photoProject)) {
+    archives.push({
+      title: `Projet photo ${year}`,
+      heading: { label: 'Projet photo', value: year },
+      posts: posts.filter((p) => dateParts(p).year === year && inProject(p)),
+      base: `/projet-photo/${year}/`,
+      bodyClass: 'archive projet-photo',
+    });
+  }
+
   const byDate = new Map<string, { posts: Post[]; label: string; value: string; title: string }>();
   for (const post of posts) {
     const { year, month, day } = dateParts(post);
