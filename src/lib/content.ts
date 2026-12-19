@@ -5,7 +5,9 @@ import terms from '../data/terms.json';
 // (post id -> thumbnail URL). Read through a glob so that type checking and
 // unit tests work before the first build, when the file does not exist yet.
 const thumbs: Record<string, string> =
-  Object.values(import.meta.glob<Record<string, string>>('../data/thumbs.json', { eager: true, import: 'default' }))[0] ?? {};
+  Object.values(
+    import.meta.glob<Record<string, string>>('../data/thumbs.json', { eager: true, import: 'default' }),
+  )[0] ?? {};
 
 export type Post = CollectionEntry<'posts'>;
 export type Term = (typeof terms.categories)[number];

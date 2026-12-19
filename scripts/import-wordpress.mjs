@@ -31,7 +31,11 @@ if (!input) {
 }
 
 const root = new URL('..', import.meta.url).pathname;
-const exists = (p) => access(p).then(() => true, () => false);
+const exists = (p) =>
+  access(p).then(
+    () => true,
+    () => false,
+  );
 const toArray = (v) => (v == null ? [] : Array.isArray(v) ? v : [v]);
 const text = (v) => (v == null ? '' : typeof v === 'object' ? String(v['#text'] ?? '') : String(v));
 const escapeAttr = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
@@ -44,7 +48,8 @@ const parser = new XMLParser({
 });
 const items = parser.parse(await readFile(input, 'utf8')).rss.channel.item;
 
-const meta = (item, key) => text(toArray(item['wp:postmeta']).find((m) => text(m['wp:meta_key']) === key)?.['wp:meta_value']);
+const meta = (item, key) =>
+  text(toArray(item['wp:postmeta']).find((m) => text(m['wp:meta_key']) === key)?.['wp:meta_value']);
 const local = (url) => url.replace(/^https?:\/\/(?:www\.)?blog\.sue-chi\.fr/, '');
 
 // Attachments: file, size, caption and alt text, by id and by parent post.
@@ -76,7 +81,10 @@ const shortcodeAttrs = (s) => Object.fromEntries([...s.matchAll(/(\w+)="([^"]*)"
 
 function gallery(attrs, postId) {
   let images = attrs.ids
-    ? attrs.ids.split(',').map((id) => attachments.get(Number(id.trim()))).filter(Boolean)
+    ? attrs.ids
+        .split(',')
+        .map((id) => attachments.get(Number(id.trim())))
+        .filter(Boolean)
     : [...(childrenOf.get(postId) ?? [])].sort((a, b) => a.order - b.order || a.id - b.id);
   images = images.filter((a) => /\.(jpe?g|png|gif|webp)$/i.test(a.url));
   if (images.length === 0) return '';
@@ -93,12 +101,33 @@ function gallery(attrs, postId) {
 }
 
 const SMILIES = {
-  ':)': '🙂', ':-)': '🙂', ';)': '😉', ';-)': '😉', ':D': '😀', ':-D': '😀', ':(': '🙁', ':-(': '🙁',
-  ':P': '😛', ':-P': '😛', ':o': '😮', ':-o': '😮', ':lol:': '😆', ':oops:': '😳', ':cry:': '😥',
-  '8)': '😎', '8-)': '😎', ':?': '😕', ':|': '😐', ':x': '😡', ':mrgreen:': '😀', ':twisted:': '😈',
+  ':)': '🙂',
+  ':-)': '🙂',
+  ';)': '😉',
+  ';-)': '😉',
+  ':D': '😀',
+  ':-D': '😀',
+  ':(': '🙁',
+  ':-(': '🙁',
+  ':P': '😛',
+  ':-P': '😛',
+  ':o': '😮',
+  ':-o': '😮',
+  ':lol:': '😆',
+  ':oops:': '😳',
+  ':cry:': '😥',
+  '8)': '😎',
+  '8-)': '😎',
+  ':?': '😕',
+  ':|': '😐',
+  ':x': '😡',
+  ':mrgreen:': '😀',
+  ':twisted:': '😈',
 };
 const smileyRe = new RegExp(
-  `(^|\\s)(${Object.keys(SMILIES).map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})(?=\\s|$)`,
+  `(^|\\s)(${Object.keys(SMILIES)
+    .map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+    .join('|')})(?=\\s|$)`,
   'g',
 );
 
@@ -155,7 +184,9 @@ for (const item of items) {
 async function render(item) {
   const postId = Number(text(item['wp:post_id']));
   let body = text(item['content:encoded']).replace(/\r\n/g, '\n');
-  body = body.replace(/https?:\/\/(?:www\.)?blog\.sue-chi\.fr(?=[/"'\s)])/g, (m, offset, all) => (all[offset + m.length] === '/' ? '' : '/'));
+  body = body.replace(/https?:\/\/(?:www\.)?blog\.sue-chi\.fr(?=[/"'\s)])/g, (m, offset, all) =>
+    all[offset + m.length] === '/' ? '' : '/',
+  );
   body = body.replace(/<!--more(.*?)?-->/g, '').replace(/<!--nextpage-->/g, '');
 
   // Galleries become placeholders so that wpautop does not touch their markup.

@@ -69,11 +69,7 @@ export const getStaticPaths = (async () => {
 
   // Posts link to their neighbours: previous is older, next is newer.
   posts.forEach((entry, i) =>
-    add(
-      entry.data.permalink,
-      { kind: 'entry', entry, previous: posts[i + 1], next: posts[i - 1] },
-      `post ${entry.id}`,
-    ),
+    add(entry.data.permalink, { kind: 'entry', entry, previous: posts[i + 1], next: posts[i - 1] }, `post ${entry.id}`),
   );
   for (const entry of pages) add(entry.data.permalink, { kind: 'entry', entry }, `page ${entry.id}`);
   const archives: Archive[] = [];
@@ -97,7 +93,13 @@ export const getStaticPaths = (async () => {
   }
 
   // WordPress also listed every post of the only author at /author/sue/.
-  archives.push({ title: 'Sue', heading: { label: 'Author', value: 'Sue' }, posts, base: '/author/sue/', bodyClass: 'archive author' });
+  archives.push({
+    title: 'Sue',
+    heading: { label: 'Author', value: 'Sue' },
+    posts,
+    base: '/author/sue/',
+    bodyClass: 'archive author',
+  });
 
   // The menu's "Projet photo" years: the weekly photo challenge of 2012 and
   // 2013 (Projet Photo 52) and of 2014 (PPR 2014), found by title or tag.
@@ -132,7 +134,13 @@ export const getStaticPaths = (async () => {
     }
   }
   for (const [base, d] of byDate) {
-    archives.push({ title: d.title, heading: { label: d.label, value: d.value }, posts: d.posts, base, bodyClass: 'archive date' });
+    archives.push({
+      title: d.title,
+      heading: { label: d.label, value: d.value },
+      posts: d.posts,
+      base,
+      bodyClass: 'archive date',
+    });
   }
 
   for (const { posts: archivePosts, ...archive } of archives) {
@@ -152,6 +160,7 @@ export const getStaticPaths = (async () => {
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 const props = Astro.props;
 ---
+
 {props.kind === 'entry' && (
   <Base
     title={props.entry.data.title}
@@ -169,7 +178,12 @@ const props = Astro.props;
     permalink={props.page.path}
     bodyClass={props.archive.bodyClass}
   >
-    <PostGrid posts={props.page.posts} heading={props.archive.heading} older={props.page.older} newer={props.page.newer} />
+    <PostGrid
+      posts={props.page.posts}
+      heading={props.archive.heading}
+      older={props.page.older}
+      newer={props.page.newer}
+    />
   </Base>
 )}
 {props.kind === 'home' && (

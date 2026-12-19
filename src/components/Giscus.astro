@@ -6,6 +6,7 @@ import { giscusEnabled as enabled } from '../lib/services';
 
 const g = site.services.giscus;
 ---
+
 {enabled && (
   <div class="giscus-area">
     <h3 id="reply-title">Laisser un commentaire</h3>
@@ -24,6 +25,7 @@ const g = site.services.giscus;
       data-theme="preferred_color_scheme"
       data-lang="fr"
       crossorigin="anonymous"
-      async></script>
+      async
+    ></script>
   </div>
 )}

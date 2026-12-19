@@ -17,7 +17,11 @@ const postsDir = join(root, 'src/content/posts');
 const outDir = join(root, 'public/thumbs');
 const mapFile = join(root, 'src/data/thumbs.json');
 const sourcesFile = join(root, '.cache/thumbs-sources.txt');
-const exists = (p) => access(p).then(() => true, () => false);
+const exists = (p) =>
+  access(p).then(
+    () => true,
+    () => false,
+  );
 
 await mkdir(outDir, { recursive: true });
 await mkdir(join(root, '.cache'), { recursive: true });
@@ -65,7 +69,11 @@ for (const name of (await readdir(postsDir)).sort()) {
   const target = join(root, 'public', thumb);
   if (previous.get(id) !== source || !(await exists(target))) {
     try {
-      await sharp(join(root, 'public', source)).rotate().resize(360, 360, { fit: 'cover' }).jpeg({ quality: 80 }).toFile(target);
+      await sharp(join(root, 'public', source))
+        .rotate()
+        .resize(360, 360, { fit: 'cover' })
+        .jpeg({ quality: 80 })
+        .toFile(target);
       made += 1;
     } catch (error) {
       console.warn(`Skipped ${source}: ${error.message}`);
@@ -85,7 +93,14 @@ for (const name of await readdir(outDir)) {
     removed += 1;
   }
 }
-await writeFile(sourcesFile, Object.entries(sources).map(([id, source]) => `${id} ${source}`).join('\n') + '\n');
+await writeFile(
+  sourcesFile,
+  Object.entries(sources)
+    .map(([id, source]) => `${id} ${source}`)
+    .join('\n') + '\n',
+);
 
 await writeFile(mapFile, JSON.stringify(map, null, 2) + '\n');
-console.log(`Thumbnails: ${Object.keys(map).length} posts (${made} new, ${removed} removed), ${missing} with only missing images`);
+console.log(
+  `Thumbnails: ${Object.keys(map).length} posts (${made} new, ${removed} removed), ${missing} with only missing images`,
+);

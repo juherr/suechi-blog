@@ -25,6 +25,7 @@ const date = entry.data.date;
 const post: Post | undefined = entry.collection === 'posts' ? entry : undefined;
 const thumb = post ? thumbnail(post) : undefined;
 ---
+
 <article
   class:list={[entry.collection === 'posts' ? 'post' : 'page', 'hentry']}
   data-pagefind-body
@@ -43,20 +44,35 @@ const thumb = post ? thumbnail(post) : undefined;
     <footer class="entry-meta">
       {!features.commentsOpen && (comments.length > 0 || giscusEnabled) && (
         <span class="comments-link">
-          <a href="#comments" aria-controls="comments" aria-label={`${comments.length} commentaires`} data-imported={comments.length}>
-            <span class="tail"></span><span class="count">{comments.length}</span>
+          <a
+            href="#comments"
+            aria-controls="comments"
+            aria-label={`${comments.length} commentaires`}
+            data-imported={comments.length}
+          >
+            <span class="tail"></span>
+            <span class="count">{comments.length}</span>
           </a>
         </span>
       )}
       <div class="entry-meta-wrapper">
         <span class="post-date">
           <a href={entry.data.permalink} title={wpTime(date)} rel="bookmark">
-            <time class="entry-date" datetime={date.toISOString()}>{longDate(post ? postDay(post) : date)}</time>
+            <time class="entry-date" datetime={date.toISOString()}>
+              {longDate(post ? postDay(post) : date)}
+            </time>
           </a>
         </span>
         {entry.data.tags.length > 0 && (
           <span class="tags-links">
-            {entry.data.tags.map((name, i) => (<>{i > 0 && ', '}<a href={termLink('tag', name)} rel="tag">{name}</a></>))}
+            {entry.data.tags.map((name, i) => (
+              <>
+                {i > 0 && ', '}
+                <a href={termLink('tag', name)} rel="tag">
+                  {name}
+                </a>
+              </>
+            ))}
           </span>
         )}
       </div>
@@ -69,7 +85,9 @@ const thumb = post ? thumbnail(post) : undefined;
     {previous && (
       <div class="nav-previous">
         <a href={previous.data.permalink} rel="prev" title={previous.data.title}>
-          <span class="arrow" aria-hidden="true">←</span>
+          <span class="arrow" aria-hidden="true">
+            ←
+          </span>
           <span class="screen-reader-text">Article précédent : {previous.data.title}</span>
         </a>
       </div>
@@ -77,7 +95,9 @@ const thumb = post ? thumbnail(post) : undefined;
     {next && (
       <div class="nav-next">
         <a href={next.data.permalink} rel="next" title={next.data.title}>
-          <span class="arrow" aria-hidden="true">→</span>
+          <span class="arrow" aria-hidden="true">
+            →
+          </span>
           <span class="screen-reader-text">Article suivant : {next.data.title}</span>
         </a>
       </div>

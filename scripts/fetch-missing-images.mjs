@@ -11,7 +11,11 @@ import { dirname, join } from 'node:path';
 
 const OLD_SITE = 'https://blog.sue-chi.fr';
 const root = new URL('..', import.meta.url).pathname;
-const exists = (p) => access(p).then(() => true, () => false);
+const exists = (p) =>
+  access(p).then(
+    () => true,
+    () => false,
+  );
 
 const sources = [join(root, 'src/styles/spun.css')];
 for (const folder of ['posts', 'pages']) {

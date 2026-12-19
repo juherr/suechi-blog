@@ -22,6 +22,7 @@ const canonical = permalink && Astro.site ? new URL(permalink, Astro.site).href 
 const metaDescription = description || site.description;
 const current = Astro.url.pathname;
 ---
+
 <!doctype html>
 <html lang={site.language}>
   <head>
@@ -49,12 +50,20 @@ const current = Astro.url.pathname;
       <header id="masthead" class="site-header">
         <div class="header-wrapper">
           <div class="site-branding">
-            <p class="site-title"><a href="/" rel="home">{site.name}</a></p>
+            <p class="site-title">
+              <a href="/" rel="home">
+                {site.name}
+              </a>
+            </p>
           </div>
         </div>
         <nav class="site-navigation main-navigation" aria-label="Menu">
-          <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu">Menu</button>
-          <a class="screen-reader-text" href="#content">Aller au contenu</a>
+          <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu">
+            Menu
+          </button>
+          <a class="screen-reader-text" href="#content">
+            Aller au contenu
+          </a>
           <ul class="menu" id="main-menu">
             {site.nav.map((item, i) =>
               item.children ? (
@@ -91,21 +100,37 @@ const current = Astro.url.pathname;
             <slot />
           </div>
         </div>
-        <button class="sidebar-link" type="button" aria-expanded="false" aria-controls="secondary" aria-label="Afficher les widgets">+</button>
+        <button
+          class="sidebar-link"
+          type="button"
+          aria-expanded="false"
+          aria-controls="secondary"
+          aria-label="Afficher les widgets"
+        >
+          +
+        </button>
         <Sidebar />
       </div>
 
       <footer id="colophon" class="site-footer">
         <div class="site-info">
-          {site.name} · Thème : Spun par <a href="http://carolinemoore.net/" rel="designer">Caroline Moore</a> ·{" "}
-          <a href="/rss.xml">RSS</a>
+          {site.name} · Thème : Spun par{' '}
+          <a href="http://carolinemoore.net/" rel="designer">
+            Caroline Moore
+          </a>{' '}
+          · <a href="/rss.xml">RSS</a>
         </div>
       </footer>
     </div>
 
     <Lightbox />
     {goatcounterCode && (
-      <script is:inline data-goatcounter={`https://${goatcounterCode}.goatcounter.com/count`} async src="//gc.zgo.at/count.js"></script>
+      <script
+        is:inline
+        data-goatcounter={`https://${goatcounterCode}.goatcounter.com/count`}
+        async
+        src="//gc.zgo.at/count.js"
+      ></script>
     )}
 
     <script>

@@ -1,5 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { dateParts, longDate, monthYear, paginate, postDay, routeParam, wpTime, type Post } from '../../src/lib/content';
+import {
+  dateParts,
+  longDate,
+  monthYear,
+  paginate,
+  postDay,
+  routeParam,
+  wpTime,
+  type Post,
+} from '../../src/lib/content';
 
 // Only the fields the helpers read.
 const post = (permalink: string, date = '2013-04-14T10:00:00Z') =>

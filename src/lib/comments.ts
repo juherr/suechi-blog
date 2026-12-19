@@ -39,20 +39,52 @@ export function threaded(comments: WpComment[]): CommentNode[] {
 }
 
 const escape = (s: string) =>
-  s.replace(/&(?!(?:#\d+|#x[\da-f]+|[a-z]+);)/gi, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  s
+    .replace(/&(?!(?:#\d+|#x[\da-f]+|[a-z]+);)/gi, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
 
 const SIMPLE_TAGS = ['b', 'strong', 'i', 'em', 'u', 'strike', 'del', 'blockquote', 'code', 'q', 'cite'];
 
 // WordPress's default smiley conversion (convert_smilies).
 const SMILIES: Record<string, string> = {
-  ':)': '🙂', ':-)': '🙂', ':smile:': '🙂', ';)': '😉', ';-)': '😉', ':wink:': '😉',
-  ':D': '😀', ':-D': '😀', ':grin:': '😀', ':(': '🙁', ':-(': '🙁', ':sad:': '🙁',
-  ':P': '😛', ':-P': '😛', ':razz:': '😛', ':o': '😮', ':-o': '😮', ':eek:': '😮',
-  ':lol:': '😆', ':x': '😡', ':-x': '😡', ':mad:': '😡', ':oops:': '😳', ':cry:': '😥',
-  '8)': '😎', '8-)': '😎', ':cool:': '😎', ':?': '😕', ':-?': '😕', ':|': '😐', ':-|': '😐',
+  ':)': '🙂',
+  ':-)': '🙂',
+  ':smile:': '🙂',
+  ';)': '😉',
+  ';-)': '😉',
+  ':wink:': '😉',
+  ':D': '😀',
+  ':-D': '😀',
+  ':grin:': '😀',
+  ':(': '🙁',
+  ':-(': '🙁',
+  ':sad:': '🙁',
+  ':P': '😛',
+  ':-P': '😛',
+  ':razz:': '😛',
+  ':o': '😮',
+  ':-o': '😮',
+  ':eek:': '😮',
+  ':lol:': '😆',
+  ':x': '😡',
+  ':-x': '😡',
+  ':mad:': '😡',
+  ':oops:': '😳',
+  ':cry:': '😥',
+  '8)': '😎',
+  '8-)': '😎',
+  ':cool:': '😎',
+  ':?': '😕',
+  ':-?': '😕',
+  ':|': '😐',
+  ':-|': '😐',
 };
 const SMILEY_RE = new RegExp(
-  `(^|\\s)(${Object.keys(SMILIES).map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})(?=\\s|$)`,
+  `(^|\\s)(${Object.keys(SMILIES)
+    .map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+    .join('|')})(?=\\s|$)`,
   'g',
 );
 
@@ -80,7 +112,20 @@ export function commentHtml(text: string): string {
     .join('\n');
 }
 
-const MONTHS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+const MONTHS = [
+  'janvier',
+  'février',
+  'mars',
+  'avril',
+  'mai',
+  'juin',
+  'juillet',
+  'août',
+  'septembre',
+  'octobre',
+  'novembre',
+  'décembre',
+];
 
 /** "14 avril 2013 à 21 h 34 min", from the blog's local time of the comment. */
 export function commentDate(localDate: string) {
