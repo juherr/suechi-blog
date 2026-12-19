@@ -7,7 +7,8 @@ sur GitHub Pages.
 ## Profil L1
 
 Ce dépôt relève du profil **Astro Site L1** : site statique, sans backend,
-sans secret, sans donnée personnelle dans le dépôt. Les seuls services tiers
+sans secret dans le dépôt (le seul secret Actions est la clé des empreintes des
+articles protégés), sans donnée personnelle dans le dépôt. Les seuls services tiers
 sont Giscus (nouveaux commentaires, sur GitHub Discussions) et, s'il est un
 jour configuré, GoatCounter (`src/data/site.json`, champ `services`).
 
@@ -37,7 +38,7 @@ Toute pull request doit passer, en local comme en CI (outils installés par
 
 ```sh
 npm ci
-npm run verify   # check, lint, check:adr, test:unit, build, test:html, test:seo, test:site, test:e2e
+npm run verify   # check, lint, check:adr, test:unit, build, test:html, test:seo, test:site, test:canary, test:e2e
 npm run audit    # vulnérabilités hautes et critiques
 ```
 
@@ -51,6 +52,7 @@ npm run audit    # vulnérabilités hautes et critiques
 | `npm run test:html`                              | html-validate, avec cliquet sur les erreurs connues du corpus               |
 | `npm run test:seo`                               | Indexation, sitemap, titres, descriptions, données structurées              |
 | `npm run test:site`                              | Parité avec l'inventaire WordPress, commentaires, ancres, galeries          |
+| `npm run test:canary`                            | Fuite témoin : le contrôle des articles protégés la détecte (avec la clé)   |
 | `npm run test:e2e`                               | Playwright et axe-core (WCAG 2.2 AA), clavier, reflow, sans JavaScript      |
 | `npm run test:lighthouse`                        | Budgets Lighthouse CI                                                       |
 | `actionlint`, `zizmor .github`, `gitleaks git .` | Workflows et absence de secrets                                             |
