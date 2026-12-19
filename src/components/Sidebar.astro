@@ -11,10 +11,10 @@ const categories = usedCategories(posts);
 const tags = tagCloud(posts);
 ---
 
-<div id="secondary" class="widget-area" role="complementary" aria-label="Archives, catégories, liens et étiquettes">
+<aside id="secondary" class="widget-area" aria-label="Archives, catégories, liens et étiquettes">
   <div class="widget-columns">
     <div class="widget-column three">
-      <aside class="widget widget_archive">
+      <section class="widget widget_archive">
         <h2 class="widget-title">Archives</h2>
         <ul>
           {months.map((m) => (
@@ -23,21 +23,23 @@ const tags = tagCloud(posts);
             </li>
           ))}
         </ul>
-      </aside>
+      </section>
     </div>
     <div class="widget-column three">
       {features.search && (
-        <aside class="widget widget_search">
+        <section class="widget widget_search">
           <form method="get" id="searchform" action="/search/" role="search">
             <label for="s" class="screen-reader-text">
               Rechercher
             </label>
             <input type="search" class="field" name="q" id="s" placeholder="Rechercher…" />
-            <input type="submit" class="submit" id="searchsubmit" value="Go" />
+            <button type="submit" class="submit" id="searchsubmit">
+              Go
+            </button>
           </form>
-        </aside>
+        </section>
       )}
-      <aside class="widget widget_categories">
+      <section class="widget widget_categories">
         <h2 class="widget-title">Catégories</h2>
         <ul>
           {categories.map((c) => (
@@ -46,8 +48,8 @@ const tags = tagCloud(posts);
             </li>
           ))}
         </ul>
-      </aside>
-      <aside class="widget widget_links">
+      </section>
+      <section class="widget widget_links">
         <h2 class="widget-title">Liens</h2>
         <ul>
           {site.links.map((l) => (
@@ -58,10 +60,10 @@ const tags = tagCloud(posts);
             </li>
           ))}
         </ul>
-      </aside>
+      </section>
     </div>
     <div class="widget-column three">
-      <aside class="widget widget_tag_cloud">
+      <section class="widget widget_tag_cloud">
         <h2 class="widget-title">Étiquettes</h2>
         <div class="tagcloud">
           {tags.map((t) => (
@@ -76,7 +78,7 @@ const tags = tagCloud(posts);
             </>
           ))}
         </div>
-      </aside>
+      </section>
     </div>
   </div>
-</div>
+</aside>

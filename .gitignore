@@ -7,3 +7,6 @@ dist/
 public/thumbs/
 src/data/thumbs.json
 .cache/
+test-results/
+playwright-report/
+.lighthouseci/

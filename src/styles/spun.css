@@ -76,6 +76,14 @@ td {
   padding: 0;
   vertical-align: baseline;
 }
+/* The reset above removes the browsers' focus outline: show one again for
+   keyboard users only (WCAG 2.2 focus visible), mouse clicks are unchanged. */
+:focus-visible {
+  outline: 2px solid #333;
+  outline-offset: 2px;
+  /* Spun animates "all" properties of links: the outline must show at once. */
+  transition: none;
+}
 html {
   font-size: 62.5%;
   overflow-y: scroll;
@@ -463,9 +471,10 @@ a:active {
   margin: 0;
   padding: 0;
 }
+/* Spun used #999 here; #767676 is the closest grey with a 4.5:1 contrast on white (WCAG 2.2 AA). */
 .main-navigation a,
 .main-navigation a:visited {
-  color: #999;
+  color: #767676;
   display: block;
 }
 .main-navigation a:hover {
@@ -476,7 +485,7 @@ a:active {
   background: none;
   border: 0;
   border-radius: 0;
-  color: #999;
+  color: #767676;
   cursor: pointer;
   font: inherit;
   letter-spacing: inherit;
@@ -613,7 +622,8 @@ a:active {
 .page-header h1 {
   background: #444;
   border-radius: 180px;
-  color: rgba(255, 255, 255, 0.13);
+  /* Spun used 13 % white; 45 % gives the 3:1 contrast WCAG 2.2 AA asks for large text. */
+  color: rgba(255, 255, 255, 0.45);
   display: block;
   float: left;
   font-family: Baskerville, 'Playfair Display', 'Times New Roman', serif;
@@ -714,6 +724,12 @@ video {
 .tags-links {
   display: block;
   max-width: 90%;
+}
+/* The date link is a 24 px high target (WCAG 2.2 target size), without moving the line. */
+.post-date a {
+  display: inline-block;
+  margin: -5px 0;
+  padding: 5px 0;
 }
 .comments-link a,
 .comments-link a:visited {
@@ -1069,17 +1085,26 @@ body.widgets-open {
 }
 
 /* =Lightbox, replaces the Jetpack carousel */
+/* A native <dialog>: its default box is reset to cover the whole screen. */
 .lightbox {
   align-items: center;
   background: rgba(0, 0, 0, 0.92);
-  display: none;
+  border: 0;
+  height: 100%;
   inset: 0;
   justify-content: center;
+  margin: 0;
+  max-height: none;
+  max-width: none;
+  padding: 0;
   position: fixed;
-  z-index: 100000;
+  width: 100%;
 }
-.lightbox.open {
+.lightbox[open] {
   display: flex;
+}
+.lightbox::backdrop {
+  background: transparent;
 }
 .lightbox figure {
   margin: 0;
@@ -1278,4 +1303,23 @@ body.widgets-open {
     height: 40px;
     line-height: 36px;
   }
+}
+
+/* =Without JavaScript: the buttons that open the menu and the widgets do
+   nothing, so the menu and the widgets are shown in the page instead, and
+   sub-menus open with the keyboard focus as well as on hover. */
+.no-js .menu-toggle,
+.no-js .sidebar-link {
+  display: none;
+}
+.no-js .main-navigation .menu {
+  display: block;
+}
+.no-js .main-navigation .menu-item-has-children:focus-within > .sub-menu {
+  display: block;
+}
+.no-js .widget-area {
+  background: none;
+  display: block;
+  position: static;
 }

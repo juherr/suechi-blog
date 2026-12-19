@@ -1,12 +1,14 @@
 ---
 // Replaces Jetpack's carousel and the old "lightbox[...]" links: a click on a
 // photo that links to an image file opens it full screen, with previous /
-// next among the photos of the same post.
+// next among the photos of the same post. A native <dialog> opened with
+// showModal() keeps the keyboard focus inside, closes on Escape and gives
+// the focus back to the photo link when it closes. Without JavaScript, the
+// link simply opens the image file.
 ---
 
-<div class="lightbox" role="dialog" aria-modal="true" aria-label="Photo" hidden>
+<dialog class="lightbox" aria-label="Photo">
   <figure>
-    <img alt="" />
     <figcaption></figcaption>
   </figure>
   <button class="lb-prev" type="button" aria-label="Photo précédente">
@@ -18,17 +20,22 @@
   <button class="lb-close" type="button" aria-label="Fermer">
     ×
   </button>
-</div>
+</dialog>
 
 <script>
   const IMAGE = /\.(jpe?g|png|gif|webp)(\?.*)?$/i;
 
-  const box = document.querySelector<HTMLElement>('.lightbox');
-  const img = box?.querySelector('img');
+  const box = document.querySelector<HTMLDialogElement>('dialog.lightbox');
+  const figure = box?.querySelector('figure');
   const caption = box?.querySelector('figcaption');
-  if (box && img && caption) setUp(box, img, caption);
+  if (box && figure && caption) setUp(box, figure, caption);
 
-  function setUp(box: HTMLElement, img: HTMLImageElement, caption: HTMLElement) {
+  function setUp(box: HTMLDialogElement, figure: HTMLElement, caption: HTMLElement) {
+    // The <img> is created on first use: an empty one would be invalid HTML.
+    const img = document.createElement('img');
+    img.alt = '';
+    figure.prepend(img);
+
     const links = [...document.querySelectorAll<HTMLAnchorElement>('.entry-content a')].filter(
       (a) => IMAGE.test(a.getAttribute('href') ?? '') && a.querySelector('img'),
     );
@@ -37,6 +44,7 @@
     function show(index: number) {
       current = (index + links.length) % links.length;
       const link = links[current];
+      if (!link) return;
       const thumb = link.querySelector('img');
       img.src = link.href;
       img.alt = thumb?.alt ?? '';
@@ -48,14 +56,7 @@
         link.title ||
         thumb?.title ||
         '';
-      box.hidden = false;
-      box.classList.add('open');
-    }
-    function close() {
-      box.classList.remove('open');
-      box.hidden = true;
-      img.removeAttribute('src');
-      links[current]?.focus();
+      if (!box.open) box.showModal();
     }
 
     links.forEach((link, index) =>
@@ -67,13 +68,13 @@
     );
     box.querySelector('.lb-prev')?.addEventListener('click', () => show(current - 1));
     box.querySelector('.lb-next')?.addEventListener('click', () => show(current + 1));
-    box.querySelector('.lb-close')?.addEventListener('click', close);
+    box.querySelector('.lb-close')?.addEventListener('click', () => box.close());
+    // A click on the dark background (the dialog itself, not its content) closes it.
     box.addEventListener('click', (event) => {
-      if (event.target === box) close();
+      if (event.target === box) box.close();
     });
-    addEventListener('keydown', (event) => {
-      if (box.hidden) return;
-      if (event.key === 'Escape') close();
+    box.addEventListener('close', () => img.removeAttribute('src'));
+    box.addEventListener('keydown', (event) => {
       if (event.key === 'ArrowLeft') show(current - 1);
       if (event.key === 'ArrowRight') show(current + 1);
     });
