@@ -13,7 +13,7 @@ interface Props {
 
 const { posts, heading, older, newer } = Astro.props;
 ---
-<div class="grid">
+<div class="grid" data-infinite-grid>
   {heading && (
     <header class="page-header">
       <h1 class="page-title">{heading.label} <span>{heading.value}</span></h1>
@@ -45,3 +45,54 @@ const { posts, heading, older, newer } = Astro.props;
     )}
   </nav>
 )}
+
+{older && <div class="infinite-loader" data-infinite-loader data-next={older} aria-hidden="true"></div>}
+
+<script>
+  // Infinite scroll: when the end of the grid comes into view, the next
+  // older page (/page/N/) is fetched and its posts are added to the grid.
+  // The /page/N/ pages stay as they are, for old links, search engines and
+  // browsers without JavaScript.
+  const grid = document.querySelector<HTMLElement>('[data-infinite-grid]');
+  const loader = document.querySelector<HTMLElement>('[data-infinite-loader]');
+  if (grid && loader && 'IntersectionObserver' in window) {
+    document.body.classList.add('infinite');
+    let next: string | undefined = loader.dataset.next;
+    let busy = false;
+    const status = document.createElement('p');
+    status.className = 'infinite-status';
+    status.setAttribute('role', 'status');
+    loader.after(status);
+
+    const load = async () => {
+      if (busy || !next) return;
+      busy = true;
+      status.textContent = 'Chargement…';
+      try {
+        const response = await fetch(next);
+        if (!response.ok) throw new Error(String(response.status));
+        const page = new DOMParser().parseFromString(await response.text(), 'text/html');
+        for (const post of page.querySelectorAll('[data-infinite-grid] > article')) grid.append(document.importNode(post, true));
+        next = page.querySelector<HTMLElement>('[data-infinite-loader]')?.dataset.next;
+        status.textContent = '';
+        if (!next) {
+          observer.disconnect();
+          loader.remove();
+        }
+      } catch {
+        // Keep the arrow to the older page if loading fails.
+        status.textContent = '';
+        observer.disconnect();
+        document.body.classList.remove('infinite');
+      } finally {
+        busy = false;
+      }
+      // The new posts may not fill the screen: check again.
+      if (next && loader.getBoundingClientRect().top < window.innerHeight + 600) load();
+    };
+    const observer = new IntersectionObserver((entries) => entries.some((e) => e.isIntersecting) && load(), {
+      rootMargin: '0px 0px 600px 0px',
+    });
+    observer.observe(loader);
+  }
+</script>

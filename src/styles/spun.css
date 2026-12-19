@@ -260,14 +260,27 @@ li.comment { border-top: 1px solid #eee; clear: both; margin: 2em 0 0; padding: 
 .comment-meta a, .comment-meta a:visited { color: #444; }
 .comments-closed { color: #999; font-size: 1.4rem; font-style: italic; margin: 3em 0 0; }
 
+/* =Infinite scroll: older posts load at the end of the grid */
+.infinite .paging-navigation .nav-previous { display: none; }
+.infinite-loader { clear: both; height: 1px; }
+.infinite-status { clear: both; color: #999; font-family: Quicksand, Helvetica, Arial, sans-serif; font-size: 1.2rem; padding: 2em 0; text-align: center; text-transform: uppercase; }
+
 /* =Widgets, shown with the round + button */
 .sidebar-link {
-  background: #444; border-radius: 40px; clear: both; color: #fff; cursor: pointer; display: block; font-size: 1.8rem;
-  line-height: 40px; margin: 2em auto 0; padding: 0; text-align: center; width: 40px; height: 40px;
+  background: #444; border-radius: 40px; bottom: 20px; color: #fff; cursor: pointer; display: block; font-size: 1.8rem;
+  line-height: 40px; padding: 0; position: fixed; right: 20px; text-align: center; width: 40px; height: 40px; z-index: 100001;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
 }
 .sidebar-link[aria-expanded="true"] { line-height: 36px; }
-.widget-area { clear: both; display: none; padding: 50px 0; }
+/* The widgets open over the page, so they stay reachable while the grid
+   keeps loading posts as you scroll. */
+.widget-area {
+  background: rgba(255, 255, 255, .97); display: none; inset: 0; overflow-y: auto; overscroll-behavior: contain;
+  padding: 60px 0 80px; position: fixed; z-index: 100000;
+}
 .widget-area.open { display: block; }
+.widget-area .widget-columns { margin: 0 auto; max-width: 1100px; overflow: hidden; padding: 0 20px; }
+body.widgets-open { overflow: hidden; }
 .widget { font-size: 1.6rem; font-weight: 100; margin: 0 0 3em; }
 .widget-title { font-size: 2.4rem; margin: 0 0 .5em 0; }
 .widget-column { float: left; margin: 0 5%; width: 23%; }
