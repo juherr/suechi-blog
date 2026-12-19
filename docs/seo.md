@@ -201,10 +201,16 @@ l'ouverture des commentaires, puis que le fil s'affiche.
 Décalages de mise en page (CLS) corrigés ensuite (issue #13), budgets
 ramenés à 0,05 :
 
-- Recherche : 0,22 → 0. Les résultats s'inséraient au-dessus du message
-  d'état et du pied de page, qui descendaient. Pendant une recherche, la
-  grille garde un écran de place (classe `is-searching`, posée avant le
-  premier affichage) ; sans résultat, le message s'affiche dans cette place.
+- Recherche : 0,22 → 0 sur la page mesurée (« australie », 21 résultats).
+  Les résultats s'inséraient au-dessus du message d'état et du pied de page,
+  qui descendaient. Le message d'état (compteur, « Recherche… », aucun
+  résultat, erreur) est maintenant au-dessus de la grille, avec la place de
+  deux lignes. Pendant la recherche seulement, la grille garde un écran de
+  place (classe `is-searching`, posée avant le premier affichage), rendue dès
+  que les résultats sont affichés. Limite connue, mesurée en local avec
+  ralentissement : quand il y a 0 à 3 résultats, le pied de page remonte en
+  rendant cette place (CLS 0,08 sur ordinateur, 0,14 à 0,20 sur mobile). Le
+  garder hors de l'écran demanderait un grand espace vide permanent.
 - Article « Bleu » : 0,12 → 0. La cause n'était pas les images (elles ont
   leurs dimensions) mais la police du texte, Overlock, qui remplaçait la
   police de secours après le premier affichage et déplaçait les paragraphes.

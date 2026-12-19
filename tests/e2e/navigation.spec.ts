@@ -94,14 +94,16 @@ test.describe('widgets', () => {
     await expect(page).toHaveURL('/search/?q=australie');
     await expect(page.locator('#search-status')).toContainText('résultat');
     await expect(page.locator('#search-results article').first()).toBeVisible();
+    await expect(page.locator('#search-status')).toBeInViewport();
   });
 
   test('a search with no match says so', async ({ page }) => {
     await page.goto('/search/?q=zzzqqqxxx');
     await expect(page.locator('#search-status')).toHaveText('Aucun article ne correspond à cette recherche.');
-    // The room kept for the results pushes the status line out of view: the
-    // message is also shown in that room (no layout shift, docs/seo.md).
-    await expect(page.locator('#search-results .search-message')).toBeInViewport();
+    // The status line sits above the grid, in view, and the room kept while
+    // searching is given back (docs/seo.md).
+    await expect(page.locator('#search-status')).toBeInViewport();
+    await expect(page.locator('#search-results')).not.toHaveClass(/is-searching/);
   });
 });
 

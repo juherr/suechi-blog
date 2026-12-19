@@ -1079,12 +1079,15 @@ body.widgets-open {
 #search-results.is-searching {
   min-height: 100vh;
 }
+/* Above the results; room for two lines, so a longer message moves nothing. */
 .search-status {
-  clear: both;
   color: #999;
   font-family: var(--font-quicksand);
   font-size: 1.4rem;
-  padding: 2em 10px 0;
+  line-height: 1.5;
+  margin: 0;
+  min-height: 3em;
+  padding: 0 10px;
   text-transform: uppercase;
 }
 

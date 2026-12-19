@@ -12,6 +12,10 @@ import Base from '../layouts/Base.astro';
   bodyClass="search"
   permalink="/search/"
 >
+  <!-- The status line comes before the results, so it stays in view and the
+  count reads above them. It keeps room for two lines: its text changes
+  without moving the grid below it (layout shift). -->
+  <p class="search-status" id="search-status" aria-live="polite"></p>
   <div class="grid" id="search-results">
     <header class="page-header">
       <h1 class="page-title">
@@ -21,13 +25,12 @@ import Base from '../layouts/Base.astro';
     </header>
   </div>
   <!-- Before the first paint: while a query runs, the grid keeps a screen of
-  room for its results, so the status line and the footer below it do not
-  jump down when the results arrive (layout shift). -->
+  room, so the footer does not jump down when the results arrive. The room
+  is given back as soon as they are shown. -->
   <script is:inline>
     if (new URLSearchParams(location.search).get('q')?.trim())
       document.getElementById('search-results').classList.add('is-searching');
   </script>
-  <p class="search-status" id="search-status" aria-live="polite"></p>
 </Base>
 
 <script>
@@ -79,26 +82,14 @@ import Base from '../layouts/Base.astro';
       article.append(link);
       results.append(article);
     }
-    if (pages.length) status.textContent = `${search.results.length} résultat${search.results.length > 1 ? 's' : ''}`;
-    else showInGrid(results, status, 'Aucun article ne correspond à cette recherche.');
-  }
-
-  // The status line sits below the room kept for the results, out of view:
-  // a message that replaces the results is also shown in that room. The copy
-  // is hidden from screen readers, which hear the status line (aria-live).
-  function showInGrid(results: HTMLElement, status: HTMLElement, message: string) {
-    status.textContent = message;
-    if (!results.classList.contains('is-searching')) return;
-    const copy = document.createElement('p');
-    copy.className = 'search-status search-message';
-    copy.setAttribute('aria-hidden', 'true');
-    copy.textContent = message;
-    results.append(copy);
+    status.textContent = pages.length
+      ? `${search.results.length} résultat${search.results.length > 1 ? 's' : ''}`
+      : 'Aucun article ne correspond à cette recherche.';
   }
 
   if (results && status) {
-    run(results, status).catch(() =>
-      showInGrid(results, status, "La recherche n'est disponible que sur le site construit (npm run build)."),
-    );
+    run(results, status)
+      .catch(() => (status.textContent = "La recherche n'est disponible que sur le site construit (npm run build)."))
+      .finally(() => results.classList.remove('is-searching'));
   }
 </script>
