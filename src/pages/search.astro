@@ -12,6 +12,10 @@ import Base from '../layouts/Base.astro';
   bodyClass="search"
   permalink="/search/"
 >
+  <!-- The status line comes before the results, so it stays in view and the
+  count reads above them. It keeps room for two lines: its text changes
+  without moving the grid below it (layout shift). -->
+  <p class="search-status" id="search-status" aria-live="polite"></p>
   <div class="grid" id="search-results">
     <header class="page-header">
       <h1 class="page-title">
@@ -20,7 +24,13 @@ import Base from '../layouts/Base.astro';
       </h1>
     </header>
   </div>
-  <p class="search-status" id="search-status" aria-live="polite"></p>
+  <!-- Before the first paint: while a query runs, the grid keeps a screen of
+  room, so the footer does not jump down when the results arrive. The room
+  is given back as soon as they are shown. -->
+  <script is:inline>
+    if (new URLSearchParams(location.search).get('q')?.trim())
+      document.getElementById('search-results').classList.add('is-searching');
+  </script>
 </Base>
 
 <script>
@@ -76,9 +86,15 @@ import Base from '../layouts/Base.astro';
       ? `${search.results.length} résultat${search.results.length > 1 ? 's' : ''}`
       : 'Aucun article ne correspond à cette recherche.';
   }
+
   if (results && status) {
-    run(results, status).catch(
-      () => (status.textContent = "La recherche n'est disponible que sur le site construit (npm run build)."),
-    );
+    run(results, status)
+      .catch((error: unknown) => {
+        // Short enough for two lines at 320 px; the cause goes to the console
+        // (in development: the index only exists after npm run build).
+        console.error(error);
+        status.textContent = 'La recherche est indisponible pour le moment.';
+      })
+      .finally(() => results.classList.remove('is-searching'));
   }
 </script>

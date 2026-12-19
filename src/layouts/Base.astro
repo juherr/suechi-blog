@@ -70,8 +70,10 @@ const jsonLd = post
         author,
       }
     : undefined;
-// Fonts are self-hosted (astro.config.mjs). Only the two that every page shows
-// at once are preloaded: the site title (Playfair Display) and the text (Quicksand).
+// Fonts are self-hosted (astro.config.mjs). Every page preloads the site title
+// (Playfair Display) and the menu and meta text (Quicksand). A post also preloads
+// its body text (Overlock, regular): swapping it in after the first paint moved
+// the paragraphs of short posts (layout shift, docs/seo.md).
 // GoatCounter counts visits only on the production site, once its code is set.
 const analytics = env === 'production' ? goatcounterCode : '';
 ---
@@ -106,7 +108,7 @@ const analytics = env === 'production' ? goatcounterCode : '';
     {env === 'production' && <link rel="sitemap" href="/sitemap-index.xml" />}
     <Font cssVariable="--font-playfair" preload />
     <Font cssVariable="--font-quicksand" preload />
-    <Font cssVariable="--font-overlock" />
+    <Font cssVariable="--font-overlock" preload={post ? [{ weight: 400, style: 'normal' }] : false} />
   </head>
   <body class={bodyClass}>
     <div id="page" class="hfeed site">
