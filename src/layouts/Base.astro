@@ -24,9 +24,13 @@ const current = Astro.url.pathname;
 ---
 
 <!doctype html>
-<html lang={site.language}>
+<html lang={site.language} class="no-js">
   <head>
     <meta charset="utf-8" />
+    <!-- The menu, widgets and sub-menus stay usable without JavaScript (see .no-js in spun.css). -->
+    <script is:inline>
+      document.documentElement.classList.remove('no-js');
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     {metaDescription && <meta name="description" content={metaDescription} />}
@@ -96,9 +100,9 @@ const current = Astro.url.pathname;
 
       <div id="main" class="site-main">
         <div id="primary" class="content-area">
-          <div id="content" class="site-content" role="main">
+          <main id="content" class="site-content">
             <slot />
-          </div>
+          </main>
         </div>
         <button
           class="sidebar-link"

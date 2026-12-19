@@ -3,11 +3,11 @@
 // with the round comment counter, date and tags, the previous / next arrows
 // and the comments.
 import type { CollectionEntry } from 'astro:content';
-import { render } from 'astro:content';
 import Comments from './Comments.astro';
 import Share from './Share.astro';
 import { features, giscusEnabled } from '../lib/services';
 import { commentsFor } from '../lib/comments';
+import { labelImageLinks } from '../lib/entry-html';
 import { longDate, postDay, termLink, thumbnail, wpTime, type Post } from '../lib/content';
 
 interface Props {
@@ -17,7 +17,10 @@ interface Props {
 }
 
 const { entry, previous, next } = Astro.props;
-const { Content } = await render(entry);
+// The WordPress HTML is rendered from the entry and post-processed (names of
+// image-only links), so the HTML string is used instead of <Fragment set:html={labelImageLinks(html)} />.
+const html = entry.rendered?.html;
+if (html === undefined) throw new Error(`${entry.collection}/${entry.id} has no rendered HTML`);
 const isPost = entry.collection === 'posts';
 const comments = commentsFor(entry.data.wordpressId);
 const date = entry.data.date;
@@ -36,7 +39,7 @@ const thumb = post ? thumbnail(post) : undefined;
   </header>
 
   <div class="entry-content">
-    <Content />
+    <Fragment set:html={labelImageLinks(html)} />
     {isPost && features.share && <Share title={entry.data.title} permalink={entry.data.permalink} image={thumb} />}
   </div>
 
