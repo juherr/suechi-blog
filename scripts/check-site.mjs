@@ -176,7 +176,7 @@ for (const file of walk(dist)) {
 }
 const absentCounts = {};
 const checkAbsent = (kind, hashes, hashOf) => {
-  absentCounts[kind] = hashes.length;
+  absentCounts[kind] = hashes.size;
   let found = 0;
   for (const page of builtPaths) if (hashes.has(hashOf(page))) found++;
   if (found) fail(`${found} WordPress URL(s) of "${kind}" are built but must stay absent`);
