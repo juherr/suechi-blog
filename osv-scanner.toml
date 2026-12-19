@@ -1,0 +1,21 @@
+# OSV-Scanner exceptions (CI job "dependencies"). Each one has a reason and
+# an end date, after which the scan fails again until it is reviewed.
+
+# css-what < 8.1.0 (moderate), pulled by astro -> svgo 4.1.0 -> css-select.
+# svgo only runs at build time on the site's own SVG files, never on input
+# from visitors, and no fixed svgo release exists yet (svgo 4.1.0 requires
+# css-what ^7). Review when astro or svgo moves to css-what 8.1+.
+[[IgnoredVulns]]
+id = "GHSA-4x64-245j-54h4"
+ignoreUntil = 2027-03-19
+reason = "Build-time only (astro -> svgo), no visitor input; no fixed svgo release yet. Added 2026-12-19."
+
+[[IgnoredVulns]]
+id = "GHSA-2xp8-p559-r942"
+ignoreUntil = 2027-03-19
+reason = "Build-time only (astro -> svgo), no visitor input; no fixed svgo release yet. Added 2026-12-19."
+
+[[IgnoredVulns]]
+id = "GHSA-9j36-46c5-8qff"
+ignoreUntil = 2027-03-19
+reason = "Build-time only (astro -> svgo), no visitor input; no fixed svgo release yet. Added 2026-12-19."

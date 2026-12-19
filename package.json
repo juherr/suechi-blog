@@ -21,7 +21,8 @@
     "prebuild": "node scripts/make-thumbs.mjs",
     "postbuild": "pagefind --site dist",
     "import:content": "node scripts/import-wordpress.mjs",
-    "import:comments": "node scripts/extract-comments.mjs"
+    "import:comments": "node scripts/extract-comments.mjs",
+    "audit": "npm audit --audit-level=high"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.20",

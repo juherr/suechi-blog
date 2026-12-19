@@ -1,0 +1,26 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    # Leave a few days for a compromised release to be caught before it is proposed.
+    cooldown:
+      default-days: 7
+    groups:
+      # Minor and patch updates together; each major update gets its own pull request.
+      npm-minor-patch:
+        update-types: [minor, patch]
+    ignore:
+      # @astrojs/check only supports TypeScript 5 and 6.
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      actions-minor-patch:
+        update-types: [minor, patch]
