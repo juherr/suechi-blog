@@ -238,11 +238,14 @@ Fonts d'Astro et le fournisseur `local`, depuis les paquets npm figés par
 - Les vignettes rondes (`scripts/make-thumbs.mjs`) : sharp, 360 × 360, JPEG
   qualité 80, depuis l'original plutôt que la copie redimensionnée de
   WordPress. Reproductibles octet pour octet avec la même version de sharp.
-  Le cache local (`.cache/thumbs-sources.txt`) ne refait une vignette que si
-  l'image source change de chemin : une photo retouchée sous le même nom, un
-  réglage du script ou une mise à jour de sharp demandent
-  `rm -rf public/thumbs .cache`. La CI part de zéro à chaque build (environ
-  5 s), ce cas ne s'y pose pas.
+  Le cache local (`.cache/thumbs-sources.txt`) refait une vignette quand
+  l'image source change de chemin, de taille ou de date de modification (une
+  photo retouchée sous le même nom), et refait toutes les vignettes quand le
+  script ou la version de sharp ou de libvips change. Limite : une image
+  remplacée par une autre de même taille et de même date de modification
+  passerait inaperçue (un hash du contenu le verrait, au prix de relire
+  toutes les images à chaque build) ; `rm -rf public/thumbs .cache` refait
+  tout. La CI part de zéro à chaque build (environ 5 s).
 - Les vignettes ont leurs dimensions (`width`/`height`), les images des
   articles celles écrites par WordPress. Aucun texte alternatif n'est ajouté
   aux photos : seuls les liens qui n'ont qu'une image reçoivent un nom
