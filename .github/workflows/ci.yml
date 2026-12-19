@@ -25,6 +25,9 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+    outputs:
+      # "checked" only when the protected-post check really ran (with the key).
+      protected: ${{ steps.parity.outputs.protected }}
     env:
       # Preview builds are "noindex" (src/lib/seo.ts). The repository variable
       # SITE_ENV is set to "production" only at the DNS cutover (docs/seo.md).
@@ -61,7 +64,18 @@ jobs:
         run: npm run test:seo
       # Links, anchors, the old WordPress URLs, comments and galleries (tests/legacy-urls.json).
       - name: Site and WordPress parity checks
+        id: parity
         run: npm run test:site
+        env:
+          # Key of the protected-post fingerprints (scripts/lib/fingerprint.ts).
+          # Absent on Dependabot and fork pull requests: the check then says
+          # "SKIPPED" with a warning; any other run fails without it.
+          PROTECTED_FINGERPRINT_KEY: ${{ secrets.PROTECTED_FINGERPRINT_KEY }}
+      # Plants a fake protected page and expects the check above to catch it.
+      - name: Protected-post leak test
+        run: npm run test:canary
+        env:
+          PROTECTED_FINGERPRINT_KEY: ${{ secrets.PROTECTED_FINGERPRINT_KEY }}
       - name: Known vulnerabilities (high and critical)
         run: npm run audit
       # The site that passed the checks above is the one that gets published.
@@ -87,8 +101,26 @@ jobs:
           cache: ${{ github.ref != 'refs/heads/main' }}
       - name: Install dependencies
         run: npm ci
+      # The browser cache is keyed on the exact Playwright version in the lock
+      # file. This job only runs tests and never feeds the deployment, and it
+      # restores no cache on main, so a pull request cannot poison what is published.
+      - name: Read the Playwright version
+        id: playwright
+        run: echo "version=$(node -p "require('@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
+      - name: Restore the Playwright browser
+        id: playwright-cache
+        if: github.ref != 'refs/heads/main'
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ runner.arch }}-${{ steps.playwright.outputs.version }}
       - name: Install Chromium
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
         run: npx playwright install --with-deps chromium
+      # The cached browser still needs its system libraries.
+      - name: Install Chromium system dependencies
+        if: steps.playwright-cache.outputs.cache-hit == 'true'
+        run: npx playwright install-deps chromium
       - name: Build
         run: npm run build
       - name: End-to-end and accessibility tests
@@ -213,5 +245,15 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      # Never publish a site whose protected-post check was skipped, whatever
+      # the event that started the run.
+      - name: Protected posts were checked
+        env:
+          PROTECTED: ${{ needs.quality.outputs.protected }}
+        run: |
+          if [ "$PROTECTED" != checked ]; then
+            echo "::error::The protected-post check did not run with the key: not publishing."
+            exit 1
+          fi
       - id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
