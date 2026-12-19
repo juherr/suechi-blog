@@ -226,7 +226,11 @@ Fonts d'Astro et le fournisseur `local`, depuis les paquets npm figés par
 
 - L'API Fonts a été préférée à un `@font-face` écrit à la main : elle donne
   des noms de fichiers versionnés et des polices de repli ajustées aux
-  mesures de chaque police, qui limitent le décalage au chargement. Les
+  mesures de chaque police, qui limitent le décalage au chargement.
+  Exception : depuis Astro 7.4.14, une face italique n'a plus de repli
+  ajusté, et Playfair Display n'a que sa 400 italique. Son repli (Times New
+  Roman aux mesures d'Astro 7.4) est écrit à la main dans
+  `src/styles/spun.css`, dans `--font-title`. Les
   fournisseurs `fontsource` et `npm` d'Astro ont été écartés : le premier
   télécharge au build depuis un CDN, le second échoue sur les fichiers locaux
   (Astro 7.4).
