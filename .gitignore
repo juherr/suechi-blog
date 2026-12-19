@@ -6,3 +6,4 @@ dist/
 # Generated before each build by scripts/make-thumbs.mjs
 public/thumbs/
 src/data/thumbs.json
+.cache/

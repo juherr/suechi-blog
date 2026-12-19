@@ -1,5 +1,7 @@
 # Builds the site and publishes it on GitHub Pages at every push to main.
-# In the repository settings, Pages > Source must be "GitHub Actions".
+# In the repository settings, Pages > Source must be "GitHub Actions", and
+# Pages > Custom domain must hold the domain of public/CNAME: GitHub ignores
+# the CNAME file when a workflow deploys the site.
 name: Deploy to GitHub Pages
 
 on:
@@ -9,8 +11,6 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
@@ -28,7 +28,9 @@ jobs:
       # Round thumbnails are kept between runs: only new posts cost time.
       - uses: actions/cache@v4
         with:
-          path: public/thumbs
+          path: |
+            public/thumbs
+            .cache/thumbs-sources.txt
           key: thumbs-${{ hashFiles('src/content/posts/**') }}
           restore-keys: thumbs-
       - run: npm ci
@@ -40,6 +42,10 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    # Only the job that publishes gets the right to.
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

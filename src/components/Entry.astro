@@ -41,8 +41,8 @@ const thumb = isPost ? thumbnail(entry as Post) : undefined;
     <footer class="entry-meta">
       {!features.commentsOpen && (comments.length > 0 || giscusEnabled) && (
         <span class="comments-link">
-          <a href="#comments" aria-controls="comments" aria-label={`${comments.length} commentaires`}>
-            <span class="tail"></span>{comments.length}
+          <a href="#comments" aria-controls="comments" aria-label={`${comments.length} commentaires`} data-imported={comments.length}>
+            <span class="tail"></span><span class="count">{comments.length}</span>
           </a>
         </span>
       )}
@@ -83,8 +83,12 @@ const thumb = isPost ? thumbnail(entry as Post) : undefined;
   </nav>
 )}
 
-<div id="comments-toggle"></div>
-<Comments comments={comments} title={entry.data.title} permalink={entry.data.permalink} />
+{isPost && (
+  <>
+    <div id="comments-toggle"></div>
+    <Comments comments={comments} title={entry.data.title} permalink={entry.data.permalink} />
+  </>
+)}
 
 <script>
   // Clicking the round counter opens the comments, like Spun's toggle.js.
@@ -95,6 +99,18 @@ const thumb = isPost ? thumbnail(entry as Post) : undefined;
     event.preventDefault();
     const isOpen = comments?.classList.toggle('open');
     if (isOpen) document.getElementById('comments-toggle')?.scrollIntoView({ behavior: 'smooth' });
+  });
+  // Giscus reports how many new comments the discussion holds: add them to
+  // the imported WordPress count shown in the round counter.
+  const imported = Number(link?.dataset.imported ?? 0);
+  window.addEventListener('message', (event) => {
+    if (event.origin !== 'https://giscus.app' || !link) return;
+    const discussion = event.data?.giscus?.discussion;
+    if (!discussion) return;
+    const total = imported + (Number(discussion.totalCommentCount) || 0) + (Number(discussion.totalReplyCount) || 0);
+    const count = link.querySelector('.count');
+    if (count) count.textContent = String(total);
+    link.setAttribute('aria-label', `${total} commentaires`);
   });
   // A link to a single comment (#comment-123) opens the list first.
   if (location.hash.startsWith('#comment')) {
