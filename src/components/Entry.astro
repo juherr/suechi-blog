@@ -21,7 +21,9 @@ const { Content } = await render(entry);
 const isPost = entry.collection === 'posts';
 const comments = commentsFor(entry.data.wordpressId);
 const date = entry.data.date;
-const thumb = isPost ? thumbnail(entry as Post) : undefined;
+// Narrowed by its collection: only posts have a grid thumbnail and a URL date.
+const post: Post | undefined = entry.collection === 'posts' ? entry : undefined;
+const thumb = post ? thumbnail(post) : undefined;
 ---
 <article
   class:list={[entry.collection === 'posts' ? 'post' : 'page', 'hentry']}
@@ -49,7 +51,7 @@ const thumb = isPost ? thumbnail(entry as Post) : undefined;
       <div class="entry-meta-wrapper">
         <span class="post-date">
           <a href={entry.data.permalink} title={wpTime(date)} rel="bookmark">
-            <time class="entry-date" datetime={date.toISOString()}>{isPost ? longDate(postDay(entry as Post)) : longDate(date)}</time>
+            <time class="entry-date" datetime={date.toISOString()}>{longDate(post ? postDay(post) : date)}</time>
           </a>
         </span>
         {entry.data.tags.length > 0 && (

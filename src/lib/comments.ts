@@ -29,7 +29,7 @@ export function commentsFor(wordpressId?: number): WpComment[] {
 
 /** Nests replies under their parent, oldest first, like WordPress threaded comments. */
 export function threaded(comments: WpComment[]): CommentNode[] {
-  const nodes = new Map(comments.map((c) => [c.id, { ...c, children: [] as CommentNode[] }]));
+  const nodes = new Map<number, CommentNode>(comments.map((c) => [c.id, { ...c, children: [] }]));
   const roots: CommentNode[] = [];
   for (const node of nodes.values()) {
     const parent = node.parent ? nodes.get(node.parent) : undefined;

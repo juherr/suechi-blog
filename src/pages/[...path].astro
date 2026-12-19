@@ -5,33 +5,77 @@
 // - category and tag archives, /category/<slug>/ and /tag/<slug>/,
 // - date archives /2013/, /2013/04/ and /2013/04/14/,
 // each archive with its own /page/N/ pages of 20 posts.
-import { getCollection } from 'astro:content';
+//
+// A single catch-all route is kept on purpose: WordPress mixed all these URL
+// shapes under the same root (a post is /2013/04/14/slug/, its day archive
+// /2013/04/14/), so separate Astro route files would overlap anyway. Two
+// sources claiming the same URL fail the build instead of one silently
+// winning.
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+import { getCollection, type CollectionEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Entry from '../components/Entry.astro';
 import PostGrid from '../components/PostGrid.astro';
 import terms from '../data/terms.json';
-import { allPosts, dateParts, longDate, monthYear, paginate, postDay, routeParam, type Post } from '../lib/content';
+import {
+  allPosts,
+  dateParts,
+  longDate,
+  monthYear,
+  paginate,
+  postDay,
+  routeParam,
+  type Page,
+  type Post,
+} from '../lib/content';
 
-type Archive = { title: string; heading: { label: string; value: string }; posts: Post[]; base: string; bodyClass: string };
+interface Archive {
+  title: string;
+  heading: { label: string; value: string };
+  posts: Post[];
+  base: string;
+  bodyClass: string;
+}
 
-export async function getStaticPaths() {
+/** What each generated URL renders: one member per kind of WordPress page. */
+type Route =
+  | {
+      kind: 'entry';
+      entry: CollectionEntry<'posts'> | CollectionEntry<'pages'>;
+      previous?: Post;
+      next?: Post;
+    }
+  | { kind: 'archive'; archive: Omit<Archive, 'posts'>; page: Page }
+  | { kind: 'home'; page: Page };
+
+export const getStaticPaths = (async () => {
+  // URLs owned by the other files of src/pages/ and by public/. Declared here:
+  // Astro runs getStaticPaths on its own, without the rest of the frontmatter.
+  const RESERVED = new Set(['', 'search', 'feed', 'rss.xml', 'wp-ids.json', '404', 'pagefind', 'thumbs', 'wp-content']);
   const posts = await allPosts();
   const pages = await getCollection('pages');
-  const taken = new Set<string>();
-  const routes: { params: { path: string }; props: Record<string, unknown> }[] = [];
-  const add = (permalink: string, props: Record<string, unknown>) => {
+  const owners = new Map<string, string>();
+  const routes: { params: { path: string }; props: Route }[] = [];
+  const add = (permalink: string, props: Route, owner: string) => {
     const path = routeParam(permalink);
-    if (!path || taken.has(path)) return;
-    taken.add(path);
+    if (RESERVED.has(path.split('/')[0] ?? '')) {
+      throw new Error(`Route collision: ${owner} wants /${path}/, which belongs to another page of the site`);
+    }
+    const taken = owners.get(path);
+    if (taken) throw new Error(`Route collision: /${path}/ is claimed by ${taken} and by ${owner}`);
+    owners.set(path, owner);
     routes.push({ params: { path }, props });
   };
 
   // Posts link to their neighbours: previous is older, next is newer.
   posts.forEach((entry, i) =>
-    add(entry.data.permalink, { kind: 'entry', entry, previous: posts[i + 1], next: posts[i - 1] }),
+    add(
+      entry.data.permalink,
+      { kind: 'entry', entry, previous: posts[i + 1], next: posts[i - 1] },
+      `post ${entry.id}`,
+    ),
   );
-  for (const entry of pages) add(entry.data.permalink, { kind: 'entry', entry });
-
+  for (const entry of pages) add(entry.data.permalink, { kind: 'entry', entry }, `page ${entry.id}`);
   const archives: Archive[] = [];
   for (const term of terms.categories) {
     archives.push({
@@ -82,28 +126,31 @@ export async function getStaticPaths() {
       [`/${year}/${month}/${day}/`, 'Day', longDate(shown), longDate(shown)],
     ];
     for (const [base, label, value, title] of keys) {
-      if (!byDate.has(base)) byDate.set(base, { posts: [], label, value, title });
-      byDate.get(base)!.posts.push(post);
+      let archive = byDate.get(base);
+      if (!archive) byDate.set(base, (archive = { posts: [], label, value, title }));
+      archive.posts.push(post);
     }
   }
   for (const [base, d] of byDate) {
     archives.push({ title: d.title, heading: { label: d.label, value: d.value }, posts: d.posts, base, bodyClass: 'archive date' });
   }
 
-  for (const archive of archives) {
-    if (archive.posts.length === 0) continue;
-    for (const page of paginate(archive.posts, archive.base)) {
-      add(page.path, { kind: 'archive', archive: { ...archive, posts: undefined }, page });
+  for (const { posts: archivePosts, ...archive } of archives) {
+    // Tags used only by the password-protected posts left out of the site.
+    if (archivePosts.length === 0) continue;
+    for (const page of paginate(archivePosts, archive.base)) {
+      add(page.path, { kind: 'archive', archive, page }, `archive ${archive.base} page ${page.n}`);
     }
   }
 
   // Home pages after the first one (the first is src/pages/index.astro).
-  for (const page of paginate(posts, '/').slice(1)) add(page.path, { kind: 'home', page });
+  for (const page of paginate(posts, '/').slice(1)) add(page.path, { kind: 'home', page }, `home page ${page.n}`);
 
   return routes;
-}
+}) satisfies GetStaticPaths;
 
-const props = Astro.props as any;
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const props = Astro.props;
 ---
 {props.kind === 'entry' && (
   <Base
