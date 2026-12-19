@@ -111,6 +111,25 @@ if (compareAt > 0) {
 
 const hashed = (paths) => [...paths].map((path) => keyedHash(key, path)).sort();
 const out = join(root, 'tests/protected-fingerprints.json');
+
+// Review aid: what changes against the file in place (same key), so that a
+// regeneration is read before it is committed (docs/migration/parite.md).
+if (existsSync(out)) {
+  const before = JSON.parse(readFileSync(out, 'utf8'));
+  const now = {
+    shingles: [...shingles],
+    protectedPosts: hashed(protectedPosts),
+    protectedOnlyTags: hashed(protectedOnlyTags),
+    protectedOnlyDateArchives: hashed(protectedOnlyDateArchives),
+  };
+  for (const [kind, list] of Object.entries(now)) {
+    const old = new Set(kind === 'shingles' ? before.shingles : (before.paths?.[kind] ?? []));
+    const next = new Set(list);
+    const added = list.filter((h) => !old.has(h)).length;
+    const removed = [...old].filter((h) => !next.has(h)).length;
+    console.log(`${kind}: ${next.size} (was ${old.size}), ${added} added, ${removed} removed`);
+  }
+}
 writeFileSync(
   out,
   JSON.stringify(

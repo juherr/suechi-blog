@@ -15,7 +15,9 @@
 //   points to them, and no text of theirs appears in dist/, search index
 //   included. Checked with the keyed hashes of tests/protected-fingerprints.json
 //   (made on Julien's computer by scripts/fingerprint-protected.mjs), so only
-//   when PROTECTED_FINGERPRINT_KEY is set; a push to main fails without it;
+//   when PROTECTED_FINGERPRINT_KEY is set. Without it the check is reported
+//   as skipped, never as passed, and fails everywhere in CI except on pull
+//   requests (Dependabot and forks get no secrets);
 // - every comment anchor #comment-N lands on the right comment (author and
 //   date) and replies are nested under the comment they answer, as in
 //   src/data/comments;
@@ -23,7 +25,7 @@
 // - /wp-ids.json covers every wordpressId, and the old sitemap addresses
 //   are copies of the sitemap index.
 import { createHash } from 'node:crypto';
-import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { appendFileSync, existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { notFoundRedirect } from '../src/lib/legacy.ts';
 import { distPath } from './lib/dist-path.ts';
@@ -185,23 +187,49 @@ for (const [kind, hashes] of Object.entries(legacy.absent)) checkAbsent(kind, ne
 
 // Password-protected posts: keyed hashes (HMAC) of their addresses and text,
 // from tests/protected-fingerprints.json. Without the key the file cannot be
-// read: a local run or a Dependabot pull request says "not checked", but a
-// push to main (the published site) fails.
-const fingerprintFile = join(root, 'tests/protected-fingerprints.json');
+// read: a local run or a pull request (Dependabot, forks) says "SKIPPED", any
+// other CI run (push to main, manual run) fails. The deploy job also refuses
+// to publish unless this check ran (output protected=checked).
+// PROTECTED_FINGERPRINT_FILE replaces the file for the leak test of
+// scripts/check-protected-canary.mjs only.
+const fingerprintFile = process.env.PROTECTED_FINGERPRINT_FILE ?? join(root, 'tests/protected-fingerprints.json');
+// What the file must hold. Regenerating it with other counts fails here on
+// purpose: review the differences (docs/migration/parite.md), then update.
+const EXPECTED = {
+  posts: 51,
+  shingles: 2619,
+  protectedPosts: 51,
+  protectedOnlyTags: 17,
+  protectedOnlyDateArchives: 47,
+};
 const key = fingerprintKey();
 let protectedReport;
+const mayBeSkipped = !process.env.CI || process.env.GITHUB_EVENT_NAME === 'pull_request';
 if (!existsSync(fingerprintFile))
   fail('tests/protected-fingerprints.json is missing (scripts/fingerprint-protected.mjs)');
 else if (!key) {
-  protectedReport = `protected posts: not checked (${KEY_VARIABLE} is not set)`;
-  if (process.env.GITHUB_EVENT_NAME === 'push')
-    fail(`${KEY_VARIABLE} is missing on a push: the published site must be checked`);
+  protectedReport = `protected posts: SKIPPED, not checked (${KEY_VARIABLE} is not set): this run proves nothing about them`;
+  if (!mayBeSkipped)
+    fail(
+      `${KEY_VARIABLE} is missing (${process.env.GITHUB_EVENT_NAME ?? 'CI'}): only a pull request may skip this check`,
+    );
+  else if (process.env.GITHUB_ACTIONS)
+    console.log(
+      `::warning title=Protected posts not checked::${KEY_VARIABLE} is not set: a green run does not prove that they are absent.`,
+    );
 } else {
   const fingerprints = JSON.parse(readFileSync(fingerprintFile, 'utf8'));
   const keyed = (text) => keyedHash(key, text);
   for (const [kind, hashes] of Object.entries(fingerprints.paths)) checkAbsent(kind, new Set(hashes), keyed);
-  if (fingerprints.paths.protectedPosts.length !== fingerprints.posts || fingerprints.posts !== 51)
-    fail('tests/protected-fingerprints.json must list the 51 protected posts');
+  const counts = {
+    posts: fingerprints.posts,
+    shingles: fingerprints.shingles.length,
+    ...Object.fromEntries(Object.entries(fingerprints.paths).map(([kind, hashes]) => [kind, hashes.length])),
+  };
+  for (const [what, count] of Object.entries(EXPECTED)) {
+    if (counts[what] !== count && !process.env.PROTECTED_FINGERPRINT_FILE)
+      fail(`tests/protected-fingerprints.json has ${counts[what]} ${what}, ${count} expected`);
+  }
 
   // Nothing in dist/ may point to a protected post either: links, sitemaps,
   // feeds, /wp-ids.json and the Pagefind index (gzipped fragments) are read as
@@ -244,6 +272,8 @@ else if (!key) {
   protectedReport =
     `protected posts: no file and none of ${pointers} paths in ${texts.length} files points to one; ` +
     `protected text: ${known.size} fingerprints of ${fingerprints.posts} posts, ${matches} found`;
+  // Read by the deploy job: the published site must have been checked.
+  if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, 'protected=checked\n');
 }
 
 for (const path of legacy.notReproduced) {
