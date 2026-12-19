@@ -144,6 +144,14 @@ async function fixImages(html) {
   );
 }
 
+// Post slug -> permalink, to repair internal links written with a wrong date.
+const permalinkBySlug = new Map();
+for (const item of items) {
+  if (['post', 'page'].includes(text(item['wp:post_type'])) && text(item['wp:status']) === 'publish') {
+    permalinkBySlug.set(text(item['wp:post_name']), local(text(item.link)));
+  }
+}
+
 async function render(item) {
   const postId = Number(text(item['wp:post_id']));
   let body = text(item['content:encoded']).replace(/\r\n/g, '\n');
@@ -164,6 +172,13 @@ async function render(item) {
   html = html.replace(
     /<a ([^>]*?)href="(\/\d{4}\/\d{2}\/\d{2}\/[^/"]+\/[^/"]+\/)"([^>]*)>(\s*<img[^>]*?src="([^"]+)")/g,
     (_m, before, _href, after, img, src) => `<a ${before}href="${src}"${after}>${img}`,
+  );
+  // Typos in old links that WordPress or the browser forgave.
+  html = html.replace(/((?:src|href)="\/wp-content\/uploads\/[^"]*?)(?:%20)+(?:title=)?"/g, '$1"');
+  html = html.replace(/\.JP%20G"/g, '.JPG"');
+  html = html.replace(/href="(\/\d{4}\/\d{2}\/\d{2}\/[^/"#?]+)"/g, 'href="$1/"');
+  html = html.replace(/href="\/\d{4}\/\d{2}\/\d{2}\/([^/"#?]+)\/"/g, (m, slug) =>
+    permalinkBySlug.has(slug) ? `href="${permalinkBySlug.get(slug)}"` : m,
   );
   // WordPress matched tag URLs whatever their case.
   html = html.replace(/href="\/tag\/([^"]+)"/g, (_m, slug) => `href="/tag/${slug.toLowerCase()}"`);

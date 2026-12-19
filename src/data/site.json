@@ -98,10 +98,10 @@
   "services": {
     "_comment": "Each service is off until its settings are filled in. See README.md.",
     "giscus": {
-      "repo": "",
-      "repoId": "",
-      "category": "",
-      "categoryId": ""
+      "repo": "juherr/suechi-blog",
+      "repoId": "R_kgDOWZoVDw",
+      "category": "Announcements",
+      "categoryId": "DIC_kwDOWZoVD84DN2sz"
     },
     "goatcounter": ""
   },
