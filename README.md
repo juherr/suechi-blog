@@ -6,9 +6,11 @@ avec son thème d'origine (Spun) et ses adresses d'origine. Voir
 
 ## Lancer le site en local
 
-Node.js 22.23 ou plus récent (Astro 7).
+Node.js 26 (LTS active) et les outils de contrôle, aux versions de
+`mise.toml` :
 
 ```sh
+mise install
 npm install
 npm run dev        # http://localhost:4321
 npm run build      # site complet dans dist/, avec l'index de recherche
@@ -21,20 +23,36 @@ npx astro preview  # sert dist/ (la recherche ne marche qu'après un build)
 npm run verify     # tout ce qui suit, dans cet ordre
 npm run check      # types : astro check, TypeScript strict
 npm run lint       # ESLint (astro, typescript-eslint, jsx-a11y) et Prettier
-npm run test:unit  # Vitest : commentaires, dates, pagination
+npm run test:unit  # Vitest : commentaires, dates, pagination, liens d'images
 npm run build
+npm run test:html  # html-validate sur dist/ (voir ci-dessous)
+npm run test:e2e   # Playwright et axe (WCAG 2.2 AA), ordinateur et mobile
+npm run audit      # npm audit, vulnérabilités hautes et critiques
 npm run format     # corrige la mise en forme
 ```
+
+`test:e2e` lance Chromium (`npx playwright install chromium` la première
+fois). `test:html` tolère seulement les erreurs déjà présentes dans le HTML
+WordPress des articles, listées dans `tests/html-validate-known.json` :
+toute nouvelle erreur fait échouer le contrôle, et une erreur corrigée doit
+être retirée de la liste (`node scripts/validate-html.mjs --update`).
+
+La CI (`.github/workflows/ci.yml`) lance les mêmes commandes, plus
+actionlint, zizmor, gitleaks et OSV-Scanner (exceptions motivées et datées
+dans `osv-scanner.toml`). Le contrôle « Quality gate » ne passe que si tous
+les autres passent.
 
 Le corpus WordPress (`src/content/`, `src/data/comments/`) n'est ni formaté
 ni linté : il est gardé tel qu'exporté.
 
 ## Mise en ligne
 
-Chaque push sur `main` construit le site et le publie sur GitHub Pages
-(`.github/workflows/deploy.yml`). Réglages à faire une fois dans le dépôt :
+Chaque push sur `main` est contrôlé puis, si le « Quality gate » passe,
+publié sur GitHub Pages (`.github/workflows/ci.yml`). Réglages à faire une fois dans le dépôt :
 
 - Settings > Pages > Source : « GitHub Actions ».
+- Settings > Rules > Rulesets : sur `main`, exiger le contrôle
+  « Quality gate » et interdire les push forcés.
 - Settings > Pages > Custom domain : le domaine de `public/CNAME`
   (`nouveau.sue-chi.fr` pour l'instant). GitHub ignore le fichier `CNAME`
   quand c'est un workflow qui publie.
