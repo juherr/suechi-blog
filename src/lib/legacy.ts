@@ -51,7 +51,9 @@ const SUFFIX = /^(\/(?:[^?#]*\/)?)(?:page\/\d+|comment-page-\d+|trackback|amp|em
  */
 export function notFoundTarget(pathname: string): string | null {
   const m = pathname.match(SUFFIX);
-  return m && m[1] !== pathname ? m[1] : null;
+  if (!m || m[1] === pathname) return null;
+  // "//host/" or "/\host/" would be read as another site: never a target.
+  return /^\/[/\\]/.test(m[1]) ? null : m[1];
 }
 
 /**

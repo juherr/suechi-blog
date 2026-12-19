@@ -58,6 +58,12 @@ describe('notFoundTarget', () => {
     expect(notFoundTarget('/')).toBeNull();
     expect(notFoundTarget('/currylotte/')).toBeNull();
   });
+
+  it('never sends the visitor to another site', () => {
+    expect(notFoundTarget('//evil.example/page/2/')).toBeNull();
+    expect(notFoundTarget('/\\evil.example/page/2/')).toBeNull();
+    expect(notFoundTarget('//evil.example/x/comment-page-1/')).toBeNull();
+  });
 });
 
 describe('notFoundRedirect', () => {
