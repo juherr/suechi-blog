@@ -6,17 +6,28 @@
 // - every public WordPress URL of tests/legacy-urls.json answers, with and
 //   without the trailing slash, the way GitHub Pages serves dist/;
 // - old URLs that have no page here fall back to 404.html, whose script
-//   sends them on (src/lib/legacy.ts), and their target exists;
+//   sends them on: the real routing function of src/lib/legacy.ts runs on
+//   each of them and must give the recorded target, #anchor kept, while
+//   unknown paths with the same suffixes stay 404s;
 // - the password-protected posts and the other WordPress-only URLs stay
-//   absent (checked by hash: their paths are made from their titles);
+//   absent: no built file, and no link, sitemap entry, feed item, wp-ids.json
+//   value or search index entry points to them (checked by hash: their paths
+//   are made from their titles);
+// - if tests/protected-fingerprints.json exists (made on Julien's computer by
+//   scripts/fingerprint-protected.mjs), no text of a protected post appears
+//   in dist/, search index included;
 // - every comment anchor #comment-N lands on the right comment (author and
 //   date) and replies are nested under the comment they answer, as in
 //   src/data/comments;
 // - every WordPress gallery keeps its number of images;
 // - /wp-ids.json covers every wordpressId, and the old sitemap addresses
-//   serve the sitemap index.
+//   are copies of the sitemap index.
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
+import { notFoundRedirect } from '../src/lib/legacy.ts';
+import { distPath } from './lib/dist-path.ts';
+import { htmlToText, shingleHashes } from './lib/fingerprint.ts';
 import { join, relative, sep } from 'node:path';
 
 const root = new URL('..', import.meta.url).pathname;
@@ -48,18 +59,11 @@ const sha256 = (text) => createHash('sha256').update(text).digest('hex');
 
 // Mirrors GitHub Pages: /x/ serves /x/index.html; /x serves the file x, x.html,
 // or redirects (301) to /x/ when x/index.html exists. Anything else is 404.html.
+// distPath() refuses any path that would leave dist/.
 function resolve(path) {
-  let clean;
-  try {
-    clean = decodeURIComponent(path.split(/[?#]/)[0]);
-  } catch {
-    return undefined;
-  }
-  const base = join(dist, clean);
-  if (!base.startsWith(dist)) return undefined;
-  const candidates = clean.endsWith('/')
-    ? [join(base, 'index.html')]
-    : [base, `${base}.html`, join(base, 'index.html')];
+  const base = distPath(dist, path);
+  if (!base) return undefined;
+  const candidates = base.endsWith(sep) ? [join(base, 'index.html')] : [base, `${base}.html`, join(base, 'index.html')];
   return candidates.find((file) => existsSync(file) && statSync(file).isFile());
 }
 
@@ -129,9 +133,33 @@ if (!existsSync(notFound)) fail('dist/404.html is missing');
 else if (!/<script[^>]+src="\/_astro\/[^"]+\.js"|<script type="module">/.test(read(notFound))) {
   fail('404.html has no script: old URLs in tests/legacy-urls.json "fallback" would not be sent on');
 }
+// The 404 page asks the host whether the target exists; here, dist/ answers.
+const served = (path) => Boolean(resolve(path));
+// As in a browser, location.pathname is percent-encoded: compare decoded.
+const at = async (path) => {
+  const { pathname, search, hash } = new URL(path, site);
+  const target = await notFoundRedirect({ pathname, search, hash }, served);
+  return target && decodeURI(target);
+};
 for (const { path, to } of legacy.fallback) {
   if (resolve(path)) fail(`fallback URL ${path} now has a page: move it to "urls" in tests/legacy-urls.json`);
   if (!resolve(to)) fail(`fallback URL ${path} should go to ${to}, which does not answer`);
+  const got = await at(path);
+  if (got !== to) fail(`the 404 page sends ${path} to ${got ?? 'nowhere'}, expected ${to}`);
+  // WordPress linked comments as /post/comment-page-1/#comment-N.
+  const anchored = await at(`${path}?x=1#comment-1`);
+  if (anchored !== `${to}?x=1#comment-1`) fail(`the 404 page loses the query or #anchor of ${path}: ${anchored}`);
+}
+// Unknown paths with a WordPress suffix stay 404s instead of hiding a broken link.
+for (const path of [
+  '/n-existe-pas/page/2/',
+  '/n-existe-pas/amp/',
+  '/n-existe-pas/comment-page-1/',
+  '/2099/01/01/rien/trackback/',
+  '/n-existe-pas/embed/',
+]) {
+  const got = await at(path);
+  if (got) fail(`the 404 page sends the unknown ${path} to ${got}; it must stay a 404`);
 }
 
 // Every built page path (with and without the trailing slash), hashed, to
@@ -154,11 +182,63 @@ for (const [kind, hashes] of Object.entries(legacy.absent)) {
 }
 if (legacy.absent.protectedPosts.length !== 51) fail('tests/legacy-urls.json must list the 51 protected posts');
 
+// Nothing in dist/ may point to a protected post either: links, sitemaps,
+// feeds, /wp-ids.json and the Pagefind index (gzipped fragments) are read as
+// text, and every same-site path in them is hashed.
+const protectedHashes = new Set(legacy.absent.protectedPosts);
+const searchFiles = walk(join(dist, 'pagefind')).filter((f) => f.endsWith('.pf_fragment'));
+const textFiles = walk(dist).filter(
+  (f) => /\.(html|xml|json|txt|webmanifest)$/.test(f) && !f.includes(`${sep}pagefind${sep}`),
+);
+const texts = [
+  ...textFiles.map((file) => [pageOf(file), read(file)]),
+  ...searchFiles.map((file) => [pageOf(file), gunzipSync(readFileSync(file)).toString('utf8')]),
+];
+if (!searchFiles.length) fail('dist/pagefind has no fragment: the search index was not built');
+let pointers = 0;
+for (const [name, text] of texts) {
+  const paths = new Set();
+  for (const [, raw] of text.matchAll(/(?:https?:\/\/(?:blog|nouveau)\.sue-chi\.fr)?(\/[^\s"'<>()\\]*)/g)) {
+    const path = raw.split(/[?#]/)[0];
+    try {
+      paths.add(decodeURIComponent(path));
+    } catch {
+      paths.add(path);
+    }
+  }
+  for (const path of paths) {
+    pointers++;
+    for (const variant of [path, path.endsWith('/') ? path.slice(0, -1) : `${path}/`]) {
+      if (protectedHashes.has(sha256(variant))) fail(`${name} points to a password-protected post`);
+    }
+  }
+}
+
+// Text of the protected posts, if Julien has made the fingerprints (hashes of
+// 8-word runs, never the text itself): see docs/migration/parite.md.
+const fingerprintFile = join(root, 'tests/protected-fingerprints.json');
+let fingerprintReport = 'protected text: not checked (tests/protected-fingerprints.json is missing)';
+if (existsSync(fingerprintFile)) {
+  const fingerprints = JSON.parse(readFileSync(fingerprintFile, 'utf8'));
+  const known = new Set(fingerprints.shingles);
+  let matches = 0;
+  for (const [name, text] of texts) {
+    const hits = shingleHashes(htmlToText(text)).filter((h) => known.has(h)).length;
+    if (hits) {
+      matches += hits;
+      fail(`${name} contains ${hits} run(s) of words from a password-protected post`);
+    }
+  }
+  fingerprintReport = `protected text: ${known.size} fingerprints of ${fingerprints.posts} posts, ${matches} found`;
+}
+
 for (const path of legacy.notReproduced) {
   if (resolve(path)) fail(`${path} now exists: update "notReproduced" and docs/migration/parite.md`);
 }
 
-// 3. Old sitemap index addresses serve the current index.
+// 3. Old sitemap index addresses serve the current index (copied after the
+// build by src/integrations/sitemap-aliases.ts, so they follow it even when
+// @astrojs/sitemap writes more than one sitemap).
 const indexFile = join(dist, 'sitemap-index.xml');
 if (!existsSync(indexFile)) fail('dist/sitemap-index.xml is missing');
 else {
@@ -304,6 +384,7 @@ console.log(
       `${Object.values(absentCounts).reduce((a, b) => a + b, 0)} absent (${Object.entries(absentCounts)
         .map(([k, v]) => `${v} ${k}`)
         .join(', ')}), ${legacy.notReproduced.length} not reproduced.`,
+    `Protected posts: no file and none of ${pointers} paths in ${texts.length} files points to one; ${fingerprintReport}.`,
     `Known defects already on WordPress: ${preExistingSeen.size} missing target(s), see docs/migration/parite.md.`,
     `Content: ${entries.length} entries in wp-ids.json, ${commentCount} comments on ${commentPosts.length} posts, ` +
       `${galleryCount} galleries with ${galleryImages} images.`,
