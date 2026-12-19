@@ -177,6 +177,22 @@ test.describe('old WordPress addresses', () => {
     await expect(page).toHaveURL('/search/?q=bleu');
   });
 
+  test('/?cat=ID goes to the category', async ({ page }) => {
+    await page.goto('/?cat=6');
+    await expect(page).toHaveURL('/category/les-voyages/');
+  });
+
+  test('a comment link of WordPress lands on the comment', async ({ page }) => {
+    await page.goto('/2013/04/14/printemps/comment-page-1/#comment-12400');
+    await expect(page).toHaveURL('/2013/04/14/printemps/#comment-12400');
+    await expect(page.locator('#comment-12400')).toBeVisible();
+  });
+
+  test('a page past the end of an archive goes to the archive', async ({ page }) => {
+    await page.goto('/category/les-voyages/page/9/');
+    await expect(page).toHaveURL('/category/les-voyages/');
+  });
+
   test('an unknown address answers 404 with the error page', async ({ page }) => {
     const response = await page.goto(PAGES.notFound);
     expect(response?.status()).toBe(404);

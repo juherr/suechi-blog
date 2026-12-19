@@ -13,15 +13,18 @@ const [first] = paginate(await allPosts(), '/');
 
 <script>
   // Old WordPress links: /?s=word goes to the search page, /?p=123 and
-  // /?page_id=45 to the post or page with that WordPress id.
-  const params = new URLSearchParams(location.search);
-  const s = params.get('s');
-  const id = params.get('p') ?? params.get('page_id');
-  if (s !== null) {
-    location.replace(`/search/?q=${encodeURIComponent(s)}`);
-  } else if (id) {
-    fetch('/wp-ids.json')
-      .then((r) => r.json())
-      .then((map: Record<string, string>) => map[id] && location.replace(map[id]));
+  // /?page_id=45 to the post or page with that WordPress id, and a few more
+  // (see src/lib/legacy.ts).
+  import { needsIds, queryTarget } from '../lib/legacy';
+
+  const go = (target: string | null) => target && location.replace(target);
+  if (location.search) {
+    if (needsIds(location.search)) {
+      fetch('/wp-ids.json')
+        .then((r) => r.json())
+        .then((ids: Record<string, string>) => go(queryTarget(location.search, ids)));
+    } else {
+      go(queryTarget(location.search));
+    }
   }
 </script>

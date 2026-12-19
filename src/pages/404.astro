@@ -15,3 +15,13 @@ import Base from '../layouts/Base.astro';
     </div>
   </article>
 </Base>
+
+<script>
+  // An old WordPress URL with a suffix this site does not build
+  // (/post/comment-page-1/#comment-12, /page/21/...) goes to the post or
+  // archive it belongs to, keeping the #comment anchor.
+  import { notFoundTarget } from '../lib/legacy';
+
+  const target = notFoundTarget(location.pathname);
+  if (target) location.replace(target + location.search + location.hash);
+</script>
