@@ -19,18 +19,16 @@ export function siteEnv(value: string | undefined): SiteEnv {
 }
 
 // Pages that are not indexed even in production (docs/seo.md explains why):
-// - date archives /2013/, /2013/04/, /2013/04/14/ and their pages: the same
-//   posts as the categories, tags and home pages, sorted by date;
-// - the author archive: the only author, so a copy of the home pages;
-// - the search page, whose results are built in the browser;
+// - the search page, whose results are built in the browser (WordPress also
+//   sent noindex on its search results);
 // - the 404 page and the copy of the RSS feed at /feed/.
-const NOT_INDEXED = [
-  /^\/\d{4}\/(?:\d{2}\/(?:\d{2}\/)?)?(?:page\/\d+\/)?$/,
-  /^\/author\//,
-  /^\/search\//,
-  /^\/404(?:\.html|\/)?$/,
-  /^\/feed\//,
-];
+// Date archives, the author archive and every tag stay indexed, as they were
+// on WordPress: pruning them is an SEO change that needs Search Console
+// evidence first, and will be made separately if that evidence supports it.
+const NOT_INDEXED = [/^\/search\//, /^\/404(?:\.html|\/)?$/, /^\/feed\//];
+
+/** Canonical origin of the blog, used by astro.config.mjs and the check scripts. */
+export const SITE_ORIGIN = 'https://blog.sue-chi.fr';
 
 /** Indexing policy of a production page, from its URL path ("/tag/kenya/"). */
 export function isIndexable(pathname: string): boolean {
@@ -50,13 +48,23 @@ export function robotsTxt(env: SiteEnv, sitemap: string): string {
   return `${lines.join('\n')}\n`;
 }
 
+// Named entities found in WordPress text, French letters included. Names are
+// case-sensitive (&Eacute; is É, &eacute; is é); an unknown name is kept as is.
 const ENTITIES: Record<string, string> = {
   amp: '&',
+  AMP: '&',
+  LT: '<',
+  GT: '>',
+  QUOT: '"',
   lt: '<',
   gt: '>',
   quot: '"',
   apos: "'",
-  nbsp: ' ',
+  nbsp: '\u00a0',
+  ensp: '\u2002',
+  emsp: '\u2003',
+  thinsp: '\u2009',
+  shy: '',
   hellip: '…',
   laquo: '«',
   raquo: '»',
@@ -64,13 +72,60 @@ const ENTITIES: Record<string, string> = {
   lsquo: '‘',
   rdquo: '”',
   ldquo: '“',
+  bdquo: '„',
+  sbquo: '‚',
   ndash: '–',
   mdash: '—',
-  eacute: 'é',
-  egrave: 'è',
+  middot: '·',
+  bull: '•',
+  deg: '°',
+  euro: '€',
+  copy: '©',
+  reg: '®',
+  trade: '™',
+  times: '×',
+  iexcl: '¡',
+  iquest: '¿',
   agrave: 'à',
+  aacute: 'á',
+  acirc: 'â',
+  auml: 'ä',
+  aelig: 'æ',
   ccedil: 'ç',
+  egrave: 'è',
+  eacute: 'é',
+  ecirc: 'ê',
+  euml: 'ë',
+  icirc: 'î',
+  iuml: 'ï',
+  ntilde: 'ñ',
+  ocirc: 'ô',
+  ouml: 'ö',
+  oelig: 'œ',
+  ugrave: 'ù',
+  ucirc: 'û',
+  uuml: 'ü',
+  yuml: 'ÿ',
+  Agrave: 'À',
+  Acirc: 'Â',
+  AElig: 'Æ',
+  Ccedil: 'Ç',
+  Egrave: 'È',
+  Eacute: 'É',
+  Ecirc: 'Ê',
+  Euml: 'Ë',
+  Icirc: 'Î',
+  Iuml: 'Ï',
+  Ocirc: 'Ô',
+  OElig: 'Œ',
+  Ugrave: 'Ù',
+  Ucirc: 'Û',
+  Uuml: 'Ü',
+  Yuml: 'Ÿ',
 };
+
+/** A Unicode scalar value: a code point that String.fromCodePoint accepts and that is not a lone surrogate. */
+const isScalarValue = (n: number) => Number.isInteger(n) && n > 0 && n <= 0x10ffff && !(n >= 0xd800 && n <= 0xdfff);
 
 /** Plain text of a piece of WordPress HTML: no tags, entities decoded, spaces collapsed. */
 export function plainText(html: string): string {
@@ -80,9 +135,9 @@ export function plainText(html: string): string {
     .replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (entity, code: string) => {
       if (code[0] === '#') {
         const n = code[1]?.toLowerCase() === 'x' ? parseInt(code.slice(2), 16) : Number(code.slice(1));
-        return Number.isFinite(n) && n > 0 ? String.fromCodePoint(n) : entity;
+        return isScalarValue(n) ? String.fromCodePoint(n) : entity;
       }
-      return ENTITIES[code.toLowerCase()] ?? entity;
+      return ENTITIES[code] ?? entity;
     })
     .replace(/\s+/g, ' ')
     .trim();
@@ -111,21 +166,41 @@ export function entryDescription(entry: { excerpt?: string; html: string; fallba
 /**
  * Gives the same <title> to no two pages. When several items share a title,
  * the only one of lowest rank keeps it (a post rather than a tag archive of
- * the same name); the others get a qualifier, such as their date.
+ * the same name); the others get a qualifier, such as their date. When a
+ * qualified title is still not unique (two posts of the same title on the
+ * same day, or a generated title equal to another page's own title), the
+ * generated titles also get the item's stable id (its slug), the last resort.
+ * Throws if the ids themselves are not unique.
  */
 export function uniqueTitles<T>(
   items: T[],
   title: (item: T) => string,
   qualifier: (item: T) => string,
   rank: (item: T) => number = () => 0,
+  id: (item: T) => string = (item) => String(items.indexOf(item) + 1),
 ): string[] {
-  const groups = new Map<string, T[]>();
-  for (const item of items) groups.set(title(item), [...(groups.get(title(item)) ?? []), item]);
-  return items.map((item) => {
-    const group = groups.get(title(item)) ?? [];
-    if (group.length < 2) return title(item);
-    const lowest = Math.min(...group.map(rank));
-    const keeper = group.filter((other) => rank(other) === lowest);
-    return keeper.length === 1 && keeper[0] === item ? title(item) : `${title(item)} (${qualifier(item)})`;
+  const groupBy = (keys: string[]) => {
+    const groups = new Map<string, number[]>();
+    keys.forEach((key, i) => groups.set(key, [...(groups.get(key) ?? []), i]));
+    return groups;
+  };
+  const raw = items.map(title);
+  const sameTitle = groupBy(raw);
+  const first = items.map((item, i) => {
+    const group = sameTitle.get(raw[i] ?? '') ?? [];
+    if (group.length < 2) return raw[i] ?? '';
+    const lowest = Math.min(...group.map((j) => rank(items[j] as T)));
+    const keeper = group.filter((j) => rank(items[j] as T) === lowest);
+    return keeper.length === 1 && keeper[0] === i ? (raw[i] ?? '') : `${raw[i]} (${qualifier(item)})`;
   });
+  const generated = (i: number) => first[i] !== raw[i];
+  const collisions = new Set(
+    [...groupBy(first).values()].filter((group) => group.length > 1).flatMap((group) => group.filter(generated)),
+  );
+  const titles = items.map((item, i) =>
+    collisions.has(i) ? `${raw[i]} (${qualifier(item)}, ${id(item)})` : (first[i] ?? ''),
+  );
+  const duplicate = [...groupBy(titles).entries()].find(([, group]) => group.length > 1);
+  if (duplicate) throw new Error(`uniqueTitles: "${duplicate[0]}" is still shared by ${duplicate[1].length} items`);
+  return titles;
 }
