@@ -27,8 +27,11 @@ données sont celles de GitHub Pages.
       au moins une durée de TTL avant la bascule, pour pouvoir revenir vite.
 - [ ] La valeur actuelle de l'enregistrement DNS de `blog.sue-chi.fr` (type et
       cible) est notée quelque part : c'est elle qui sert au retour arrière.
-- [ ] Décider du sort de `nouveau.sue-chi.fr` après la bascule (le garder comme
-      domaine de test ou le supprimer).
+- [ ] Prévoir le sort de `nouveau.sue-chi.fr` : GitHub Pages ne sert qu'un
+      domaine personnalisé, donc après la bascule ce nom ne sert plus le blog.
+      Supprimer son enregistrement DNS, ou le rediriger en 301 vers
+      `blog.sue-chi.fr` s'il passe par Cloudflare. Il ne doit pas rester une
+      copie indexable du site (voir `docs/seo.md`).
 
 ## Étapes
 
@@ -92,7 +95,9 @@ Puis, dans un navigateur :
 - [ ] une adresse inconnue affiche la page 404 du site ;
 - [ ] le flux `/feed/` s'ouvre dans un lecteur de flux ;
 - [ ] le code source d'une page ne contient plus de consigne `noindex` et son
-      adresse canonique est en `https://blog.sue-chi.fr/`.
+      adresse canonique est en `https://blog.sue-chi.fr/` ;
+- [ ] `curl -sI https://nouveau.sue-chi.fr/` ne répond plus 200 (erreur de
+      nom, 404 de GitHub, ou 301 vers `blog.sue-chi.fr`).
 
 Les jours suivants : surveiller la couverture et les erreurs 404 dans la
 Search Console.

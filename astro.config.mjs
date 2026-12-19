@@ -2,7 +2,7 @@ import { defineConfig, envField, fontProviders } from 'astro/config';
 import { readFileSync } from 'node:fs';
 import sitemap from '@astrojs/sitemap';
 import sitemapAliases from './src/integrations/sitemap-aliases.ts';
-import { isIndexable } from './src/lib/seo.ts';
+import { isIndexable, SITE_ORIGIN } from './src/lib/seo.ts';
 
 /** A font family of a @fontsource package, latin subset, as Astro font variants. */
 function fontsource(name, cssVariable, fallback, faces) {

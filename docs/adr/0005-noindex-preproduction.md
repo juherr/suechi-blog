@@ -107,7 +107,7 @@ Every build is preproduction unless SITE_ENV=production: pages carry noindex and
 
 ### Neutral
 
-1. **Archives stay noindex,follow**: Date archives, author, search, 404 and /feed/ are noindex,follow in production too.
+1. **Archives stay indexable**: As on WordPress, date archives and the author page are indexable in production; only search, 404 and /feed/ are noindex,follow. Pruning archives waits for Search Console evidence, in a separate change.
 
 ## Decision Outcome
 

@@ -100,7 +100,7 @@ if (base.startsWith('https://')) {
 
 // Canonical links always name the final domain, whatever host serves the
 // page. Robots directives depend on SITE_ENV: reported, and on the final
-// domain the home page and posts must be indexable.
+// domain the home page, a post and a category archive must be indexable.
 const FINAL = 'https://blog.sue-chi.fr';
 for (const path of ['/', post, '/category/les-voyages/']) {
   try {
@@ -111,7 +111,7 @@ for (const path of ['/', post, '/category/les-voyages/']) {
     else record('ok', path, `canonical ${canonical}`);
     const robots = body.match(/<meta name="robots" content="([^"]+)"/)?.[1];
     record('info', path, `robots ${robots ?? '(none: indexable)'}`);
-    if (base === FINAL && path !== '/category/les-voyages/' && robots?.includes('noindex')) {
+    if (base === FINAL && robots?.includes('noindex')) {
       record('fail', path, 'the final domain serves noindex: set SITE_ENV=production and deploy');
     }
   } catch (error) {

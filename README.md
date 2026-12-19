@@ -28,6 +28,7 @@ npm run test:unit  # Vitest : commentaires, dates, pagination, liens d'images
 npm run build      # génère les vignettes, puis le site (échoue sans vignettes)
 npm run test:thumbs  # chaque vignette générée est affichée et présente dans dist/
 npm run test:html  # html-validate sur dist/ (voir ci-dessous)
+npm run test:seo   # indexation, sitemap, titres, descriptions, données structurées
 npm run test:site  # liens, ancres et parité WordPress de dist/ (docs/migration/parite.md)
 npm run test:e2e   # Playwright et axe (WCAG 2.2 AA), ordinateur et mobile
 npm run test:lighthouse  # budgets Lighthouse sur dist/ (pas dans verify, voir docs/seo.md)
