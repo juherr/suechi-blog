@@ -21,10 +21,14 @@ env:
 
 jobs:
   quality:
-    name: Types, lint, unit tests, build, HTML, npm audit
+    name: Types, lint, unit tests, build, HTML, SEO, npm audit
     runs-on: ubuntu-latest
     permissions:
       contents: read
+    env:
+      # Preview builds are "noindex" (src/lib/seo.ts). The repository variable
+      # SITE_ENV is set to "production" only at the DNS cutover (docs/seo.md).
+      SITE_ENV: ${{ vars.SITE_ENV || 'preproduction' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -51,6 +55,8 @@ jobs:
         run: npm run test:thumbs
       - name: HTML validation
         run: npm run test:html
+      - name: SEO checks (indexing, sitemap, titles, structured data)
+        run: npm run test:seo
       - name: Known vulnerabilities (high and critical)
         run: npm run audit
       # The site that passed the checks above is the one that gets published.
@@ -88,6 +94,42 @@ jobs:
         with:
           name: playwright-report
           path: playwright-report/
+          retention-days: 7
+
+  lighthouse:
+    name: Lighthouse budgets (production build)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      # Measured as the production site, the one search engines will see.
+      # This build is only measured, never published.
+      SITE_ENV: production
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          version: 2026.11.10
+          install_args: node npm
+          cache: ${{ github.ref != 'refs/heads/main' }}
+      - name: Install dependencies
+        run: npm ci
+      - name: Build
+        run: npm run build
+      - name: SEO checks of the production build
+        run: npm run test:seo
+      # Budgets in lighthouserc.json; reports stay in the run, never uploaded elsewhere.
+      - name: Lighthouse (mobile, 3 runs per page, budgets)
+        run: npm run test:lighthouse
+      - name: Keep the Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: lighthouse-reports
+          path: .lighthouseci/
+          include-hidden-files: true
           retention-days: 7
 
   repository:
@@ -134,7 +176,7 @@ jobs:
   quality-gate:
     name: Quality gate
     if: always()
-    needs: [quality, e2e, repository, dependencies]
+    needs: [quality, e2e, lighthouse, repository, dependencies]
     runs-on: ubuntu-latest
     permissions: {}
     steps:
