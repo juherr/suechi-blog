@@ -54,7 +54,7 @@
           "matchingUrlPattern": "/projet-photo-52-11-bleu/",
           "assertions": {
             "largest-contentful-paint": ["error", { "maxNumericValue": 3000, "aggregationMethod": "median-run" }],
-            "cumulative-layout-shift": ["error", { "maxNumericValue": 0.15, "aggregationMethod": "median-run" }],
+            "cumulative-layout-shift": ["error", { "maxNumericValue": 0.05, "aggregationMethod": "median-run" }],
             "total-byte-weight": ["error", { "maxNumericValue": 560000, "aggregationMethod": "median-run" }]
           }
         },
@@ -78,7 +78,7 @@
           "matchingUrlPattern": "/search/",
           "assertions": {
             "largest-contentful-paint": ["error", { "maxNumericValue": 4200, "aggregationMethod": "median-run" }],
-            "cumulative-layout-shift": ["error", { "maxNumericValue": 0.25, "aggregationMethod": "median-run" }],
+            "cumulative-layout-shift": ["error", { "maxNumericValue": 0.05, "aggregationMethod": "median-run" }],
             "total-byte-weight": ["error", { "maxNumericValue": 1200000, "aggregationMethod": "median-run" }]
           }
         }

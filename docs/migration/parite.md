@@ -66,9 +66,9 @@ Content: 357 entries in wp-ids.json, 677 comments on 175 posts, 66 galleries wit
   article protégé : liens des pages, plans du site, flux, `/wp-ids.json` et
   index de recherche Pagefind (fragments décompressés) sont lus et chaque
   chemin du site qu'ils contiennent est comparé aux empreintes.
-- **Texte des articles protégés** : voir plus bas. Ce contrôle n'a **pas
-  encore été exécuté** : il demande un fichier d'empreintes fait sur
-  l'ordinateur qui a le projet privé.
+- **Texte des articles protégés** : voir plus bas. Exécuté pour la première
+  fois en CI le 2026-12-19 (commit `5c739d3`) : 51 articles, 17 étiquettes,
+  47 archives et 2 619 empreintes, 0 trouvée.
 - **Commentaires** : pour chacun des 677, l'ancre `#comment-N` existe sur la
   page de l'article et montre l'auteur et la date attendus ; chaque réponse
   est imbriquée sous le commentaire auquel elle répond (96 réponses).
@@ -83,25 +83,72 @@ Content: 357 entries in wp-ids.json, 677 comments on 175 posts, 66 galleries wit
 
 ### Ce que le contrôle garantit pour les articles protégés
 
-Les adresses empreintées garantissent qu'aucune page d'article protégé n'est
-publiée et que rien ne pointe vers une telle adresse. Elles ne disent rien du
-**texte** : un passage copié dans un autre article, une page ou l'index de
-recherche ne serait pas vu. Pour cela, `test:site` lit, s'il existe,
-`tests/protected-fingerprints.json` : des empreintes SHA-256 tronquées de
-suites de 8 mots des articles protégés (une suite sur quatre, donc tout
-passage copié de 11 mots ou plus est trouvé). Le fichier ne contient ni
-texte, ni titre, ni adresse ; les suites qui existent aussi dans les articles
-ou commentaires publics sont écartées.
+`test:site` lit `tests/protected-fingerprints.json`, fait sur le Mac de
+Julien depuis le projet privé :
 
-Le fichier se fait sur le Mac de Julien, depuis le clone du dépôt :
+- `paths` : les adresses des 51 articles protégés, des étiquettes qu'ils
+  étaient seuls à utiliser et des archives par date qu'ils étaient seuls à
+  remplir. Aucune ne doit être construite, et rien dans `dist/` (liens, plans
+  du site, flux, `/wp-ids.json`, index de recherche) ne doit pointer vers un
+  article protégé ;
+- `shingles` : des empreintes de suites de 8 mots de leur texte (une suite
+  sur quatre, donc tout passage copié de 11 mots ou plus est trouvé). Les
+  suites qui existent aussi dans les articles ou commentaires publics sont
+  écartées.
+
+Tout est haché en **HMAC-SHA256 avec une clé secrète**,
+`PROTECTED_FINGERPRINT_KEY`, gardée sur le Mac de Julien et dans les secrets
+du dépôt. Sans la clé, le fichier public ne permet pas de tester une phrase ou
+un titre deviné (décision de Julien, 2026-12-19). En contrepartie :
+
+- sans la clé, le contrôle est **sauté, jamais réussi** : `test:site` écrit
+  « Protected posts: SKIPPED » et, sur GitHub, un avertissement. Une PR verte
+  sans la clé (Dependabot, fork) ne prouve donc rien sur les articles
+  protégés ;
+- seule une pull request peut sauter le contrôle. Toute autre exécution en CI
+  (push vers `main`, lancement manuel) échoue sans la clé ;
+- le déploiement ne se fie pas à cette règle : le job `deploy` refuse de
+  publier si le job `quality` n'a pas confirmé que le contrôle a tourné avec
+  la clé (sortie `protected=checked`) ;
+- `npm run test:canary` vérifie le contrôle lui-même, en CI avec la vraie
+  clé : il ajoute dans `dist/` une fausse page « protégée », un lien vers elle
+  et son texte, ajoute leurs empreintes à une copie du fichier, et exige que
+  `test:site` signale les trois fuites. La page est retirée ensuite ;
+- le fichier garde `witness`, le HMAC d'un texte fixe : si la clé en service
+  n'est pas celle qui a fait le fichier (rotation, retour en arrière), les
+  comparaisons ne trouveraient rien et le site paraîtrait propre. `test:site`
+  échoue alors au lieu d'annoncer un contrôle réussi ;
+- changer de clé oblige à refaire le fichier, et le secret en même temps.
+
+`src/data/terms.json` est public lui aussi : `test:site` vérifie qu'il ne
+nomme que des catégories et étiquettes d'articles publics.
+
+Le fichier ne couvre que ce qu'il liste : il ne suit pas tout seul le projet
+privé. `test:site` exige donc les nombres attendus (51 articles, 17
+étiquettes, 47 archives, 2 619 empreintes, constante `EXPECTED` de
+`scripts/check-site.mjs`). Un fichier refait avec d'autres nombres fait
+échouer la CI tant que ces nombres n'ont pas été relus et mis à jour.
+
+À refaire à chaque changement du projet privé (article ajouté, retiré ou
+modifié, étiquette renommée) ou de la clé, sur le Mac de Julien, depuis un
+clone du dépôt, avec la clé dans l'environnement :
 
 ```sh
-node scripts/fingerprint-protected.mjs ~/Projects/Perso/sue-chi-prive/src/content/posts
-npm run build && npm run test:site
+export PROTECTED_FINGERPRINT_KEY="$(cat ~/.config/suechi/fingerprint-key)"
+node scripts/fingerprint-protected.mjs ~/Projects/Perso/sue-chi-prive
+npm run build && npm run test:site && npm run test:canary
 ```
 
-puis on committe `tests/protected-fingerprints.json`. Tant qu'il est absent,
-`test:site` l'écrit (« protected text: not checked »).
+1. Le script affiche, pour chaque liste, ce qui change par rapport au fichier
+   en place : nombre ajouté et retiré. Chaque écart doit s'expliquer par le
+   changement fait dans le projet privé ; sinon, ne pas committer.
+2. Les adresses des étiquettes viennent du `terms.json` du projet privé :
+   elles doivent être les _nicenames_ de WordPress, comme dans le
+   `terms.json` public (le 2026-12-19, 3 étiquettes à apostrophe avaient un
+   tiret de trop et ont été prises depuis l'export XML).
+3. Mettre à jour `EXPECTED` si les nombres ont changé, puis committer
+   `tests/protected-fingerprints.json` seul avec cette mise à jour, en
+   expliquant l'écart dans la PR.
 
 ## Échantillon comparé à la main
 

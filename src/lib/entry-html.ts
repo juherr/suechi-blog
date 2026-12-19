@@ -85,11 +85,15 @@ const PLAYERS: Record<string, string> = {
 // Attribute of one start tag written as a string (the <iframe> tags matched below).
 const tagAttr = (tag: string, name: string) => tag.match(new RegExp(`\\s${name}="([^"]*)"`, 'i'))?.[1];
 
+// YouTube's privacy-enhanced mode: less tracking before the video is played,
+// but the player still loads from Google and talks to it.
+const YOUTUBE_NOCOOKIE = 'www.youtube-nocookie.com';
+
 /**
  * Embedded players of old posts (YouTube, Deezer): loads them over HTTPS,
  * which browsers require on an HTTPS site, only when they come into view,
- * and gives an untitled frame the name of its player. Other frames are left
- * as they are.
+ * and gives an untitled frame the name of its player. YouTube videos go
+ * through youtube-nocookie.com. Other frames are left as they are.
  */
 export function secureEmbeds(html: string): string {
   return html.replace(/<iframe\s[^>]*>/gi, (tag) => {
@@ -104,6 +108,8 @@ export function secureEmbeds(html: string): string {
     const player = PLAYERS[url.hostname];
     if (!player) return tag;
     let out = tag.replace(/(\ssrc=")http:\/\//i, '$1https://');
+    if (player === PLAYERS['youtube.com'] && url.pathname.startsWith('/embed/'))
+      out = out.replace(/(\ssrc="https:\/\/)(?:www\.)?youtube\.com\//i, `$1${YOUTUBE_NOCOOKIE}/`);
     if (tagAttr(out, 'title') === undefined) out = out.replace(/^<iframe/i, `<iframe title="${player}"`);
     if (tagAttr(out, 'loading') === undefined) out = out.replace(/^<iframe/i, '<iframe loading="lazy"');
     return out;
