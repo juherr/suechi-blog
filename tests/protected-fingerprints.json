@@ -3,8 +3,10 @@
     "HMAC-SHA256 (key: the PROTECTED_FINGERPRINT_KEY secret) of the password-protected posts.",
     "shingles: first 16 hex characters, 8-word runs of their text, one run in 4.",
     "paths: addresses that must not be built or linked to, with a trailing slash.",
+    "keyCheck: HMAC of a fixed text, to tell that the key in use made this file.",
     "Made by scripts/fingerprint-protected.mjs; holds no text, title or address."
   ],
+  "keyCheck": "262bcc51a691c1e849c747e89fde678258114402c60f4a17ace6b05c99454f79",
   "posts": 51,
   "shingles": [
     "0025c92661b16cb3",

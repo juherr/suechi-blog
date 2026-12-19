@@ -16,7 +16,15 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { fingerprintKey, htmlToText, KEY_VARIABLE, keyedHash, RUN, shingleHashes } from './lib/fingerprint.ts';
+import {
+  fingerprintKey,
+  htmlToText,
+  KEY_VARIABLE,
+  keyCheck,
+  keyedHash,
+  RUN,
+  shingleHashes,
+} from './lib/fingerprint.ts';
 
 /** One fingerprint in EVERY runs: a copied passage of RUN + EVERY - 1 words is still caught. */
 const EVERY = 4;
@@ -138,8 +146,10 @@ writeFileSync(
         `HMAC-SHA256 (key: the ${KEY_VARIABLE} secret) of the password-protected posts.`,
         `shingles: first 16 hex characters, ${RUN}-word runs of their text, one run in ${EVERY}.`,
         'paths: addresses that must not be built or linked to, with a trailing slash.',
+        'keyCheck: HMAC of a fixed text, to tell that the key in use made this file.',
         'Made by scripts/fingerprint-protected.mjs; holds no text, title or address.',
       ],
+      keyCheck: keyCheck(key),
       posts: posts.length,
       shingles: [...shingles].sort(),
       paths: {
