@@ -68,7 +68,7 @@ publié sur GitHub Pages (`.github/workflows/ci.yml`). Réglages à faire une fo
 - Settings > Rules > Rulesets : sur `main`, exiger le contrôle
   « Quality gate » et interdire les push forcés.
 - Settings > Pages > Custom domain : le domaine de `public/CNAME`
-  (`nouveau.sue-chi.fr` pour l'instant). GitHub ignore le fichier `CNAME`
+  (`blog.sue-chi.fr`). GitHub ignore le fichier `CNAME`
   quand c'est un workflow qui publie.
 - Chez l'hébergeur DNS : un enregistrement CNAME de ce domaine vers
   `juherr.github.io`.
