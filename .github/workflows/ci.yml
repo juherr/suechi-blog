@@ -121,6 +121,17 @@ jobs:
       - name: Install Chromium system dependencies
         if: steps.playwright-cache.outputs.cache-hit == 'true'
         run: npx playwright install-deps chromium
+      # A cache entry that no longer gives a working browser (runner image
+      # change, broken entry) would fail every pull request with the same key:
+      # if Chromium does not start, install it afresh.
+      - name: Check the cached Chromium
+        if: steps.playwright-cache.outputs.cache-hit == 'true'
+        run: |
+          if ! node -e "require('@playwright/test').chromium.launch().then((b) => b.close())"; then
+            echo "::warning::The cached Chromium does not start: installing it again."
+            rm -rf ~/.cache/ms-playwright
+            npx playwright install chromium
+          fi
       - name: Build
         run: npm run build
       - name: End-to-end and accessibility tests
