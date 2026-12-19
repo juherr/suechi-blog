@@ -4,7 +4,7 @@
 // and threaded, then Giscus for new comments and reactions when it is set up.
 import Giscus from './Giscus.astro';
 import { features, giscusEnabled as hasGiscus } from '../lib/services';
-import { commentDate, commentHtml, threaded, type CommentNode, type WpComment } from '../lib/comments';
+import { authorLink, commentDate, commentHtml, threaded, type CommentNode, type WpComment } from '../lib/comments';
 
 interface Props {
   comments: WpComment[];
@@ -48,8 +48,8 @@ const heading = comments.length === 1 ? 'Une réflexion sur' : `${comments.lengt
                       decoding="async"
                     />
                     <cite class="fn">
-                      {node.authorUrl ? (
-                        <a href={node.authorUrl} class="url" rel="ugc external nofollow">
+                      {authorLink(node.authorUrl) ? (
+                        <a href={authorLink(node.authorUrl) ?? undefined} class="url" rel="ugc external nofollow">
                           {node.author}
                         </a>
                       ) : (

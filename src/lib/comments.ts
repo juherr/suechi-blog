@@ -38,6 +38,11 @@ export function threaded(comments: WpComment[]): CommentNode[] {
   return roots;
 }
 
+/** The commenter's website, or null. Like WordPress, a bare "http://" (the form's placeholder) is no website. */
+export function authorLink(url: string | null): string | null {
+  return url && !/^https?:\/\/$/.test(url.trim()) ? url : null;
+}
+
 const escape = (s: string) =>
   s
     .replace(/&(?!(?:#\d+|#x[\da-f]+|[a-z]+);)/gi, '&amp;')
