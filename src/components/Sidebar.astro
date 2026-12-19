@@ -10,7 +10,8 @@ const months = monthArchives(posts);
 const categories = usedCategories(posts);
 const tags = tagCloud(posts);
 ---
-<div id="secondary" class="widget-area" role="complementary">
+<div id="secondary" class="widget-area" role="complementary" aria-label="Archives, catégories, liens et étiquettes">
+  <div class="widget-columns">
   <div class="widget-column three">
     <aside class="widget widget_archive">
       <h2 class="widget-title">Archives</h2>
@@ -49,5 +50,6 @@ const tags = tagCloud(posts);
         ))}
       </div>
     </aside>
+  </div>
   </div>
 </div>

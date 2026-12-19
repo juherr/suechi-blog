@@ -113,11 +113,20 @@ const current = Astro.url.pathname;
       // "Menu" opens the navigation on small screens.
       const sidebarButton = document.querySelector<HTMLButtonElement>('.sidebar-link');
       const sidebar = document.getElementById('secondary');
-      sidebarButton?.addEventListener('click', () => {
-        const open = sidebar?.classList.toggle('open') ?? false;
-        sidebarButton.setAttribute('aria-expanded', String(open));
-        sidebarButton.textContent = open ? '-' : '+';
-        if (open) sidebar?.scrollIntoView({ behavior: 'smooth' });
+      const setWidgets = (open: boolean) => {
+        sidebar?.classList.toggle('open', open);
+        document.body.classList.toggle('widgets-open', open);
+        sidebarButton?.setAttribute('aria-expanded', String(open));
+        sidebarButton?.setAttribute('aria-label', open ? 'Masquer les widgets' : 'Afficher les widgets');
+        if (sidebarButton) sidebarButton.textContent = open ? '-' : '+';
+      };
+      sidebarButton?.addEventListener('click', () => setWidgets(!sidebar?.classList.contains('open')));
+      // A click on the panel's background, or Escape, closes it.
+      sidebar?.addEventListener('click', (event) => {
+        if (!(event.target as Element).closest('.widget')) setWidgets(false);
+      });
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && sidebar?.classList.contains('open')) setWidgets(false);
       });
       const menuButton = document.querySelector<HTMLButtonElement>('.menu-toggle');
       const menu = document.getElementById('main-menu');
