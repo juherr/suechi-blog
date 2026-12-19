@@ -252,11 +252,14 @@ Fonts d'Astro et le fournisseur `local`, depuis les paquets npm figés par
 - Les vignettes rondes (`scripts/make-thumbs.mjs`) : sharp, 360 × 360, JPEG
   qualité 80, depuis l'original plutôt que la copie redimensionnée de
   WordPress. Reproductibles octet pour octet avec la même version de sharp.
-  Le cache local (`.cache/thumbs-sources.txt`) ne refait une vignette que si
-  l'image source change de chemin : une photo retouchée sous le même nom, un
-  réglage du script ou une mise à jour de sharp demandent
-  `rm -rf public/thumbs .cache`. La CI part de zéro à chaque build (environ
-  5 s), ce cas ne s'y pose pas.
+  Le cache local (`.cache/thumbs-sources.txt`) refait une vignette quand
+  l'image source change de chemin, de taille ou de date de modification (une
+  photo retouchée sous le même nom), et refait toutes les vignettes quand le
+  script ou la version de sharp ou de libvips change. Limite : une image
+  remplacée par une autre de même taille et de même date de modification
+  passerait inaperçue (un hash du contenu le verrait, au prix de relire
+  toutes les images à chaque build) ; `rm -rf public/thumbs .cache` refait
+  tout. La CI part de zéro à chaque build (environ 5 s).
 - Les vignettes ont leurs dimensions (`width`/`height`), les images des
   articles celles écrites par WordPress. Aucun texte alternatif n'est ajouté
   aux photos : seuls les liens qui n'ont qu'une image reçoivent un nom
@@ -264,7 +267,8 @@ Fonts d'Astro et le fournisseur `local`, depuis les paquets npm figés par
 - Lecteurs intégrés (3 articles, YouTube et Deezer) : chargés en HTTPS au
   rendu (un navigateur bloque un cadre `http://` dans une page `https://`),
   en différé, et nommés d'après leur service (« Vidéo YouTube »,
-  « Lecteur Deezer »). Le fichier Markdown garde le HTML d'origine. Le
+  « Lecteur Deezer »). La vidéo YouTube passe par `youtube-nocookie.com`.
+  Le fichier Markdown garde le HTML d'origine. Le
   fonctionnement de l'ancien lecteur Deezer (`/plugins/player`) n'a pas pu
   être vérifié d'ici : à contrôler sur la préproduction.
 
@@ -294,8 +298,12 @@ fait.
 - **Gravatar** : les avatars des anciens commentaires sont chargés depuis
   secure.gravatar.com (en différé), ce qui transmet à Gravatar l'adresse IP
   du lecteur et la page lue. **YouTube et Deezer** : leurs lecteurs ne se
-  chargent qu'en arrivant à l'écran, mais déposent alors leurs propres
-  traceurs.
+  chargent qu'en arrivant à l'écran. La vidéo YouTube passe par
+  `youtube-nocookie.com`, le mode de confidentialité renforcée de YouTube :
+  il réduit le suivi avant la lecture, mais le lecteur reste chargé depuis
+  les serveurs de Google, qui reçoivent donc des requêtes (adresse IP, page)
+  dès son affichage. Le lecteur Deezer dépose ses propres traceurs dès son
+  chargement.
 - Si GoatCounter est activé, ou si une page « vie privée » est publiée, elle
   doit citer ces quatre services.
 

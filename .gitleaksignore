@@ -1,0 +1,4 @@
+# Not a secret: the HMAC of a fixed public text (key witness of
+# tests/protected-fingerprints.json), first committed under a name that
+# gitleaks reads as an API key. The field is now "witness".
+8e5c10a4037529d183b3ca445ad8987783bc4f9c:tests/protected-fingerprints.json:generic-api-key:9
