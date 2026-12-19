@@ -98,7 +98,7 @@ describe('labelImageLinks', () => {
 describe('secureEmbeds', () => {
   it('loads YouTube and Deezer players over HTTPS, lazily, with a title', () => {
     expect(secureEmbeds('<iframe src="http://www.youtube.com/embed/_OnM2v8fWzo" width="560" height="315">')).toBe(
-      '<iframe loading="lazy" title="Vidéo YouTube" src="https://www.youtube.com/embed/_OnM2v8fWzo" width="560" height="315">',
+      '<iframe loading="lazy" title="Vidéo YouTube" src="https://www.youtube-nocookie.com/embed/_OnM2v8fWzo" width="560" height="315">',
     );
     expect(secureEmbeds('<iframe src="http://www.deezer.com/fr/plugins/player?a=1&amp;b=2" height="308">')).toBe(
       '<iframe loading="lazy" title="Lecteur Deezer" src="https://www.deezer.com/fr/plugins/player?a=1&amp;b=2" height="308">',
@@ -109,6 +109,8 @@ describe('secureEmbeds', () => {
     expect(secureEmbeds('<iframe title="Ma playlist" src="https://www.deezer.com/x">')).toBe(
       '<iframe loading="lazy" title="Ma playlist" src="https://www.deezer.com/x">',
     );
+    const watch = '<iframe title="Vidéo" loading="lazy" src="https://www.youtube.com/watch?v=x">';
+    expect(secureEmbeds(watch)).toBe(watch);
     const other = '<iframe src="http://example.com/x">';
     expect(secureEmbeds(other)).toBe(other);
   });
