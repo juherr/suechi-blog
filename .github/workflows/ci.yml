@@ -55,8 +55,9 @@ jobs:
         run: npm run test:thumbs
       - name: HTML validation
         run: npm run test:html
-      - name: SEO checks (indexing, sitemap, titles, structured data)
-        run: npm run test:seo
+      # Links, anchors, the old WordPress URLs, comments and galleries (tests/legacy-urls.json).
+      - name: Site and WordPress parity checks
+        run: npm run test:site
       - name: Known vulnerabilities (high and critical)
         run: npm run audit
       # The site that passed the checks above is the one that gets published.
