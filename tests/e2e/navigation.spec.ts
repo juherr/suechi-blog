@@ -193,6 +193,14 @@ test.describe('old WordPress addresses', () => {
     await expect(page).toHaveURL('/category/les-voyages/');
   });
 
+  test('an unknown address with a WordPress suffix stays on the 404 page', async ({ page }) => {
+    const response = await page.goto('/n-existe-pas/page/2/');
+    expect(response?.status()).toBe(404);
+    // The 404 page asks the host whether /n-existe-pas/ exists before moving.
+    await page.waitForLoadState('networkidle');
+    await expect(page).toHaveURL('/n-existe-pas/page/2/');
+  });
+
   test('an unknown address answers 404 with the error page', async ({ page }) => {
     const response = await page.goto(PAGES.notFound);
     expect(response?.status()).toBe(404);

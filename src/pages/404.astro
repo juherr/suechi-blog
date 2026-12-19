@@ -20,8 +20,17 @@ import Base from '../layouts/Base.astro';
   // An old WordPress URL with a suffix this site does not build
   // (/post/comment-page-1/#comment-12, /page/21/...) goes to the post or
   // archive it belongs to, keeping the #comment anchor.
-  import { notFoundTarget } from '../lib/legacy';
+  // The target must exist on the host, so that an unknown /x/page/2/ stays a
+  // 404 instead of hiding a broken link. This is a browser fallback, not an
+  // HTTP 301 (docs/migration/redirections.md).
+  import { notFoundRedirect } from '../lib/legacy';
 
-  const target = notFoundTarget(location.pathname);
-  if (target) location.replace(target + location.search + location.hash);
+  const exists = (path: string) =>
+    fetch(path, { method: 'HEAD' }).then(
+      (response) => response.ok,
+      () => false,
+    );
+  void notFoundRedirect(location, exists).then((target) => {
+    if (target) location.replace(target);
+  });
 </script>

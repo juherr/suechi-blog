@@ -45,10 +45,27 @@ export const needsIds = (search: string) => {
 const SUFFIX = /^(\/(?:[^?#]*\/)?)(?:page\/\d+|comment-page-\d+|trackback|amp|embed)\/?$/;
 
 /**
- * Where the 404 page sends an old WordPress URL that has no page here, or null.
+ * The page an old WordPress URL with one of those suffixes belonged to, or
+ * null. Only a candidate: notFoundRedirect() checks that it exists.
  * The target is always shorter than the path, so a missing target cannot loop.
  */
 export function notFoundTarget(pathname: string): string | null {
   const m = pathname.match(SUFFIX);
   return m && m[1] !== pathname ? m[1] : null;
+}
+
+/**
+ * Where the 404 page sends the visitor, query string and #anchor kept, or
+ * null to stay on the 404 page. `exists` tells whether the site serves a
+ * path: the 404 page asks the host, scripts/check-site.mjs looks in dist/.
+ * An unknown path such as /whatever/page/2/ stays a 404, because /whatever/
+ * does not exist.
+ */
+export async function notFoundRedirect(
+  location: { pathname: string; search: string; hash: string },
+  exists: (path: string) => boolean | Promise<boolean>,
+): Promise<string | null> {
+  const target = notFoundTarget(location.pathname);
+  if (!target || !(await exists(target))) return null;
+  return target + location.search + location.hash;
 }

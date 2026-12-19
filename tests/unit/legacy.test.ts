@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { needsIds, notFoundTarget, queryTarget } from '../../src/lib/legacy';
+import { needsIds, notFoundRedirect, notFoundTarget, queryTarget } from '../../src/lib/legacy';
 
 describe('queryTarget', () => {
   const ids = { '4676': '/2013/04/11/australia-9-avril-2012-blue-mountains/', '2': '/les-voyages/' };
@@ -57,5 +57,33 @@ describe('notFoundTarget', () => {
     expect(notFoundTarget('/2013/04/14/printemps/feed/')).toBeNull();
     expect(notFoundTarget('/')).toBeNull();
     expect(notFoundTarget('/currylotte/')).toBeNull();
+  });
+});
+
+describe('notFoundRedirect', () => {
+  const site = new Set(['/', '/2013/04/14/printemps/', '/category/citations-recits/']);
+  const exists = (path: string) => site.has(path);
+  const at = (url: string) => {
+    const { pathname, search, hash } = new URL(url, 'https://blog.sue-chi.fr');
+    return notFoundRedirect({ pathname, search, hash }, exists);
+  };
+
+  it('keeps the query string and the #comment anchor', async () => {
+    expect(await at('/2013/04/14/printemps/comment-page-1/#comment-12')).toBe('/2013/04/14/printemps/#comment-12');
+    expect(await at('/page/21/?utm=x')).toBe('/?utm=x');
+  });
+
+  it('accepts an asynchronous existence check', async () => {
+    const { pathname, search, hash } = new URL('https://blog.sue-chi.fr/category/citations-recits/page/9/');
+    expect(await notFoundRedirect({ pathname, search, hash }, (p) => Promise.resolve(site.has(p)))).toBe(
+      '/category/citations-recits/',
+    );
+  });
+
+  it('leaves unknown paths on the 404 page, whatever their suffix', async () => {
+    expect(await at('/whatever/amp/')).toBeNull();
+    expect(await at('/whatever/page/2/')).toBeNull();
+    expect(await at('/2099/01/01/nothing/comment-page-1/')).toBeNull();
+    expect(await at('/n-existe-pas/')).toBeNull();
   });
 });
