@@ -1,7 +1,7 @@
 import { defineConfig, envField, fontProviders } from 'astro/config';
 import { readFileSync } from 'node:fs';
 import sitemap from '@astrojs/sitemap';
-import { isIndexable } from './src/lib/seo.ts';
+import { isIndexable, SITE_ORIGIN } from './src/lib/seo.ts';
 
 /** A font family of a @fontsource package, latin subset, as Astro font variants. */
 function fontsource(name, cssVariable, fallback, faces) {
@@ -27,7 +27,7 @@ function fontsource(name, cssVariable, fallback, faces) {
 // site is your WordPress address, so the sitemap, RSS feed and canonical links
 // point at your real domain. Change it if the site moves.
 export default defineConfig({
-  site: 'https://blog.sue-chi.fr',
+  site: SITE_ORIGIN,
   build: { format: 'directory' },
   env: {
     schema: {

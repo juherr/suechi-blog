@@ -5,13 +5,22 @@
 // RSS feed and robots.txt are consistent. Run: npm run test:seo
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
-import { isIndexable, robotsMeta, robotsTxt, siteEnv } from '../src/lib/seo.ts';
+import { isIndexable, robotsMeta, robotsTxt, SITE_ORIGIN, siteEnv } from '../src/lib/seo.ts';
 
 const DIST = 'dist';
-const SITE = 'https://blog.sue-chi.fr';
+const SITE = SITE_ORIGIN;
+// Written again here on purpose, independently of src/lib/seo.ts: a typo in
+// the shared origin must not go unnoticed.
+const EXPECTED_PRODUCTION_HOST = 'blog.sue-chi.fr';
 const env = siteEnv(process.env.SITE_ENV);
 const errors = [];
 const fail = (where, message) => errors.push(`${where}: ${message}`);
+if (new URL(SITE).host !== EXPECTED_PRODUCTION_HOST || new URL(SITE).protocol !== 'https:')
+  fail('src/lib/seo.ts', `SITE_ORIGIN is ${SITE}, expected https://${EXPECTED_PRODUCTION_HOST}`);
+const isIsoDate = (value) =>
+  typeof value === 'string' &&
+  /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/.test(value) &&
+  !Number.isNaN(Date.parse(value));
 
 /** URL path of a built file: dist/tag/kenya/index.html -> /tag/kenya/ */
 const pathOf = (file) => {
@@ -92,20 +101,52 @@ for (const file of htmlFiles(DIST)) {
     else if (!fileOf(image)) fail(path, `og:image ${image} does not exist in the build`);
   }
 
-  // JSON-LD: valid JSON, schema.org, and a BlogPosting on every post.
+  // og:description repeats the meta description.
+  const ogDescription = metaContent(head, 'property', 'og:description');
+  if (ogDescription.length !== 1 || ogDescription[0] !== descriptions[0])
+    fail(path, `og:description ${JSON.stringify(ogDescription)} differs from the meta description`);
+
+  // JSON-LD: valid JSON, schema.org, a Blog on the home page and a complete
+  // BlogPosting on every post, whose URLs are the canonical link.
   const blocks = [...head.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+  const data = [];
   for (const [, json] of blocks) {
     try {
-      const data = JSON.parse(json);
-      if (data['@context'] !== 'https://schema.org') fail(path, 'JSON-LD without the schema.org context');
-      if (data.url && data.url !== canonicals[0]) fail(path, `JSON-LD url ${data.url} differs from the canonical`);
+      data.push(JSON.parse(json));
     } catch (error) {
       fail(path, `invalid JSON-LD (${error.message})`);
     }
   }
+  for (const item of data) {
+    if (item['@context'] !== 'https://schema.org') fail(path, 'JSON-LD without the schema.org context');
+    if (item.url && item.url !== canonicals[0]) fail(path, `JSON-LD url ${item.url} differs from the canonical`);
+  }
   const isPost = /class="single single-post"/.test(html);
-  if (isPost && !blocks.some(([, json]) => json.includes('"@type":"BlogPosting"')))
-    fail(path, 'post without BlogPosting');
+  const postings = data.filter((item) => item['@type'] === 'BlogPosting');
+  if (isPost) {
+    if (postings.length !== 1) fail(path, `post needs exactly one BlogPosting (found ${postings.length})`);
+    for (const posting of postings) {
+      if (typeof posting.headline !== 'string' || !posting.headline.trim()) fail(path, 'BlogPosting without headline');
+      if (!isIsoDate(posting.datePublished))
+        fail(path, `BlogPosting datePublished ${posting.datePublished} is not ISO 8601`);
+      if (!isIsoDate(posting.dateModified))
+        fail(path, `BlogPosting dateModified ${posting.dateModified} is not ISO 8601`);
+      else if (Date.parse(posting.dateModified) < Date.parse(posting.datePublished))
+        fail(path, 'BlogPosting dateModified is before datePublished');
+      if (posting.url !== canonicals[0] || posting.mainEntityOfPage !== canonicals[0])
+        fail(path, 'BlogPosting url and mainEntityOfPage must be the canonical link');
+      if (posting.author?.['@type'] !== 'Person' || !posting.author?.name)
+        fail(path, 'BlogPosting without a Person author');
+      if (posting.isPartOf?.['@type'] !== 'Blog' || posting.isPartOf?.url !== `${SITE}/`)
+        fail(path, 'BlogPosting is not part of the Blog');
+    }
+  } else if (postings.length > 0) fail(path, 'BlogPosting on a page that is not a post');
+  if (path === '/') {
+    const blog = data.filter((item) => item['@type'] === 'Blog');
+    if (blog.length !== 1) fail(path, `home page needs exactly one Blog (found ${blog.length})`);
+    else if (!blog[0].name || blog[0].url !== `${SITE}/` || blog[0].author?.['@type'] !== 'Person')
+      fail(path, 'Blog needs a name, the home URL and a Person author');
+  }
 }
 
 // Unique titles and descriptions, among all pages.
@@ -141,6 +182,13 @@ for (const url of sitemapUrls) {
 }
 for (const url of indexable) {
   if (!sitemapUrls.has(url)) fail('sitemap', `${url} is indexable but missing from the sitemap`);
+}
+
+// The sitemap is announced only by production: robots.txt and <link rel="sitemap">.
+for (const page of pages) {
+  const announces = /<link\s[^>]*rel="sitemap"/.test(readFileSync(page.file, 'utf8'));
+  if (announces !== (env === 'production'))
+    fail(page.path, announces ? 'announces the sitemap in a preview build' : 'does not announce the sitemap');
 }
 
 // robots.txt matches the environment: no sitemap announced on a preview.
