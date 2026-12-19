@@ -15,6 +15,20 @@ npm run build      # site complet dans dist/, avec l'index de recherche
 npx astro preview  # sert dist/ (la recherche ne marche qu'après un build)
 ```
 
+## Contrôles qualité
+
+```sh
+npm run verify     # tout ce qui suit, dans cet ordre
+npm run check      # types : astro check, TypeScript strict
+npm run lint       # ESLint (astro, typescript-eslint, jsx-a11y) et Prettier
+npm run test:unit  # Vitest : commentaires, dates, pagination
+npm run build
+npm run format     # corrige la mise en forme
+```
+
+Le corpus WordPress (`src/content/`, `src/data/comments/`) n'est ni formaté
+ni linté : il est gardé tel qu'exporté.
+
 ## Mise en ligne
 
 Chaque push sur `main` construit le site et le publie sur GitHub Pages
