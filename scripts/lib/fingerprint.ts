@@ -59,6 +59,12 @@ export function fingerprintKey(env: Record<string, string | undefined> = process
 /** HMAC-SHA256 of `text` with the secret key, in hex. */
 export const keyedHash = (key: string, text: string) => createHmac('sha256', key).update(text).digest('hex');
 
+/** Fixed text whose HMAC, stored in the file, proves that the key is the one that made it. */
+const KEY_CHECK_TEXT = 'suechi-blog protected fingerprints key check';
+
+/** Key check value: the HMAC of a fixed text, safe to publish. */
+export const keyWitness = (key: string) => keyedHash(key, KEY_CHECK_TEXT);
+
 /**
  * Fingerprints of every run of RUN words of `text`, or of one run in `every`
  * (any copied passage of RUN + every - 1 words still contains one of those).

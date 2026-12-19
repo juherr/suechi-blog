@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { fingerprintKey, htmlToText, keyedHash, RUN, shingleHashes, words } from '../../scripts/lib/fingerprint';
+import {
+  fingerprintKey,
+  htmlToText,
+  keyWitness,
+  keyedHash,
+  RUN,
+  shingleHashes,
+  words,
+} from '../../scripts/lib/fingerprint';
 
 const KEY = 'test-key-that-is-at-least-32-characters';
 
@@ -38,6 +46,12 @@ describe('fingerprint', () => {
     expect(shingleHashes(sentence, `${KEY}-other`)).not.toContain(withKey);
     expect(withKey).toBe(keyedHash(KEY, sentence).slice(0, 16));
     expect(keyedHash(KEY, '/2012/01/01/x/')).toMatch(/^[0-9a-f]{64}$/);
+  });
+
+  it('tells the key that made a file from any other key', () => {
+    expect(keyWitness(KEY)).toMatch(/^[0-9a-f]{64}$/);
+    expect(keyWitness(KEY)).toBe(keyWitness(KEY));
+    expect(keyWitness(KEY)).not.toBe(keyWitness(KEY.replace(/.$/, 'x')));
   });
 
   it('reads the key from the environment, and refuses a short one', () => {

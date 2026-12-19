@@ -29,7 +29,7 @@ import { appendFileSync, existsSync, readFileSync, readdirSync, statSync } from 
 import { gunzipSync } from 'node:zlib';
 import { notFoundRedirect } from '../src/lib/legacy.ts';
 import { distPath } from './lib/dist-path.ts';
-import { fingerprintKey, htmlToText, KEY_VARIABLE, keyedHash, shingleHashes } from './lib/fingerprint.ts';
+import { fingerprintKey, htmlToText, KEY_VARIABLE, keyWitness, keyedHash, shingleHashes } from './lib/fingerprint.ts';
 import { join, relative, sep } from 'node:path';
 
 const root = new URL('..', import.meta.url).pathname;
@@ -205,8 +205,9 @@ const EXPECTED = {
 const key = fingerprintKey();
 let protectedReport;
 const mayBeSkipped = !process.env.CI || process.env.GITHUB_EVENT_NAME === 'pull_request';
-if (!existsSync(fingerprintFile))
-  fail('tests/protected-fingerprints.json is missing (scripts/fingerprint-protected.mjs)');
+const fingerprints = existsSync(fingerprintFile) ? JSON.parse(readFileSync(fingerprintFile, 'utf8')) : undefined;
+let protectedChecked = false;
+if (!fingerprints) fail('tests/protected-fingerprints.json is missing (scripts/fingerprint-protected.mjs)');
 else if (!key) {
   protectedReport = `protected posts: SKIPPED, not checked (${KEY_VARIABLE} is not set): this run proves nothing about them`;
   if (!mayBeSkipped)
@@ -217,8 +218,13 @@ else if (!key) {
     console.log(
       `::warning title=Protected posts not checked::${KEY_VARIABLE} is not set: a green run does not prove that they are absent.`,
     );
+} else if (fingerprints.witness !== keyWitness(key)) {
+  // Another key would find nothing and report a clean site (rotation, rollback).
+  fail(
+    `${KEY_VARIABLE} is not the key that made tests/protected-fingerprints.json: regenerate the file or fix the secret`,
+  );
 } else {
-  const fingerprints = JSON.parse(readFileSync(fingerprintFile, 'utf8'));
+  protectedChecked = true;
   const keyed = (text) => keyedHash(key, text);
   for (const [kind, hashes] of Object.entries(fingerprints.paths)) checkAbsent(kind, new Set(hashes), keyed);
   const counts = {
@@ -272,8 +278,6 @@ else if (!key) {
   protectedReport =
     `protected posts: no file and none of ${pointers} paths in ${texts.length} files points to one; ` +
     `protected text: ${known.size} fingerprints of ${fingerprints.posts} posts, ${matches} found`;
-  // Read by the deploy job: the published site must have been checked.
-  if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, 'protected=checked\n');
 }
 
 for (const path of legacy.notReproduced) {
@@ -429,6 +433,8 @@ if (errors.length) {
   if (errors.length > shown.length) console.error(`... and ${errors.length - shown.length} more`);
   process.exit(1);
 }
+// Read by the deploy job: written last, once every check of this run passed.
+if (protectedChecked && process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, 'protected=checked\n');
 console.log(
   [
     `OK: ${htmlFiles.length} pages, ${linkCount} internal links and assets.`,

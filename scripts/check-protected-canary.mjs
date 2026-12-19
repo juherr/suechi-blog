@@ -24,16 +24,17 @@ const manifest = JSON.parse(readFileSync(join(root, 'tests/protected-fingerprint
 manifest.shingles.push(...shingleHashes(text, key));
 manifest.paths.protectedPosts.push(keyedHash(key, path));
 
-const temp = mkdtempSync(join(tmpdir(), 'canary-'));
-const manifestFile = join(temp, 'protected-fingerprints.json');
-writeFileSync(manifestFile, JSON.stringify(manifest));
-const pageDir = join(root, 'dist', path);
 if (existsSync(join(root, 'dist/1999'))) {
   console.error('dist/1999 already exists: the leak test would remove it.');
   process.exit(1);
 }
+const pageDir = join(root, 'dist', path);
+let temp;
 let result;
 try {
+  temp = mkdtempSync(join(tmpdir(), 'canary-'));
+  const manifestFile = join(temp, 'protected-fingerprints.json');
+  writeFileSync(manifestFile, JSON.stringify(manifest));
   mkdirSync(pageDir, { recursive: true });
   writeFileSync(
     join(pageDir, 'index.html'),
@@ -44,7 +45,7 @@ try {
   result = spawnSync(process.execPath, [join(root, 'scripts/check-site.mjs')], { env, encoding: 'utf8' });
 } finally {
   rmSync(join(root, 'dist/1999'), { recursive: true, force: true });
-  rmSync(temp, { recursive: true, force: true });
+  if (temp) rmSync(temp, { recursive: true, force: true });
 }
 
 const output = `${result.stdout}\n${result.stderr}`;
