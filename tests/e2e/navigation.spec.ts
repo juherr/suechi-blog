@@ -99,6 +99,9 @@ test.describe('widgets', () => {
   test('a search with no match says so', async ({ page }) => {
     await page.goto('/search/?q=zzzqqqxxx');
     await expect(page.locator('#search-status')).toHaveText('Aucun article ne correspond à cette recherche.');
+    // The room kept for the results pushes the status line out of view: the
+    // message is also shown in that room (no layout shift, docs/seo.md).
+    await expect(page.locator('#search-results .search-message')).toBeInViewport();
   });
 });
 

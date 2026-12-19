@@ -1075,6 +1075,10 @@ body.widgets-open {
   padding: 6px 8px;
   -webkit-appearance: none;
 }
+/* Room kept for the results while a search runs (src/pages/search.astro). */
+#search-results.is-searching {
+  min-height: 100vh;
+}
 .search-status {
   clear: both;
   color: #999;

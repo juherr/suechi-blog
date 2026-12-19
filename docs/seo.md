@@ -198,9 +198,17 @@ Giscus se vérifie en plus à la main après chaque déploiement qui le touche :
 ouvrir un article, constater qu'aucune requête vers giscus.app ne part avant
 l'ouverture des commentaires, puis que le fil s'affiche.
 
-Dette connue, mesurée mais pas corrigée ici : le CLS de la recherche (0,22,
-les résultats s'insèrent au-dessus du message d'état) et de l'article « Bleu »
-(0,12, galerie WordPress sans dimensions sur certaines images).
+Décalages de mise en page (CLS) corrigés ensuite (issue #13), budgets
+ramenés à 0,05 :
+
+- Recherche : 0,22 → 0. Les résultats s'inséraient au-dessus du message
+  d'état et du pied de page, qui descendaient. Pendant une recherche, la
+  grille garde un écran de place (classe `is-searching`, posée avant le
+  premier affichage) ; sans résultat, le message s'affiche dans cette place.
+- Article « Bleu » : 0,12 → 0. La cause n'était pas les images (elles ont
+  leurs dimensions) mais la police du texte, Overlock, qui remplaçait la
+  police de secours après le premier affichage et déplaçait les paragraphes.
+  Les articles préchargent désormais Overlock normal (11 Ko).
 
 ### Polices
 
