@@ -89,7 +89,12 @@ import Base from '../layouts/Base.astro';
 
   if (results && status) {
     run(results, status)
-      .catch(() => (status.textContent = "La recherche n'est disponible que sur le site construit (npm run build)."))
+      .catch((error: unknown) => {
+        // Short enough for two lines at 320 px; the cause goes to the console
+        // (in development: the index only exists after npm run build).
+        console.error(error);
+        status.textContent = 'La recherche est indisponible pour le moment.';
+      })
       .finally(() => results.classList.remove('is-searching'));
   }
 </script>
