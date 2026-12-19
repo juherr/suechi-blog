@@ -12,6 +12,11 @@ interface Props {
 }
 
 const { posts, heading, older, newer } = Astro.props;
+// The first thumbnails are in the first screen (the largest element there,
+// for Largest Contentful Paint): loaded at once, the very first one first.
+// The others wait until they come near the screen.
+const EAGER = 3;
+const first = posts.findIndex((post) => thumbnail(post));
 ---
 
 <div class="grid" data-infinite-grid>
@@ -22,12 +27,22 @@ const { posts, heading, older, newer } = Astro.props;
       </h1>
     </header>
   )}
-  {posts.map((post) => {
+  {posts.map((post, i) => {
     const thumb = thumbnail(post);
     return (
       <article class:list={['post', 'hentry', thumb ? 'has-post-thumbnail' : 'no-thumbnail']}>
         <a href={post.data.permalink} title={post.data.title} rel="bookmark">
-          {thumb && <img src={thumb} width="360" height="360" alt="" loading="lazy" decoding="async" />}
+          {thumb && (
+            <img
+              src={thumb}
+              width="360"
+              height="360"
+              alt=""
+              loading={i < EAGER ? undefined : 'lazy'}
+              fetchpriority={i === first ? 'high' : undefined}
+              decoding="async"
+            />
+          )}
           <span class="thumbnail-title">{post.data.title}</span>
         </a>
       </article>

@@ -74,3 +74,35 @@ export function labelImageLinks(html: string): string {
   for (const { at, text } of inserts.sort((a, b) => b.at - a.at)) out = out.slice(0, at) + text + out.slice(at);
   return out;
 }
+
+// Players that old posts embed, by host: their name gives the frame a title.
+const PLAYERS: Record<string, string> = {
+  'www.youtube.com': 'Vidéo YouTube',
+  'youtube.com': 'Vidéo YouTube',
+  'www.deezer.com': 'Lecteur Deezer',
+};
+
+/**
+ * Embedded players of old posts (YouTube, Deezer): loads them over HTTPS,
+ * which browsers require on an HTTPS site, only when they come into view,
+ * and gives an untitled frame the name of its player. Other frames are left
+ * as they are.
+ */
+export function secureEmbeds(html: string): string {
+  return html.replace(/<iframe\s[^>]*>/gi, (tag) => {
+    const src = attr(tag, 'src');
+    if (!src) return tag;
+    let url: URL;
+    try {
+      url = new URL(src.replace(/&amp;/g, '&'), 'https://blog.sue-chi.fr');
+    } catch {
+      return tag;
+    }
+    const player = PLAYERS[url.hostname];
+    if (!player) return tag;
+    let out = tag.replace(/(\ssrc=")http:\/\//i, '$1https://');
+    if (attr(out, 'title') === undefined) out = out.replace(/^<iframe/i, `<iframe title="${player}"`);
+    if (attr(out, 'loading') === undefined) out = out.replace(/^<iframe/i, '<iframe loading="lazy"');
+    return out;
+  });
+}

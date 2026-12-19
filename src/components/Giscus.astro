@@ -1,6 +1,10 @@
 ---
 // New comments and "J'aime" (reactions), stored in GitHub Discussions with
-// Giscus. Off until the settings in src/data/site.json are filled in.
+// Giscus. Off until the settings in src/data/site.json are filled in; empty
+// any of them to turn it off. The small giscus.app script comes with every
+// post, but its comment frame (which talks to GitHub) loads only once the
+// comments are opened (data-loading="lazy"). Until then the round counter
+// shows the imported WordPress comments only. See docs/seo.md.
 import site from '../data/site.json';
 import { giscusEnabled as enabled } from '../lib/services';
 
@@ -24,6 +28,7 @@ const g = site.services.giscus;
       data-input-position="bottom"
       data-theme="preferred_color_scheme"
       data-lang="fr"
+      data-loading="lazy"
       crossorigin="anonymous"
       async
     ></script>
