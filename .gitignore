@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+*.xml
+.claude-transfer.tar
+# Generated before each build by scripts/make-thumbs.mjs
+public/thumbs/
+src/data/thumbs.json

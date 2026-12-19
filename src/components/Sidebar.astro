@@ -1,0 +1,53 @@
+---
+// Spun's widget area, with the widgets of the old blog in the same columns:
+// Archives | Catégories + Liens | Étiquettes.
+import site from '../data/site.json';
+import { features } from '../lib/services';
+import { allPosts, monthArchives, tagCloud, usedCategories } from '../lib/content';
+
+const posts = await allPosts();
+const months = monthArchives(posts);
+const categories = usedCategories(posts);
+const tags = tagCloud(posts);
+---
+<div id="secondary" class="widget-area" role="complementary">
+  <div class="widget-column three">
+    <aside class="widget widget_archive">
+      <h2 class="widget-title">Archives</h2>
+      <ul>{months.map((m) => <li><a href={m.href}>{m.label}</a></li>)}</ul>
+    </aside>
+  </div>
+  <div class="widget-column three">
+    {features.search && <aside class="widget widget_search">
+      <form method="get" id="searchform" action="/search/" role="search">
+        <label for="s" class="screen-reader-text">Rechercher</label>
+        <input type="search" class="field" name="q" id="s" placeholder="Rechercher…" />
+        <input type="submit" class="submit" id="searchsubmit" value="Go" />
+      </form>
+    </aside>}
+    <aside class="widget widget_categories">
+      <h2 class="widget-title">Catégories</h2>
+      <ul>{categories.map((c) => <li><a href={c.permalink}>{c.name}</a></li>)}</ul>
+    </aside>
+    <aside class="widget widget_links">
+      <h2 class="widget-title">Liens</h2>
+      <ul>
+        {site.links.map((l) => (
+          <li><a href={l.href} title={l.description} rel="external">{l.title}</a></li>
+        ))}
+      </ul>
+    </aside>
+  </div>
+  <div class="widget-column three">
+    <aside class="widget widget_tag_cloud">
+      <h2 class="widget-title">Étiquettes</h2>
+      <div class="tagcloud">
+        {tags.map((t) => (
+          <>
+            <a href={t.permalink} style={`font-size: ${t.size.toFixed(2)}pt;`} aria-label={`${t.name} (${t.count} éléments)`}>{t.name}</a>{' '}
+          </>
+        ))}
+      </div>
+    </aside>
+  </div>
+</div>

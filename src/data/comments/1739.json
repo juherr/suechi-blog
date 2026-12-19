@@ -1,0 +1,24 @@
+[
+  {
+    "id": 1788,
+    "parent": null,
+    "author": "Elocin'",
+    "authorUrl": "http://feu.ma.clope.over-blog.com/",
+    "avatar": "fb00f09ac1ce4269a2cf6b1ec9e5261c5f07ebdcb87658f37f5cf4c484f6ac71",
+    "isOwner": false,
+    "date": "2011-02-22T07:44:29Z",
+    "localDate": "2011-02-22T08:44:29",
+    "content": "Vive les paquerettes, les cerisiers en fleurs, les premiers rayons du soleil... \nOn a tous hâte ! \n\nC'est trop long cet hiver..."
+  },
+  {
+    "id": 1820,
+    "parent": 1788,
+    "author": "Sue",
+    "authorUrl": "http://www.sue-chi.fr",
+    "avatar": "13876bf511501863221d58d4723b9a09176c43c8eeb8a4a50dbb72192e8ee44f",
+    "isOwner": true,
+    "date": "2011-02-23T20:39:14Z",
+    "localDate": "2011-02-23T21:39:14",
+    "content": "...ou alors faut qu'il soit exclusivement à base de neige et de soleil ! :p"
+  }
+]

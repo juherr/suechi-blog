@@ -1,0 +1,46 @@
+[
+  {
+    "id": 2385,
+    "parent": null,
+    "author": "Pingu'",
+    "authorUrl": null,
+    "avatar": "46224e6672c0c11b8a1bd888444cb010ad4768d4b0c6977f38766228c3e69bf9",
+    "isOwner": false,
+    "date": "2011-04-16T16:00:09Z",
+    "localDate": "2011-04-16T17:00:09",
+    "content": "Ca marche pour lancer sur des mariés à la sortie de l'église ?"
+  },
+  {
+    "id": 2386,
+    "parent": null,
+    "author": "Sue",
+    "authorUrl": "http://www.sue-chi.fr",
+    "avatar": "c0d77397a373ce9240e7d3422c11e3c43dc27d4ba4b77a040096d8bb0474a04e",
+    "isOwner": true,
+    "date": "2011-04-16T18:57:44Z",
+    "localDate": "2011-04-16T19:57:44",
+    "content": "Tu es sûr d'avoir les bras assez musclés pour soulever une telle charge ? :D"
+  },
+  {
+    "id": 2393,
+    "parent": null,
+    "author": "Pingu'",
+    "authorUrl": null,
+    "avatar": "46224e6672c0c11b8a1bd888444cb010ad4768d4b0c6977f38766228c3e69bf9",
+    "isOwner": false,
+    "date": "2011-04-17T14:00:55Z",
+    "localDate": "2011-04-17T15:00:55",
+    "content": "Je suis pas sur :/"
+  },
+  {
+    "id": 2394,
+    "parent": null,
+    "author": "Sue",
+    "authorUrl": "http://www.sue-chi.fr",
+    "avatar": "13876bf511501863221d58d4723b9a09176c43c8eeb8a4a50dbb72192e8ee44f",
+    "isOwner": true,
+    "date": "2011-04-17T14:02:37Z",
+    "localDate": "2011-04-17T15:02:37",
+    "content": "Sinon, il ne te reste plus qu'à te transformer en castor d'ici septembre ! ;)"
+  }
+]

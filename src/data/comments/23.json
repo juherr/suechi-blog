@@ -1,0 +1,24 @@
+[
+  {
+    "id": 102,
+    "parent": null,
+    "author": "Elo",
+    "authorUrl": "http://",
+    "avatar": "c297633ff31c9531f85c3118082352535789f6be54bf1edde6bb11d3c49f7638",
+    "isOwner": false,
+    "date": "2009-05-31T10:27:05Z",
+    "localDate": "2009-05-31T10:27:05",
+    "content": "<p>J'aime bien les 2 dernières photo et aussi celle ou y'a le soleil derrière le nuage c'est super beau!</p>"
+  },
+  {
+    "id": 103,
+    "parent": null,
+    "author": "Sue",
+    "authorUrl": "http://http://www.sue-chi.fr",
+    "avatar": "41dd5f3fc6243d24b0e92359687a2d56230fe9a7c480d732d6e209b22617e504",
+    "isOwner": true,
+    "date": "2009-06-01T11:15:06Z",
+    "localDate": "2009-06-01T11:15:06",
+    "content": "<p>Merki ! :p</p>"
+  }
+]

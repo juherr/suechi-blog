@@ -1,0 +1,24 @@
+[
+  {
+    "id": 23,
+    "parent": null,
+    "author": "frozenjaZz",
+    "authorUrl": "http://http://www.cedricsimon.com",
+    "avatar": "e957fba34c1369a6fe1ac7850e734fac8580b803d4f49e755bf01d70d6f10e5d",
+    "isOwner": false,
+    "date": "2009-02-12T14:19:20Z",
+    "localDate": "2009-02-12T14:19:20",
+    "content": "<p>Aïe !</p> <p>Bon si tu as des questions (même les fameuses \"questions bêtes\" qui ne le sont en fait jamais vraiment), n'hésite pas !</p> <p>Le passage compact -&gt; reflex n'est pas toujours facile... et peut être source de frustrations !</p>"
+  },
+  {
+    "id": 24,
+    "parent": null,
+    "author": "Sue",
+    "authorUrl": "http://http://www.sue-chi.fr",
+    "avatar": "41dd5f3fc6243d24b0e92359687a2d56230fe9a7c480d732d6e209b22617e504",
+    "isOwner": true,
+    "date": "2009-02-12T22:12:08Z",
+    "localDate": "2009-02-12T22:12:08",
+    "content": "<p>C'est un peu honteux mais depuis que je l'ai je n'ai pas pu trouver de temps pour potasser le mode d'emploi ! J'ai déjà fait quelques prises test, ça me rappelle quand j'ai commencé à toucher au vieux Minolta de mon père... Mais ça fait une éternité !<br />\nJe compte sur mon WE de repos pour m'y plonger entre 2 tableaux ^^<br />\nJe prend note, si j'ai un souci je sais à qui demander maintenant :p</p>"
+  }
+]

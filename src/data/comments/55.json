@@ -1,0 +1,46 @@
+[
+  {
+    "id": 79,
+    "parent": null,
+    "author": "Rourou",
+    "authorUrl": "http://http://tete-de-clou.blogspot.com",
+    "avatar": "f0d104b20300b0c68d83de28a149743702c2b8cb68094a2de9a2aa2e0b85c666",
+    "isOwner": false,
+    "date": "2009-04-19T19:30:18Z",
+    "localDate": "2009-04-19T19:30:18",
+    "content": "<p>Dis-toi qu'il vaut mieux ça que te prendre deux ou trois baies vitrées dans la journée mdr</p> <p>Gros poutoux pa 'tite Sue chérie ^^</p>"
+  },
+  {
+    "id": 80,
+    "parent": null,
+    "author": "Sue",
+    "authorUrl": "http://http://www.sue-chi.fr",
+    "avatar": "41dd5f3fc6243d24b0e92359687a2d56230fe9a7c480d732d6e209b22617e504",
+    "isOwner": true,
+    "date": "2009-04-20T09:23:35Z",
+    "localDate": "2009-04-20T09:23:35",
+    "content": "<p>Ca j'ai jamais fait non :D<br />\nBisous ma crevette !!!</p>"
+  },
+  {
+    "id": 81,
+    "parent": null,
+    "author": "Adeline",
+    "authorUrl": "http://http://www.adeline-lefevre.net",
+    "avatar": "85ed92303cca6294b8a7a89b4a9d2c8b70accc9190c53d1fe2dc38b01946b219",
+    "isOwner": false,
+    "date": "2009-04-21T13:35:32Z",
+    "localDate": "2009-04-21T13:35:32",
+    "content": "<p>Et bien ... quel mois d'avril péripétique ! Bon je sais ça se dit pas ... mais bon tout ça vaut bien un petit mot inventé !</p> <p>Bises</p>"
+  },
+  {
+    "id": 82,
+    "parent": null,
+    "author": "Sue",
+    "authorUrl": "http://http://www.sue-chi.fr",
+    "avatar": "41dd5f3fc6243d24b0e92359687a2d56230fe9a7c480d732d6e209b22617e504",
+    "isOwner": true,
+    "date": "2009-04-21T22:21:14Z",
+    "localDate": "2009-04-21T22:21:14",
+    "content": "<p>Et mon petit doigt me dit que c'est loin d'être fini ^^'</p>"
+  }
+]

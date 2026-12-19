@@ -1,0 +1,24 @@
+[
+  {
+    "id": 5036,
+    "parent": null,
+    "author": "May",
+    "authorUrl": "http://www.vie-de-miettes.com",
+    "avatar": "2e1249c2027957d80484ffc482cc72d67f8bd4c640fb473008f88840b8a7c2c4",
+    "isOwner": false,
+    "date": "2011-09-22T07:58:01Z",
+    "localDate": "2011-09-22T08:58:01",
+    "content": "On s'assoie dans un coin, et on t'attend sagement alors. :)"
+  },
+  {
+    "id": 5037,
+    "parent": null,
+    "author": "Sue",
+    "authorUrl": "http://www.sue-chi.fr",
+    "avatar": "c0d77397a373ce9240e7d3422c11e3c43dc27d4ba4b77a040096d8bb0474a04e",
+    "isOwner": true,
+    "date": "2011-09-22T08:03:30Z",
+    "localDate": "2011-09-22T09:03:30",
+    "content": "Je reviens vite ;)"
+  }
+]

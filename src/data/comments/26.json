@@ -1,0 +1,35 @@
+[
+  {
+    "id": 104,
+    "parent": null,
+    "author": "Stefano",
+    "authorUrl": "http://http://paadre.siteperso.net",
+    "avatar": "a9c33efb03c322f2341577abf7f5fe624d438a3d1387cb439133cd8a3a4e7418",
+    "isOwner": false,
+    "date": "2009-06-08T08:48:40Z",
+    "localDate": "2009-06-08T08:48:40",
+    "content": "<p>Tout à fait logique j'oserais dire :D. ça m'arrive aussi de faire des sorties de ce style, mais comme ça - sans réfléchir - je ne saurais pas en évoquer une...</p>"
+  },
+  {
+    "id": 105,
+    "parent": null,
+    "author": "Sue",
+    "authorUrl": "http://http://htttp://www.sue-chi.fr",
+    "avatar": "41dd5f3fc6243d24b0e92359687a2d56230fe9a7c480d732d6e209b22617e504",
+    "isOwner": true,
+    "date": "2009-06-08T09:28:50Z",
+    "localDate": "2009-06-08T09:28:50",
+    "content": "<p>Héhé ! et si tu essayais de les noter dans un petit calepin et pis faire de nous faire un article avec les meilleures ? :D</p>"
+  },
+  {
+    "id": 106,
+    "parent": null,
+    "author": "Stefano",
+    "authorUrl": "http://http://paadre.siteperso.net",
+    "avatar": "a9c33efb03c322f2341577abf7f5fe624d438a3d1387cb439133cd8a3a4e7418",
+    "isOwner": false,
+    "date": "2009-06-09T08:47:51Z",
+    "localDate": "2009-06-09T08:47:51",
+    "content": "<p>Ça pourrait effectivement être une idée ;O)</p>"
+  }
+]

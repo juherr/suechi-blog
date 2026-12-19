@@ -1,0 +1,24 @@
+[
+  {
+    "id": 143,
+    "parent": null,
+    "author": "Pinguin-Malin",
+    "authorUrl": "http://http://frenchytrainee.blogspot.com",
+    "avatar": "46224e6672c0c11b8a1bd888444cb010ad4768d4b0c6977f38766228c3e69bf9",
+    "isOwner": false,
+    "date": "2009-08-06T20:25:41Z",
+    "localDate": "2009-08-06T20:25:41",
+    "content": "<p>N'empêche que j'en avais jamais vu en vrai avant :)</p> <p>merci pour m'avoir permis de mettre une photo sur cet animal qui me hante depuis ma plus tendre enfance :)</p>"
+  },
+  {
+    "id": 144,
+    "parent": null,
+    "author": "Sue",
+    "authorUrl": "http://http://www.sue-chi.fr",
+    "avatar": "41dd5f3fc6243d24b0e92359687a2d56230fe9a7c480d732d6e209b22617e504",
+    "isOwner": true,
+    "date": "2009-08-07T11:41:03Z",
+    "localDate": "2009-08-07T11:41:03",
+    "content": "<p>A ton service lol !</p>"
+  }
+]

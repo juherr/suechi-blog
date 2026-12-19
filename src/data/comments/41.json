@@ -1,0 +1,46 @@
+[
+  {
+    "id": 29,
+    "parent": null,
+    "author": "Rourou",
+    "authorUrl": "http://",
+    "avatar": "f0d104b20300b0c68d83de28a149743702c2b8cb68094a2de9a2aa2e0b85c666",
+    "isOwner": false,
+    "date": "2009-02-27T23:57:03Z",
+    "localDate": "2009-02-27T23:57:03",
+    "content": "<p>Waouw je veux le même &gt;/&lt; Magnifique, j'adore le style :)</p>"
+  },
+  {
+    "id": 30,
+    "parent": null,
+    "author": "Sue",
+    "authorUrl": "http://http://www.sue-chi.fr",
+    "avatar": "41dd5f3fc6243d24b0e92359687a2d56230fe9a7c480d732d6e209b22617e504",
+    "isOwner": true,
+    "date": "2009-02-28T14:00:38Z",
+    "localDate": "2009-02-28T14:00:38",
+    "content": "<p>Hihi ^^<br />\nMerci :p</p>"
+  },
+  {
+    "id": 31,
+    "parent": null,
+    "author": "Elo",
+    "authorUrl": "http://http://tOmateuhh51.skyblog.com",
+    "avatar": "c297633ff31c9531f85c3118082352535789f6be54bf1edde6bb11d3c49f7638",
+    "isOwner": false,
+    "date": "2009-03-03T10:10:55Z",
+    "localDate": "2009-03-03T10:10:55",
+    "content": "<p>Il est trop classe, j'adore!!!</p>"
+  },
+  {
+    "id": 32,
+    "parent": null,
+    "author": "Sue",
+    "authorUrl": "http://http://www.sue-chi.fr",
+    "avatar": "41dd5f3fc6243d24b0e92359687a2d56230fe9a7c480d732d6e209b22617e504",
+    "isOwner": true,
+    "date": "2009-03-03T17:25:17Z",
+    "localDate": "2009-03-03T17:25:17",
+    "content": "<p>J't'en ferais bien dans le style pour ta chambre, faut que je réfléchisse pour que ça colle avec ce qu'il y a déjà :)</p>"
+  }
+]

@@ -1,0 +1,24 @@
+[
+  {
+    "id": 1565,
+    "parent": null,
+    "author": "Ste",
+    "authorUrl": "http://paadre.siteperso.net",
+    "avatar": "16efa90e0b74ab19751486e89f458f3955ccaecdd5c19ae8ee8afe6d9d760e05",
+    "isOwner": false,
+    "date": "2011-01-28T09:13:41Z",
+    "localDate": "2011-01-28T10:13:41",
+    "content": "Très belle photo ;O)"
+  },
+  {
+    "id": 1566,
+    "parent": null,
+    "author": "Sue",
+    "authorUrl": "http://www.sue-chi.fr",
+    "avatar": "c0d77397a373ce9240e7d3422c11e3c43dc27d4ba4b77a040096d8bb0474a04e",
+    "isOwner": true,
+    "date": "2011-01-28T09:34:16Z",
+    "localDate": "2011-01-28T10:34:16",
+    "content": "Merci Stefano :)\nBisous !"
+  }
+]

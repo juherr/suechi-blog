@@ -1,0 +1,35 @@
+[
+  {
+    "id": 168,
+    "parent": null,
+    "author": "Rourou",
+    "authorUrl": "http://",
+    "avatar": "e019692817551e1ff6913dd3beaf7efcfe4c0593ae3133f6abb481da44089217",
+    "isOwner": false,
+    "date": "2009-10-28T22:57:42Z",
+    "localDate": "2009-10-28T22:57:42",
+    "content": "<p>Mets des élastiques ça se casse quasi jamais ^^</p>"
+  },
+  {
+    "id": 169,
+    "parent": null,
+    "author": "Sue",
+    "authorUrl": "http://http://www.sue-chi.fr",
+    "avatar": "41dd5f3fc6243d24b0e92359687a2d56230fe9a7c480d732d6e209b22617e504",
+    "isOwner": true,
+    "date": "2009-10-29T08:47:42Z",
+    "localDate": "2009-10-29T08:47:42",
+    "content": "<p>Avec moi..... si ! xD<br />\n(D'ailleurs ça fait suuuuperrrr mal aux doigts &gt;&lt;)</p>"
+  },
+  {
+    "id": 170,
+    "parent": null,
+    "author": "May",
+    "authorUrl": "http://http://vie-de-miettes.blogspot.com/",
+    "avatar": "770675487d419793f30508f79c5248735a2ae8c87614efeac65aa3574090231e",
+    "isOwner": false,
+    "date": "2009-11-03T14:53:41Z",
+    "localDate": "2009-11-03T14:53:41",
+    "content": "<p>Il y a des journées où l'on ferait mieux de rester couchées. :)</p>"
+  }
+]

@@ -1,0 +1,64 @@
+---
+// Comments area of a post, shown like Spun: hidden until the round counter
+// under the post is clicked. It holds the old WordPress comments, read-only
+// and threaded, then Giscus for new comments and reactions when it is set up.
+import Giscus from './Giscus.astro';
+import { features, giscusEnabled as hasGiscus } from '../lib/services';
+import { commentDate, commentHtml, threaded, type CommentNode, type WpComment } from '../lib/comments';
+
+interface Props {
+  comments: WpComment[];
+  title: string;
+  permalink: string;
+}
+
+const { comments, title, permalink } = Astro.props;
+const tree = threaded(comments);
+const avatar = (hash: string | null, size: number) =>
+  `https://secure.gravatar.com/avatar/${hash ?? '00000000000000000000000000000000'}?s=${size}&d=mm&r=g`;
+const heading = comments.length === 1 ? 'Une réflexion sur' : `${comments.length} réflexions sur`;
+---
+{(comments.length > 0 || hasGiscus) && (
+  <div id="comments" class:list={['comments-area', { open: features.commentsOpen }]}>
+    {comments.length > 0 && <h2 class="comments-title">{heading} « <span>{title}</span> »</h2>}
+    {comments.length > 0 && <ol class="commentlist">
+      {tree.map(function render(node: CommentNode) {
+        return (
+          <li class:list={['comment', `depth-${node.parent ? 2 : 1}`, { 'bypostauthor': node.isOwner }]} id={`li-comment-${node.id}`}>
+            <article id={`comment-${node.id}`} class="comment">
+              <footer>
+                <div class="comment-author vcard">
+                  <img
+                    alt=""
+                    src={avatar(node.avatar, 50)}
+                    srcset={`${avatar(node.avatar, 100)} 2x`}
+                    class="avatar avatar-50 photo"
+                    width="50"
+                    height="50"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <cite class="fn">
+                    {node.authorUrl ? (
+                      <a href={node.authorUrl} class="url" rel="ugc external nofollow">{node.author}</a>
+                    ) : (
+                      node.author
+                    )}
+                  </cite>
+                </div>
+                <div class="comment-meta commentmetadata">
+                  <a href={`${permalink}#comment-${node.id}`}>
+                    <time datetime={node.date}>{commentDate(node.localDate)}</time>
+                  </a>
+                </div>
+              </footer>
+              <div class="comment-content" set:html={commentHtml(node.content)} />
+            </article>
+            {node.children.length > 0 && <ul class="children">{node.children.map(render)}</ul>}
+          </li>
+        );
+      })}
+    </ol>}
+    <Giscus />
+  </div>
+)}

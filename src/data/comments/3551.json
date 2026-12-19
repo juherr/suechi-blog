@@ -1,0 +1,24 @@
+[
+  {
+    "id": 6165,
+    "parent": null,
+    "author": "Titia",
+    "authorUrl": null,
+    "avatar": "bf9150da9621e887f2babbb545e3008fc0b6b66e9c6ee710822dae8d1e829463",
+    "isOwner": false,
+    "date": "2011-12-09T06:16:46Z",
+    "localDate": "2011-12-09T07:16:46",
+    "content": "Moi, je sais pas écrire ! Alors, j'en fait pas ! \nHi hi !"
+  },
+  {
+    "id": 6182,
+    "parent": null,
+    "author": "Sue",
+    "authorUrl": "http://www.sue-chi.fr",
+    "avatar": "c0d77397a373ce9240e7d3422c11e3c43dc27d4ba4b77a040096d8bb0474a04e",
+    "isOwner": true,
+    "date": "2011-12-10T07:25:55Z",
+    "localDate": "2011-12-10T08:25:55",
+    "content": "Hihi !! Bisous Titia ;)"
+  }
+]

@@ -1,0 +1,27 @@
+{
+  "dependencies": {
+    "@astrojs/rss": "^4.0.12",
+    "@astrojs/sitemap": "^3.6.0",
+    "astro": "^5.18.2"
+  },
+  "name": "le-fourre-tout-de-sue",
+  "private": true,
+  "scripts": {
+    "build": "astro build",
+    "dev": "astro dev",
+    "preview": "astro preview",
+    "start": "node serve.mjs",
+    "import:comments": "node scripts/extract-comments.mjs",
+    "predev": "node scripts/make-thumbs.mjs",
+    "prebuild": "node scripts/make-thumbs.mjs",
+    "import:content": "node scripts/import-wordpress.mjs",
+    "postbuild": "pagefind --site dist"
+  },
+  "type": "module",
+  "version": "0.1.0",
+  "devDependencies": {
+    "@wordpress/autop": "^5.4.1",
+    "fast-xml-parser": "^5.12.1",
+    "pagefind": "^1.6.0"
+  }
+}

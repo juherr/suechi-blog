@@ -1,0 +1,24 @@
+[
+  {
+    "id": 69,
+    "parent": null,
+    "author": "Stefano",
+    "authorUrl": "http://http://paadre.siteperso.net",
+    "avatar": "a9c33efb03c322f2341577abf7f5fe624d438a3d1387cb439133cd8a3a4e7418",
+    "isOwner": false,
+    "date": "2009-04-15T23:30:23Z",
+    "localDate": "2009-04-15T23:30:23",
+    "content": "<p>C'est drôle... Ces derniers jours je me suis amusé à ressortir des vieilles photos et des vieilles histoires, et toi t'as sorti tous ces anecdotes qui sont bien marrants pour ceux qui les lisent, mais bien moins marrants pour ceux à qui ces choses arrivent ;O)</p>"
+  },
+  {
+    "id": 70,
+    "parent": null,
+    "author": "Sue",
+    "authorUrl": "http://http://www.sue-chi.fr",
+    "avatar": "41dd5f3fc6243d24b0e92359687a2d56230fe9a7c480d732d6e209b22617e504",
+    "isOwner": true,
+    "date": "2009-04-16T11:05:15Z",
+    "localDate": "2009-04-16T11:05:15",
+    "content": "<p>Les photos sont en préparation aussi... Pas trop de vieilles quand j'étais petite, je me suis occupée de sélectionner celles que j'ai faites sur numérique depuis 2 ans et demi ^^</p>"
+  }
+]

@@ -1,0 +1,104 @@
+---
+// A single post or page in Spun's layout: title, content, then the meta line
+// with the round comment counter, date and tags, the previous / next arrows
+// and the comments.
+import type { CollectionEntry } from 'astro:content';
+import { render } from 'astro:content';
+import Comments from './Comments.astro';
+import Share from './Share.astro';
+import { features, giscusEnabled } from '../lib/services';
+import { commentsFor } from '../lib/comments';
+import { longDate, postDay, termLink, thumbnail, wpTime, type Post } from '../lib/content';
+
+interface Props {
+  entry: CollectionEntry<'posts'> | CollectionEntry<'pages'>;
+  previous?: Post;
+  next?: Post;
+}
+
+const { entry, previous, next } = Astro.props;
+const { Content } = await render(entry);
+const isPost = entry.collection === 'posts';
+const comments = commentsFor(entry.data.wordpressId);
+const date = entry.data.date;
+const thumb = isPost ? thumbnail(entry as Post) : undefined;
+---
+<article
+  class:list={[entry.collection === 'posts' ? 'post' : 'page', 'hentry']}
+  data-pagefind-body
+  data-pagefind-meta={thumb ? `thumb:${thumb}` : undefined}
+>
+  <header class="entry-header">
+    <h1 class="entry-title">{entry.data.title}</h1>
+  </header>
+
+  <div class="entry-content">
+    <Content />
+    {isPost && features.share && <Share title={entry.data.title} permalink={entry.data.permalink} image={thumb} />}
+  </div>
+
+  {isPost && (
+    <footer class="entry-meta">
+      {!features.commentsOpen && (comments.length > 0 || giscusEnabled) && (
+        <span class="comments-link">
+          <a href="#comments" aria-controls="comments" aria-label={`${comments.length} commentaires`}>
+            <span class="tail"></span>{comments.length}
+          </a>
+        </span>
+      )}
+      <div class="entry-meta-wrapper">
+        <span class="post-date">
+          <a href={entry.data.permalink} title={wpTime(date)} rel="bookmark">
+            <time class="entry-date" datetime={date.toISOString()}>{isPost ? longDate(postDay(entry as Post)) : longDate(date)}</time>
+          </a>
+        </span>
+        {entry.data.tags.length > 0 && (
+          <span class="tags-links">
+            {entry.data.tags.map((name, i) => (<>{i > 0 && ', '}<a href={termLink('tag', name)} rel="tag">{name}</a></>))}
+          </span>
+        )}
+      </div>
+    </footer>
+  )}
+</article>
+
+{(previous || next) && (
+  <nav id="nav-below" class="site-navigation post-navigation" aria-label="Navigation des articles">
+    {previous && (
+      <div class="nav-previous">
+        <a href={previous.data.permalink} rel="prev" title={previous.data.title}>
+          <span class="arrow" aria-hidden="true">←</span>
+          <span class="screen-reader-text">Article précédent : {previous.data.title}</span>
+        </a>
+      </div>
+    )}
+    {next && (
+      <div class="nav-next">
+        <a href={next.data.permalink} rel="next" title={next.data.title}>
+          <span class="arrow" aria-hidden="true">→</span>
+          <span class="screen-reader-text">Article suivant : {next.data.title}</span>
+        </a>
+      </div>
+    )}
+  </nav>
+)}
+
+<div id="comments-toggle"></div>
+<Comments comments={comments} title={entry.data.title} permalink={entry.data.permalink} />
+
+<script>
+  // Clicking the round counter opens the comments, like Spun's toggle.js.
+  const link = document.querySelector<HTMLAnchorElement>('.comments-link a');
+  const comments = document.getElementById('comments');
+  const open = () => comments?.classList.add('open');
+  link?.addEventListener('click', (event) => {
+    event.preventDefault();
+    const isOpen = comments?.classList.toggle('open');
+    if (isOpen) document.getElementById('comments-toggle')?.scrollIntoView({ behavior: 'smooth' });
+  });
+  // A link to a single comment (#comment-123) opens the list first.
+  if (location.hash.startsWith('#comment')) {
+    open();
+    document.querySelector(location.hash)?.scrollIntoView();
+  }
+</script>

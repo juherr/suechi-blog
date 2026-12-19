@@ -1,0 +1,68 @@
+[
+  {
+    "id": 4126,
+    "parent": null,
+    "author": "Coralie",
+    "authorUrl": null,
+    "avatar": "0a75bfff16f31b62c3bacfe5443d00123a4f317f7894a00ea713872cadcbfd52",
+    "isOwner": false,
+    "date": "2011-07-26T20:21:53Z",
+    "localDate": "2011-07-26T21:21:53",
+    "content": "J'espère que tu as attendu! Mardi était-il un jour meilleur?"
+  },
+  {
+    "id": 4129,
+    "parent": null,
+    "author": "Sue",
+    "authorUrl": "http://www.sue-chi.fr",
+    "avatar": "c0d77397a373ce9240e7d3422c11e3c43dc27d4ba4b77a040096d8bb0474a04e",
+    "isOwner": true,
+    "date": "2011-07-26T20:56:19Z",
+    "localDate": "2011-07-26T21:56:19",
+    "content": "Hmmmm, il parait.... mais pas pour moi !!! lol !"
+  },
+  {
+    "id": 4142,
+    "parent": null,
+    "author": "Coralie",
+    "authorUrl": null,
+    "avatar": "0a75bfff16f31b62c3bacfe5443d00123a4f317f7894a00ea713872cadcbfd52",
+    "isOwner": false,
+    "date": "2011-07-27T13:00:56Z",
+    "localDate": "2011-07-27T14:00:56",
+    "content": "Je viens de voir ça. Courage, courage. J'aime pas me faire mal aux doigts. Cà fait deux fois en deux semaines que je me coupe tout près de l'ongle et je trouve ça désagréable de mettre un pansement sur l'ongle..."
+  },
+  {
+    "id": 4149,
+    "parent": null,
+    "author": "Sue",
+    "authorUrl": "http://www.sue-chi.fr",
+    "avatar": "c0d77397a373ce9240e7d3422c11e3c43dc27d4ba4b77a040096d8bb0474a04e",
+    "isOwner": true,
+    "date": "2011-07-27T19:55:17Z",
+    "localDate": "2011-07-27T20:55:17",
+    "content": "C'est super handicapant oui ! &gt;&lt;\nBon rétablissement à ton doigt ! ;)"
+  },
+  {
+    "id": 5619,
+    "parent": null,
+    "author": "Titia D'oR",
+    "authorUrl": null,
+    "avatar": "bf9150da9621e887f2babbb545e3008fc0b6b66e9c6ee710822dae8d1e829463",
+    "isOwner": false,
+    "date": "2011-10-26T06:33:33Z",
+    "localDate": "2011-10-26T07:33:33",
+    "content": "Ouf !! tu t'es pas pendue !"
+  },
+  {
+    "id": 5629,
+    "parent": 5619,
+    "author": "Sue",
+    "authorUrl": "http://www.sue-chi.fr",
+    "avatar": "13876bf511501863221d58d4723b9a09176c43c8eeb8a4a50dbb72192e8ee44f",
+    "isOwner": true,
+    "date": "2011-10-26T06:52:08Z",
+    "localDate": "2011-10-26T07:52:08",
+    "content": "Bah non... C'est bien connu que les sales bêtes c'est increvable ;)"
+  }
+]

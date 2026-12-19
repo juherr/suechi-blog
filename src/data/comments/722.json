@@ -1,0 +1,46 @@
+[
+  {
+    "id": 1251,
+    "parent": null,
+    "author": "Ste",
+    "authorUrl": "http://paadre.siteperso.net",
+    "avatar": "16efa90e0b74ab19751486e89f458f3955ccaecdd5c19ae8ee8afe6d9d760e05",
+    "isOwner": false,
+    "date": "2011-01-12T17:16:17Z",
+    "localDate": "2011-01-12T18:16:17",
+    "content": "C'est vrai que le Taj Mahal est un des monuments que j'aurais envie de voir en vrai. Je pense que je pourrais m'y perdre pendant des heures. \n\nBix"
+  },
+  {
+    "id": 1254,
+    "parent": null,
+    "author": "Sue",
+    "authorUrl": "http://www.sue-chi.fr",
+    "avatar": "c0d77397a373ce9240e7d3422c11e3c43dc27d4ba4b77a040096d8bb0474a04e",
+    "isOwner": true,
+    "date": "2011-01-12T19:45:32Z",
+    "localDate": "2011-01-12T20:45:32",
+    "content": "Oh ça oui ! Il y a toujours un détail qui attire l'oeil.... Et puis ce monument est rayonnant, il irradie la douceur et la sérénité !\nJe te souhaite de réaliser ce petit rêve Stefano ! :)\nBiz'"
+  },
+  {
+    "id": 1255,
+    "parent": null,
+    "author": "Julien",
+    "authorUrl": null,
+    "avatar": "91e76c0a3c3a2d3302f08eed8a20ce91d95942d082c5fa8f8bfc336034536f94",
+    "isOwner": false,
+    "date": "2011-01-12T19:46:10Z",
+    "localDate": "2011-01-12T20:46:10",
+    "content": "Tu as oublié de parler du coup du mini Taj Mahal en savon ! :p"
+  },
+  {
+    "id": 1258,
+    "parent": null,
+    "author": "Sue",
+    "authorUrl": "http://www.sue-chi.fr",
+    "avatar": "13876bf511501863221d58d4723b9a09176c43c8eeb8a4a50dbb72192e8ee44f",
+    "isOwner": true,
+    "date": "2011-01-12T21:54:20Z",
+    "localDate": "2011-01-12T22:54:20",
+    "content": "Zut ! :p"
+  }
+]

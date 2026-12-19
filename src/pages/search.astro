@@ -1,0 +1,61 @@
+---
+// Search results, like Spun's search page: the query in a dark circle, then
+// the matching posts as round thumbnails. Powered by Pagefind, whose index is
+// built after the site (npm run build). The old WordPress address /?s=word
+// is sent here by the home page.
+import Base from '../layouts/Base.astro';
+---
+<Base title="Résultats de recherche" bodyClass="search" permalink="/search/">
+  <div class="grid" id="search-results">
+    <header class="page-header">
+      <h1 class="page-title">Search <br /><span id="search-term"></span></h1>
+    </header>
+  </div>
+  <p class="search-status" id="search-status" aria-live="polite"></p>
+</Base>
+
+<script>
+  const query = new URLSearchParams(location.search).get('q')?.trim() ?? '';
+  const results = document.getElementById('search-results')!;
+  const status = document.getElementById('search-status')!;
+  document.getElementById('search-term')!.textContent = query;
+  const field = document.querySelector<HTMLInputElement>('#s');
+  if (field) field.value = query;
+
+  async function run() {
+    if (!query) {
+      status.textContent = 'Tapez un mot dans le champ de recherche (bouton + en bas de page).';
+      return;
+    }
+    status.textContent = 'Recherche…';
+    // Pagefind's script exists only in the built site, so load it at run time.
+    const pagefindUrl = '/pagefind/pagefind.js';
+    const pagefind = await import(/* @vite-ignore */ pagefindUrl);
+    const search = await pagefind.search(query);
+    const pages = await Promise.all(search.results.slice(0, 60).map((r: any) => r.data()));
+    for (const page of pages) {
+      const article = document.createElement('article');
+      article.className = `post hentry ${page.meta.thumb ? 'has-post-thumbnail' : 'no-thumbnail'}`;
+      const link = document.createElement('a');
+      link.href = page.url;
+      link.title = page.meta.title ?? '';
+      if (page.meta.thumb) {
+        const img = document.createElement('img');
+        img.src = page.meta.thumb;
+        img.alt = '';
+        img.width = img.height = 360;
+        link.append(img);
+      }
+      const title = document.createElement('span');
+      title.className = 'thumbnail-title';
+      title.textContent = page.meta.title ?? '';
+      link.append(title);
+      article.append(link);
+      results.append(article);
+    }
+    status.textContent = pages.length
+      ? `${search.results.length} résultat${search.results.length > 1 ? 's' : ''}`
+      : 'Aucun article ne correspond à cette recherche.';
+  }
+  run().catch(() => (status.textContent = "La recherche n'est disponible que sur le site construit (npm run build)."));
+</script>

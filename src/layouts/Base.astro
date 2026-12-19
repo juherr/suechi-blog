@@ -1,0 +1,110 @@
+---
+// Page frame of the Spun theme: header with menu, content, the round "+"
+// button that opens the widgets, and the footer.
+import '../styles/spun.css';
+import site from '../data/site.json';
+import Sidebar from '../components/Sidebar.astro';
+import Lightbox from '../components/Lightbox.astro';
+import { goatcounterCode } from '../lib/services';
+
+interface Props {
+  title?: string;
+  description?: string;
+  permalink?: string;
+  image?: string;
+  /** WordPress body classes that the theme styles: single, page, blog, archive, error404 */
+  bodyClass?: string;
+}
+
+const { title, description, permalink, image, bodyClass = 'blog' } = Astro.props;
+const fullTitle = title ? `${title} | ${site.name}` : site.name;
+const canonical = permalink && Astro.site ? new URL(permalink, Astro.site).href : undefined;
+const metaDescription = description || site.description;
+const current = Astro.url.pathname;
+---
+<!doctype html>
+<html lang={site.language}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    {metaDescription && <meta name="description" content={metaDescription} />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:title" content={title || site.name} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content="fr_FR" />
+    {metaDescription && <meta property="og:description" content={metaDescription} />}
+    {image && Astro.site && <meta property="og:image" content={new URL(image, Astro.site).href} />}
+    <link rel="alternate" type="application/rss+xml" title={`${site.name} » Flux`} href="/rss.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Overlock:ital@0;1&family=Quicksand:wght@300&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+    />
+  </head>
+  <body class={bodyClass}>
+    <div id="page" class="hfeed site">
+      <header id="masthead" class="site-header">
+        <div class="header-wrapper">
+          <div class="site-branding">
+            <p class="site-title"><a href="/" rel="home">{site.name}</a></p>
+          </div>
+        </div>
+        <nav class="site-navigation main-navigation" aria-label="Menu">
+          <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu">Menu</button>
+          <a class="screen-reader-text" href="#content">Aller au contenu</a>
+          <ul class="menu" id="main-menu">
+            {site.nav.map((item) => (
+              <li class={item.href === current ? 'current_page_item' : undefined}>
+                <a href={item.href}>{item.title}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </header>
+
+      <div id="main" class="site-main">
+        <div id="primary" class="content-area">
+          <div id="content" class="site-content" role="main">
+            <slot />
+          </div>
+        </div>
+        <button class="sidebar-link" type="button" aria-expanded="false" aria-controls="secondary" aria-label="Afficher les widgets">+</button>
+        <Sidebar />
+      </div>
+
+      <footer id="colophon" class="site-footer">
+        <div class="site-info">
+          {site.name} · Thème : Spun par <a href="http://carolinemoore.net/" rel="designer">Caroline Moore</a> ·
+          <a href="/rss.xml">RSS</a>
+        </div>
+      </footer>
+    </div>
+
+    <Lightbox />
+    {goatcounterCode && (
+      <script is:inline data-goatcounter={`https://${goatcounterCode}.goatcounter.com/count`} async src="//gc.zgo.at/count.js"></script>
+    )}
+
+    <script>
+      // Spun's toggle.js without jQuery: the "+" button opens the widgets,
+      // "Menu" opens the navigation on small screens.
+      const sidebarButton = document.querySelector<HTMLButtonElement>('.sidebar-link');
+      const sidebar = document.getElementById('secondary');
+      sidebarButton?.addEventListener('click', () => {
+        const open = sidebar?.classList.toggle('open') ?? false;
+        sidebarButton.setAttribute('aria-expanded', String(open));
+        sidebarButton.textContent = open ? '-' : '+';
+        if (open) sidebar?.scrollIntoView({ behavior: 'smooth' });
+      });
+      const menuButton = document.querySelector<HTMLButtonElement>('.menu-toggle');
+      const menu = document.getElementById('main-menu');
+      menuButton?.addEventListener('click', () => {
+        const open = menu?.classList.toggle('open') ?? false;
+        menuButton.setAttribute('aria-expanded', String(open));
+      });
+    </script>
+  </body>
+</html>

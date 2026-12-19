@@ -1,0 +1,24 @@
+[
+  {
+    "id": 331,
+    "parent": null,
+    "author": "Elo",
+    "authorUrl": "http://AllRemember.skyrock.com",
+    "avatar": "1ac8668bb9241d2509d3aeb0e6395751087e63e66c49d4f236c67f219f6a2f78",
+    "isOwner": false,
+    "date": "2010-05-26T15:21:38Z",
+    "localDate": "2010-05-26T17:21:38",
+    "content": "Il est joli :)"
+  },
+  {
+    "id": 332,
+    "parent": null,
+    "author": "Sue",
+    "authorUrl": "http://www.sue-chi.fr",
+    "avatar": "13876bf511501863221d58d4723b9a09176c43c8eeb8a4a50dbb72192e8ee44f",
+    "isOwner": true,
+    "date": "2010-05-26T20:17:00Z",
+    "localDate": "2010-05-26T22:17:00",
+    "content": "Merci :)"
+  }
+]

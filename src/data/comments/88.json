@@ -1,0 +1,24 @@
+[
+  {
+    "id": 151,
+    "parent": null,
+    "author": "Pinguin-Malin",
+    "authorUrl": "http://http://frenchytrainee.blogspot.com",
+    "avatar": "46224e6672c0c11b8a1bd888444cb010ad4768d4b0c6977f38766228c3e69bf9",
+    "isOwner": false,
+    "date": "2009-08-18T14:30:21Z",
+    "localDate": "2009-08-18T14:30:21",
+    "content": "<p>tres joli !</p> <p>enfin comme d'hab quoi, tu m'epattes :)</p>"
+  },
+  {
+    "id": 152,
+    "parent": null,
+    "author": "Sue",
+    "authorUrl": "http://",
+    "avatar": "41dd5f3fc6243d24b0e92359687a2d56230fe9a7c480d732d6e209b22617e504",
+    "isOwner": false,
+    "date": "2009-08-21T09:39:42Z",
+    "localDate": "2009-08-21T09:39:42",
+    "content": "<p>Merki :)</p>"
+  }
+]

@@ -1,0 +1,46 @@
+[
+  {
+    "id": 9062,
+    "parent": null,
+    "author": "Sacha",
+    "authorUrl": null,
+    "avatar": "1ad43fb1e4b31d68651066f3828d2c22fe2da529f6a84867170a82c96e74a5b3",
+    "isOwner": false,
+    "date": "2012-06-27T20:03:09Z",
+    "localDate": "2012-06-27T21:03:09",
+    "content": "Waouh elle est sympa celle ci aussi. Tu passes par la retouche photo avant de poster tes photos ?"
+  },
+  {
+    "id": 9064,
+    "parent": 9062,
+    "author": "Sue",
+    "authorUrl": "http://www.sue-chi.fr",
+    "avatar": "13876bf511501863221d58d4723b9a09176c43c8eeb8a4a50dbb72192e8ee44f",
+    "isOwner": true,
+    "date": "2012-06-27T20:21:30Z",
+    "localDate": "2012-06-27T21:21:30",
+    "content": "Oui, j'utilise Photoshop. Là j'ai recadré, légèrement désaturé les jaunes, poussé la saturation des rouges, rajouté le vignetage. \nVoilà, tu sais tout !\nSinon je suis allée voir tes photos aussi, certaines avaient déjà attiré mon oeil sur les récaps ! (il faut juste que je me fasse un compte pour pouvoir commenter ^^)"
+  },
+  {
+    "id": 9065,
+    "parent": null,
+    "author": "Sacha",
+    "authorUrl": null,
+    "avatar": "1ad43fb1e4b31d68651066f3828d2c22fe2da529f6a84867170a82c96e74a5b3",
+    "isOwner": false,
+    "date": "2012-06-27T20:50:31Z",
+    "localDate": "2012-06-27T21:50:31",
+    "content": "Ok merci pour l info. Je suis anti retouche photo je ne fais que du recadrage c'est tout. Je pense que l on peut faire de belles photos sans. Certains de mes clichés me donne raison. \n\nMerci pour ton passage sur ma galerie. Oui ça me ferai plaisir d avoir ton avis. Moi je trouve mes photos assez inégales. Je pratique la photo que depuis 1 an et vu que j ai repris mes études en septembre 2011 (en plus du boulot) je ne peux pas pratiquer tant que je le souhaiterai. Voilà tu sais tout toi aussi. ;-). @+\n\nSacha"
+  },
+  {
+    "id": 9066,
+    "parent": null,
+    "author": "Sue",
+    "authorUrl": "http://www.sue-chi.fr",
+    "avatar": "13876bf511501863221d58d4723b9a09176c43c8eeb8a4a50dbb72192e8ee44f",
+    "isOwner": true,
+    "date": "2012-06-27T21:14:15Z",
+    "localDate": "2012-06-27T22:14:15",
+    "content": "Je ne retouche que lorsque je souhaite donner une certaine ambiance à mes photos. Une ambiance vintage pour 90% du temps d'ailleurs, sinon elles restent au naturel ! ;)"
+  }
+]

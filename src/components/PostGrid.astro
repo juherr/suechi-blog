@@ -1,0 +1,47 @@
+---
+// Spun's home and archive view: a grid of round thumbnails, the archive name
+// in a dark circle first, and round arrows to older and newer pages.
+import { thumbnail, type Post } from '../lib/content';
+
+interface Props {
+  posts: Post[];
+  /** Archive label, e.g. "Category", and its value, e.g. "L'échappée belle" */
+  heading?: { label: string; value: string };
+  older?: string;
+  newer?: string;
+}
+
+const { posts, heading, older, newer } = Astro.props;
+---
+<div class="grid">
+  {heading && (
+    <header class="page-header">
+      <h1 class="page-title">{heading.label} <span>{heading.value}</span></h1>
+    </header>
+  )}
+  {posts.map((post) => {
+    const thumb = thumbnail(post);
+    return (
+      <article class:list={['post', 'hentry', thumb ? 'has-post-thumbnail' : 'no-thumbnail']}>
+        <a href={post.data.permalink} title={post.data.title} rel="bookmark">
+          {thumb && <img src={thumb} width="360" height="360" alt="" loading="lazy" decoding="async" />}
+          <span class="thumbnail-title">{post.data.title}</span>
+        </a>
+      </article>
+    );
+  })}
+</div>
+{(older || newer) && (
+  <nav id="nav-below" class="site-navigation paging-navigation" aria-label="Navigation des articles">
+    {older && (
+      <div class="nav-previous">
+        <a href={older}><span class="arrow" aria-hidden="true">←</span><span class="screen-reader-text">Articles plus anciens</span></a>
+      </div>
+    )}
+    {newer && (
+      <div class="nav-next">
+        <a href={newer}><span class="arrow" aria-hidden="true">→</span><span class="screen-reader-text">Articles plus récents</span></a>
+      </div>
+    )}
+  </nav>
+)}

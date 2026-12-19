@@ -1,0 +1,24 @@
+[
+  {
+    "id": 58,
+    "parent": null,
+    "author": "Rourou",
+    "authorUrl": "http://",
+    "avatar": "f0d104b20300b0c68d83de28a149743702c2b8cb68094a2de9a2aa2e0b85c666",
+    "isOwner": false,
+    "date": "2009-04-07T01:02:31Z",
+    "localDate": "2009-04-07T01:02:31",
+    "content": "<p>C'est là qu'on aimerait être un ours et hiberner quelques mois par an xD</p>"
+  },
+  {
+    "id": 59,
+    "parent": null,
+    "author": "Sue",
+    "authorUrl": "http://http://www.sue-chi.fr",
+    "avatar": "41dd5f3fc6243d24b0e92359687a2d56230fe9a7c480d732d6e209b22617e504",
+    "isOwner": true,
+    "date": "2009-04-08T09:10:26Z",
+    "localDate": "2009-04-08T09:10:26",
+    "content": "<p>Hiberner ??!!!<br />\nMais quelle perte de temps ce serait ! :D</p>"
+  }
+]

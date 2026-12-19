@@ -1,0 +1,46 @@
+[
+  {
+    "id": 6316,
+    "parent": null,
+    "author": "daPingu",
+    "authorUrl": null,
+    "avatar": "46224e6672c0c11b8a1bd888444cb010ad4768d4b0c6977f38766228c3e69bf9",
+    "isOwner": false,
+    "date": "2011-12-18T18:14:52Z",
+    "localDate": "2011-12-18T19:14:52",
+    "content": "Ohmagad ! l'est trop choupinou :p"
+  },
+  {
+    "id": 6319,
+    "parent": 6316,
+    "author": "Sue",
+    "authorUrl": "http://www.sue-chi.fr",
+    "avatar": "13876bf511501863221d58d4723b9a09176c43c8eeb8a4a50dbb72192e8ee44f",
+    "isOwner": true,
+    "date": "2011-12-18T20:37:12Z",
+    "localDate": "2011-12-18T21:37:12",
+    "content": "Un ours, c'est plus choupine qu'un pingouin, et toc !! :p ;)"
+  },
+  {
+    "id": 6340,
+    "parent": null,
+    "author": "daPingu",
+    "authorUrl": null,
+    "avatar": "46224e6672c0c11b8a1bd888444cb010ad4768d4b0c6977f38766228c3e69bf9",
+    "isOwner": false,
+    "date": "2011-12-19T18:30:39Z",
+    "localDate": "2011-12-19T19:30:39",
+    "content": "J'en conviens, pour avoir les deux, les pingouins en peluche c'est pas tip top malheureusement^^"
+  },
+  {
+    "id": 6344,
+    "parent": 6340,
+    "author": "Sue",
+    "authorUrl": "http://www.sue-chi.fr",
+    "avatar": "13876bf511501863221d58d4723b9a09176c43c8eeb8a4a50dbb72192e8ee44f",
+    "isOwner": true,
+    "date": "2011-12-19T20:46:39Z",
+    "localDate": "2011-12-19T21:46:39",
+    "content": "Bon, le pingouin est quand même moins poilu il faut l'avouer !! :p"
+  }
+]

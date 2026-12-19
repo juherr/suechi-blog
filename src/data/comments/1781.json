@@ -1,0 +1,24 @@
+[
+  {
+    "id": 2019,
+    "parent": null,
+    "author": "Ste",
+    "authorUrl": "http://paadre.siteperso.net",
+    "avatar": "16efa90e0b74ab19751486e89f458f3955ccaecdd5c19ae8ee8afe6d9d760e05",
+    "isOwner": false,
+    "date": "2011-03-11T09:16:05Z",
+    "localDate": "2011-03-11T10:16:05",
+    "content": "J'aime beaucoup. Elle est vraiment chouette cette photo ;O).\n\nBix\n\n\nP.s : tu vas bientôt recevoir un nouveau mail de ma part ;O)"
+  },
+  {
+    "id": 2026,
+    "parent": null,
+    "author": "Sue",
+    "authorUrl": "http://www.sue-chi.fr",
+    "avatar": "c0d77397a373ce9240e7d3422c11e3c43dc27d4ba4b77a040096d8bb0474a04e",
+    "isOwner": true,
+    "date": "2011-03-11T20:45:32Z",
+    "localDate": "2011-03-11T21:45:32",
+    "content": "J'attends ton mail :)\nBiz' !"
+  }
+]

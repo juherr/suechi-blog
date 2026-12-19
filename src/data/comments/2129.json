@@ -1,0 +1,24 @@
+[
+  {
+    "id": 3073,
+    "parent": null,
+    "author": "Elo",
+    "authorUrl": "http://AllRemember.skyblog.com",
+    "avatar": "e60f39762cb5ec2314a6ca174859f33343d8ad86a5901528ac80001d9c96c5f9",
+    "isOwner": false,
+    "date": "2011-06-02T21:46:15Z",
+    "localDate": "2011-06-02T22:46:15",
+    "content": "Pas mal ! x)"
+  },
+  {
+    "id": 3084,
+    "parent": null,
+    "author": "Sue",
+    "authorUrl": "http://www.sue-chi.fr",
+    "avatar": "c0d77397a373ce9240e7d3422c11e3c43dc27d4ba4b77a040096d8bb0474a04e",
+    "isOwner": true,
+    "date": "2011-06-03T05:59:01Z",
+    "localDate": "2011-06-03T06:59:01",
+    "content": ";)"
+  }
+]

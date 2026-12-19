@@ -1,0 +1,24 @@
+[
+  {
+    "id": 21,
+    "parent": null,
+    "author": "Paadre",
+    "authorUrl": "http://http://paadre.siteperso.net",
+    "avatar": "a9c33efb03c322f2341577abf7f5fe624d438a3d1387cb439133cd8a3a4e7418",
+    "isOwner": false,
+    "date": "2009-02-06T09:17:38Z",
+    "localDate": "2009-02-06T09:17:38",
+    "content": "<p>C'est malin... maintenant j'ai cette chanson dans la tête... \"le bon roi Dagobert a mis sa culotte à l'envers...\". énorme :D</p>"
+  },
+  {
+    "id": 22,
+    "parent": null,
+    "author": "Sue",
+    "authorUrl": "http://http://www.sue-chi.fr",
+    "avatar": "41dd5f3fc6243d24b0e92359687a2d56230fe9a7c480d732d6e209b22617e504",
+    "isOwner": true,
+    "date": "2009-02-07T22:02:15Z",
+    "localDate": "2009-02-07T22:02:15",
+    "content": "<p>A ton service héhé ^^</p>"
+  }
+]

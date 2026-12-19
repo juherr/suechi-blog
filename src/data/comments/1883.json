@@ -1,0 +1,35 @@
+[
+  {
+    "id": 2449,
+    "parent": null,
+    "author": "Sue",
+    "authorUrl": "http://www.sue-chi.fr",
+    "avatar": "13876bf511501863221d58d4723b9a09176c43c8eeb8a4a50dbb72192e8ee44f",
+    "isOwner": true,
+    "date": "2011-04-21T18:31:51Z",
+    "localDate": "2011-04-21T19:31:51",
+    "content": "Et pour la minute culturelle :\nLe pissenlit tient son nom de ses propriétés diurétiques (\"pissenlit\" - \"pisse au lit\").\nOn l'appelle aussi \"dent-de-lion\" à cause de la forme de ses pétales quand il est jaune, et de là vient sa traduction anglaise \"dandelion\".\n:)"
+  },
+  {
+    "id": 2450,
+    "parent": null,
+    "author": "Elo",
+    "authorUrl": "http://AllRemember.skyblog.com",
+    "avatar": "e60f39762cb5ec2314a6ca174859f33343d8ad86a5901528ac80001d9c96c5f9",
+    "isOwner": false,
+    "date": "2011-04-21T18:32:52Z",
+    "localDate": "2011-04-21T19:32:52",
+    "content": "J'ai soufflé mais ça c'est pas envolé ! :P\n\nJolie photo ;)"
+  },
+  {
+    "id": 2452,
+    "parent": 2450,
+    "author": "Sue",
+    "authorUrl": "http://www.sue-chi.fr",
+    "avatar": "13876bf511501863221d58d4723b9a09176c43c8eeb8a4a50dbb72192e8ee44f",
+    "isOwner": true,
+    "date": "2011-04-21T18:38:44Z",
+    "localDate": "2011-04-21T19:38:44",
+    "content": "Patate ! :D\nTiens, en parlant de souffler... je crois que j'ai une photo de toi comme ça dans les archives, même que c'était à Valmy quand je t'avais emmenée en promenade ! :p"
+  }
+]

@@ -1,0 +1,46 @@
+[
+  {
+    "id": 3065,
+    "parent": null,
+    "author": "Coralie",
+    "authorUrl": null,
+    "avatar": "0a75bfff16f31b62c3bacfe5443d00123a4f317f7894a00ea713872cadcbfd52",
+    "isOwner": false,
+    "date": "2011-06-02T14:00:12Z",
+    "localDate": "2011-06-02T15:00:12",
+    "content": "La Turquie, non? \nIl me semble à la vue des pièces qui ressemblent énormément aux pièces de 2€..."
+  },
+  {
+    "id": 3066,
+    "parent": null,
+    "author": "Sue",
+    "authorUrl": "http://www.sue-chi.fr",
+    "avatar": "13876bf511501863221d58d4723b9a09176c43c8eeb8a4a50dbb72192e8ee44f",
+    "isOwner": true,
+    "date": "2011-06-02T16:25:28Z",
+    "localDate": "2011-06-02T17:25:28",
+    "content": "Hmmm, les pièces ressemblent à des pièces de 2€ mais ce sont des pièces d'1 XXX (je vais pas donner d'indice non mais ! :D)\nCe n'est pas la Turquie, mais ce n'est pas très loin ! ;)"
+  },
+  {
+    "id": 3072,
+    "parent": null,
+    "author": "Elo",
+    "authorUrl": "http://AllRemember.skyblog.com",
+    "avatar": "e60f39762cb5ec2314a6ca174859f33343d8ad86a5901528ac80001d9c96c5f9",
+    "isOwner": false,
+    "date": "2011-06-02T21:45:00Z",
+    "localDate": "2011-06-02T22:45:00",
+    "content": "Moi je sais (a) :)"
+  },
+  {
+    "id": 3093,
+    "parent": null,
+    "author": "Sue",
+    "authorUrl": "http://www.sue-chi.fr",
+    "avatar": "c0d77397a373ce9240e7d3422c11e3c43dc27d4ba4b77a040096d8bb0474a04e",
+    "isOwner": true,
+    "date": "2011-06-03T09:30:40Z",
+    "localDate": "2011-06-03T10:30:40",
+    "content": "Ah bon ? (A) :p"
+  }
+]

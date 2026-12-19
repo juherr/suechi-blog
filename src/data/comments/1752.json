@@ -1,0 +1,46 @@
+[
+  {
+    "id": 1873,
+    "parent": null,
+    "author": "Ste",
+    "authorUrl": "http://paadre.siteperso.net",
+    "avatar": "16efa90e0b74ab19751486e89f458f3955ccaecdd5c19ae8ee8afe6d9d760e05",
+    "isOwner": false,
+    "date": "2011-02-28T07:45:14Z",
+    "localDate": "2011-02-28T08:45:14",
+    "content": "Génial ! ;O)."
+  },
+  {
+    "id": 1876,
+    "parent": 1873,
+    "author": "Sue",
+    "authorUrl": "http://www.sue-chi.fr",
+    "avatar": "13876bf511501863221d58d4723b9a09176c43c8eeb8a4a50dbb72192e8ee44f",
+    "isOwner": true,
+    "date": "2011-02-28T14:06:25Z",
+    "localDate": "2011-02-28T15:06:25",
+    "content": "Ici, même les canards sont fous ;)"
+  },
+  {
+    "id": 1891,
+    "parent": null,
+    "author": "Ste",
+    "authorUrl": "http://paadre.siteperso.net",
+    "avatar": "16efa90e0b74ab19751486e89f458f3955ccaecdd5c19ae8ee8afe6d9d760e05",
+    "isOwner": false,
+    "date": "2011-03-01T17:12:36Z",
+    "localDate": "2011-03-01T18:12:36",
+    "content": "Ha ha ha, pourquoi ? Qui est-ce qui est fou ? :D"
+  },
+  {
+    "id": 1893,
+    "parent": null,
+    "author": "Sue",
+    "authorUrl": "http://www.sue-chi.fr",
+    "avatar": "c0d77397a373ce9240e7d3422c11e3c43dc27d4ba4b77a040096d8bb0474a04e",
+    "isOwner": true,
+    "date": "2011-03-01T18:08:19Z",
+    "localDate": "2011-03-01T19:08:19",
+    "content": "Moiiiiiiiiiiiiiiii :D :D :D"
+  }
+]

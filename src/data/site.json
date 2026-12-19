@@ -1,0 +1,114 @@
+{
+  "description": "",
+  "home": "https://blog.sue-chi.fr",
+  "language": "fr",
+  "name": "Le fourre-tout de Sue",
+  "nav": [
+    {
+      "title": "Accueil",
+      "href": "/"
+    },
+    {
+      "title": "Les voyages",
+      "href": "/les-voyages/"
+    },
+    {
+      "title": "Projet photo 2012 – 2013",
+      "href": "/projet-photo-52/"
+    },
+    {
+      "title": "Projet photo 2014",
+      "href": "/projet-photo-2014/"
+    }
+  ],
+  "links": [
+    {
+      "title": "<3 Pam <3",
+      "href": "http://cellequiblogue.blogspot.fr"
+    },
+    {
+      "title": "By Nemith",
+      "href": "http://bynemith.wordpress.com/"
+    },
+    {
+      "title": "Confessions On My Balcony",
+      "href": "http://paadre.siteperso.net/",
+      "description": "Le Site du Paadre"
+    },
+    {
+      "title": "Grumeautique",
+      "href": "https://grumeautique.blogspot.com/"
+    },
+    {
+      "title": "Hypnos",
+      "href": "http://lafindunehistoire.wordpress.com/",
+      "description": "un vieil ami :)"
+    },
+    {
+      "title": "La fille de la sardine",
+      "href": "http://lafilledelasardine.wordpress.com/"
+    },
+    {
+      "title": "Le blogopathe",
+      "href": "http://leblogopathe.wordpress.com/"
+    },
+    {
+      "title": "Les 365 images de Copeau",
+      "href": "http://365jours-365images.over-blog.com/"
+    },
+    {
+      "title": "Les Lapins Crétins",
+      "href": "http://lapinscretins.fr.ubi.com/",
+      "description": "BWAHHHHHHHHHHH !"
+    },
+    {
+      "title": "Les lignes de Coralie",
+      "href": "http://deslignes.wordpress.com/"
+    },
+    {
+      "title": "Mathias L Photos",
+      "href": "http://mathiaslphotos.wordpress.com"
+    },
+    {
+      "title": "May",
+      "href": "http://www.vie-de-miettes.com/",
+      "description": "Se souvenir des belles choses …"
+    },
+    {
+      "title": "Mobidic",
+      "href": "https://mobidicmobidic.blogspot.com/"
+    },
+    {
+      "title": "Pénélope",
+      "href": "http://www.penelope-jolicoeur.com/"
+    },
+    {
+      "title": "Thé Citron",
+      "href": "https://vousreprendriezbienunthe.blogspot.com/"
+    },
+    {
+      "title": "Vivre la photo",
+      "href": "http://www.vivrelaphoto.com/"
+    },
+    {
+      "title": "William Réjault",
+      "href": "http://william.rejault.free.fr/modules/news/"
+    }
+  ],
+  "services": {
+    "_comment": "Each service is off until its settings are filled in. See README.md.",
+    "giscus": {
+      "repo": "",
+      "repoId": "",
+      "category": "",
+      "categoryId": ""
+    },
+    "goatcounter": ""
+  },
+  "features": {
+    "_comment": "The private archive copy turns share and search off and shows comments open.",
+    "share": true,
+    "search": true,
+    "commentsOpen": false
+  }
+}

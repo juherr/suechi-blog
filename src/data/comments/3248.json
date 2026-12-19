@@ -1,0 +1,24 @@
+[
+  {
+    "id": 5756,
+    "parent": null,
+    "author": "Stefano",
+    "authorUrl": "http://paadre.siteperso.net",
+    "avatar": "16efa90e0b74ab19751486e89f458f3955ccaecdd5c19ae8ee8afe6d9d760e05",
+    "isOwner": false,
+    "date": "2011-11-04T11:16:59Z",
+    "localDate": "2011-11-04T12:16:59",
+    "content": "il est trop craquant ce petit renard... C'est vrai que ça donne envie de l'imiter, même si aujourd'hui il fait mauvais temps... :S"
+  },
+  {
+    "id": 5791,
+    "parent": null,
+    "author": "Sue",
+    "authorUrl": "http://www.sue-chi.fr",
+    "avatar": "c0d77397a373ce9240e7d3422c11e3c43dc27d4ba4b77a040096d8bb0474a04e",
+    "isOwner": true,
+    "date": "2011-11-06T19:17:39Z",
+    "localDate": "2011-11-06T20:17:39",
+    "content": ":)"
+  }
+]

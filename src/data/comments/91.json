@@ -1,0 +1,46 @@
+[
+  {
+    "id": 160,
+    "parent": null,
+    "author": "Stefano",
+    "authorUrl": "http://http://paadre.siteperso.net",
+    "avatar": "a9c33efb03c322f2341577abf7f5fe624d438a3d1387cb439133cd8a3a4e7418",
+    "isOwner": false,
+    "date": "2009-09-24T17:05:30Z",
+    "localDate": "2009-09-24T17:05:30",
+    "content": "<p>Il est magnifique ce château ! Il se trouve où ?</p>"
+  },
+  {
+    "id": 161,
+    "parent": null,
+    "author": "Sue",
+    "authorUrl": "http://http://www.sue-chi.fr",
+    "avatar": "41dd5f3fc6243d24b0e92359687a2d56230fe9a7c480d732d6e209b22617e504",
+    "isOwner": true,
+    "date": "2009-09-24T17:14:15Z",
+    "localDate": "2009-09-24T17:14:15",
+    "content": "<p>Ici en Alsace ^^<br />\n(Plus précisément près de Saverne)</p> <p>J'ai quelques sélections d'autres chateaux et églises qui attendent d'être publiés ^^</p> <p>Ah et pis samedi je viens par chez toi... enfin, je descend à Bâle l'après-midi pour voir l'exposition Van Gogh, elle finit dimanche :)</p> <p>Bisous Stefano !</p>"
+  },
+  {
+    "id": 162,
+    "parent": null,
+    "author": "Stefano",
+    "authorUrl": "http://http://paadre.siteperso.net",
+    "avatar": "a9c33efb03c322f2341577abf7f5fe624d438a3d1387cb439133cd8a3a4e7418",
+    "isOwner": false,
+    "date": "2009-09-24T17:25:02Z",
+    "localDate": "2009-09-24T17:25:02",
+    "content": "<p>Ah c'est sympa. Je pensais aussi y aller, mais hélas mes finances ne me le permettent pas ;O). Dommage ça aurait été une bonne occasion de se voir... enfin, ce week-end il y aura la mythique fête des Vendanges à Neuch :D.</p>"
+  },
+  {
+    "id": 163,
+    "parent": null,
+    "author": "Sue",
+    "authorUrl": "http://http://www.sue-chi.fr",
+    "avatar": "41dd5f3fc6243d24b0e92359687a2d56230fe9a7c480d732d6e209b22617e504",
+    "isOwner": true,
+    "date": "2009-09-24T19:33:50Z",
+    "localDate": "2009-09-24T19:33:50",
+    "content": "<p>Héhé ! Fête des vendanges.... ça promet :D lol !</p> <p>J'essaierai de ramener des photos, si toutefois on a le droit d'en prendre (vu que je jure que par le sans-flash ça devrait peut être pas poser de souci ^^)</p>"
+  }
+]

@@ -1,0 +1,46 @@
+[
+  {
+    "id": 2438,
+    "parent": null,
+    "author": "Ciorale",
+    "authorUrl": "http://ecilora.joueb.com",
+    "avatar": "0a75bfff16f31b62c3bacfe5443d00123a4f317f7894a00ea713872cadcbfd52",
+    "isOwner": false,
+    "date": "2011-04-20T22:03:30Z",
+    "localDate": "2011-04-20T23:03:30",
+    "content": "Cà me rassure un peu. J'ai reçu le même mail ou à peu près. Et je me demandais VRAIMENT d'où ça pouvait venir. N'ayant pas de chats..."
+  },
+  {
+    "id": 2443,
+    "parent": 2438,
+    "author": "Sue",
+    "authorUrl": "http://www.sue-chi.fr",
+    "avatar": "13876bf511501863221d58d4723b9a09176c43c8eeb8a4a50dbb72192e8ee44f",
+    "isOwner": true,
+    "date": "2011-04-21T06:57:41Z",
+    "localDate": "2011-04-21T07:57:41",
+    "content": "On a du traîner sur des sites aux penchants douteux et obscurs.... ;)"
+  },
+  {
+    "id": 2448,
+    "parent": null,
+    "author": "Elo",
+    "authorUrl": "http://AllRemember.skyblog.com",
+    "avatar": "e60f39762cb5ec2314a6ca174859f33343d8ad86a5901528ac80001d9c96c5f9",
+    "isOwner": false,
+    "date": "2011-04-21T18:21:31Z",
+    "localDate": "2011-04-21T19:21:31",
+    "content": "Haaa la voila cette fameuse capture d'écran ! :p"
+  },
+  {
+    "id": 2451,
+    "parent": 2448,
+    "author": "Sue",
+    "authorUrl": "http://www.sue-chi.fr",
+    "avatar": "13876bf511501863221d58d4723b9a09176c43c8eeb8a4a50dbb72192e8ee44f",
+    "isOwner": true,
+    "date": "2011-04-21T18:36:55Z",
+    "localDate": "2011-04-21T19:36:55",
+    "content": "J'suis bête, j'aurais pu te proposer de partager un vrai festin ce midi ! ;)"
+  }
+]
