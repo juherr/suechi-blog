@@ -16,13 +16,15 @@
  * this face; since 7.4.14 it skips italic faces, and Playfair Display only
  * has its 400 italic. Measures as Astro computed them from that file
  * (capsize): re-measure them if the face in astro.config.mjs changes.
+ * The face is declared upright, as the local font is: the browser then
+ * slants it for the italic titles instead of showing them upright.
  */
 @font-face {
   font-family: 'Playfair Display fallback';
   src: local('Times New Roman');
   font-display: swap;
   font-weight: 400;
-  font-style: italic;
+  font-style: normal;
   size-adjust: 105.6%;
   ascent-override: 102.4621%;
   descent-override: 23.7689%;
