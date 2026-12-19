@@ -122,6 +122,20 @@ a:hover, a:focus, a:active { color: #999; }
 .main-navigation li:before { content: ""; margin: 0; padding: 0; }
 .main-navigation a, .main-navigation a:visited { color: #999; display: block; }
 .main-navigation a:hover { color: #333; }
+/* Drop-down list of a menu item, such as the years of "Projet photo" */
+.main-navigation .sub-menu-toggle {
+  background: none; border: 0; border-radius: 0; color: #999; cursor: pointer; font: inherit; letter-spacing: inherit;
+  padding: 0; text-transform: inherit;
+}
+.main-navigation .sub-menu-toggle::after { content: " \25BE"; }
+.main-navigation .sub-menu-toggle:hover, .main-navigation .current_page_ancestor > .sub-menu-toggle { color: #333; }
+.main-navigation .sub-menu {
+  background: #fff; box-shadow: 0 3px 3px rgba(0, 0, 0, .2); display: none; left: 50%; padding: .5em 0; position: absolute;
+  text-align: center; top: 100%; transform: translateX(-50%); z-index: 99999;
+}
+.main-navigation .menu-item-has-children:hover > .sub-menu,
+.main-navigation .menu-item-has-children.open > .sub-menu { display: block; }
+.main-navigation .sub-menu li { display: block; margin: 0; padding: .2em 1.2em; }
 .menu-toggle {
   display: none; background: none; border-radius: 0; color: #444; float: right; font-family: Quicksand, Helvetica, Arial, sans-serif;
   font-size: 1.4rem; padding: 0; text-transform: uppercase;
@@ -219,10 +233,11 @@ embed, iframe, object, video { max-width: 100%; }
 .sharedaddy ul { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
 .sharedaddy li:before { content: none; }
 .share-button, .share-button:visited {
-  background: #444; border-radius: 50px; color: #fff; display: inline-block; font-family: Quicksand, Helvetica, Arial, sans-serif;
-  font-size: 1.2rem; padding: 5px 12px; text-transform: uppercase;
+  align-items: center; background: #444; border-radius: 50%; color: #fff; display: inline-flex;
+  height: 32px; justify-content: center; transition: background .2s; width: 32px;
 }
-.share-button:hover, .share-button:focus { background: #666; color: #fff; }
+.share-button svg { fill: currentColor; }
+.share-button:hover, .share-button:focus { background: var(--brand, #666); color: #fff; }
 .giscus-area { margin-top: 3em; }
 
 /* =Comments */
@@ -298,6 +313,9 @@ li.comment { border-top: 1px solid #eee; clear: both; margin: 2em 0 0; padding: 
   .main-navigation .menu { clear: both; display: none; padding: 1.5em 0 0; text-align: left; }
   .main-navigation .menu.open { display: block; }
   .main-navigation li { display: block; margin-left: 10px; background: transparent; }
+  .main-navigation .sub-menu { background: transparent; box-shadow: none; display: block; padding: .3em 0 0 1em; position: static; text-align: left; transform: none; }
+  .main-navigation .sub-menu-toggle { cursor: default; }
+  .main-navigation .sub-menu-toggle::after { content: none; }
   .header-wrapper { width: auto; }
 }
 @media screen and (max-width: 600px) {
