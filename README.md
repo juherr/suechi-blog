@@ -15,6 +15,18 @@ npm run build      # site complet dans dist/, avec l'index de recherche
 npx astro preview  # sert dist/ (la recherche ne marche qu'après un build)
 ```
 
+## Mise en ligne
+
+Chaque push sur `main` construit le site et le publie sur GitHub Pages
+(`.github/workflows/deploy.yml`). Réglages à faire une fois dans le dépôt :
+
+- Settings > Pages > Source : « GitHub Actions ».
+- Settings > Pages > Custom domain : le domaine de `public/CNAME`
+  (`nouveau.sue-chi.fr` pour l'instant). GitHub ignore le fichier `CNAME`
+  quand c'est un workflow qui publie.
+- Chez l'hébergeur DNS : un enregistrement CNAME de ce domaine vers
+  `juherr.github.io`.
+
 ## Contenu
 
 - Articles dans `src/content/posts/`, pages dans `src/content/pages/` : en-tête

@@ -5,8 +5,10 @@
 //
 // Writes public/thumbs/<post>.jpg and src/data/thumbs.json (both generated,
 // not committed). Runs before every build and dev server; existing
-// thumbnails are kept, so only new posts cost time.
-import { readdir, readFile, writeFile, mkdir, access } from 'node:fs/promises';
+// thumbnails are kept, so only new posts cost time. .cache/thumbs-sources.txt
+// records the image each thumbnail was made from: a thumbnail is redone when
+// its post now uses another image, and removed when its post is gone.
+import { readdir, readFile, writeFile, mkdir, access, rm } from 'node:fs/promises';
 import { join } from 'node:path';
 import sharp from 'sharp';
 
@@ -14,9 +16,11 @@ const root = new URL('..', import.meta.url).pathname;
 const postsDir = join(root, 'src/content/posts');
 const outDir = join(root, 'public/thumbs');
 const mapFile = join(root, 'src/data/thumbs.json');
+const sourcesFile = join(root, '.cache/thumbs-sources.txt');
 const exists = (p) => access(p).then(() => true, () => false);
 
 await mkdir(outDir, { recursive: true });
+await mkdir(join(root, '.cache'), { recursive: true });
 
 // Prefer the original upload over a WordPress resized copy (photo-300x200.jpg).
 async function bestSource(path) {
@@ -24,6 +28,15 @@ async function bestSource(path) {
   if (original !== path && (await exists(join(root, 'public', original)))) return original;
   return (await exists(join(root, 'public', path))) ? path : null;
 }
+
+// "<post> <source>" per line, from the previous run (or the CI cache).
+const previous = new Map(
+  (await readFile(sourcesFile, 'utf8').catch(() => ''))
+    .split('\n')
+    .filter(Boolean)
+    .map((line) => [line.slice(0, line.indexOf(' ')), line.slice(line.indexOf(' ') + 1)]),
+);
+const sources = {};
 
 const map = {};
 let made = 0;
@@ -50,7 +63,7 @@ for (const name of (await readdir(postsDir)).sort()) {
 
   const thumb = `/thumbs/${id}.jpg`;
   const target = join(root, 'public', thumb);
-  if (!(await exists(target))) {
+  if (previous.get(id) !== source || !(await exists(target))) {
     try {
       await sharp(join(root, 'public', source)).rotate().resize(360, 360, { fit: 'cover' }).jpeg({ quality: 80 }).toFile(target);
       made += 1;
@@ -60,7 +73,19 @@ for (const name of (await readdir(postsDir)).sort()) {
     }
   }
   map[id] = thumb;
+  sources[id] = source;
 }
 
+// Drop thumbnails whose post is gone or has no usable image any more, so a
+// restored cache never publishes them.
+let removed = 0;
+for (const name of await readdir(outDir)) {
+  if (name.endsWith('.jpg') && !map[name.slice(0, -4)]) {
+    await rm(join(outDir, name));
+    removed += 1;
+  }
+}
+await writeFile(sourcesFile, Object.entries(sources).map(([id, source]) => `${id} ${source}`).join('\n') + '\n');
+
 await writeFile(mapFile, JSON.stringify(map, null, 2) + '\n');
-console.log(`Thumbnails: ${Object.keys(map).length} posts (${made} new), ${missing} with only missing images`);
+console.log(`Thumbnails: ${Object.keys(map).length} posts (${made} new, ${removed} removed), ${missing} with only missing images`);
