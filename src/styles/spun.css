@@ -471,9 +471,10 @@ a:active {
   margin: 0;
   padding: 0;
 }
+/* Spun used #999 here; #767676 is the closest grey with a 4.5:1 contrast on white (WCAG 2.2 AA). */
 .main-navigation a,
 .main-navigation a:visited {
-  color: #999;
+  color: #767676;
   display: block;
 }
 .main-navigation a:hover {
@@ -484,7 +485,7 @@ a:active {
   background: none;
   border: 0;
   border-radius: 0;
-  color: #999;
+  color: #767676;
   cursor: pointer;
   font: inherit;
   letter-spacing: inherit;
@@ -621,7 +622,8 @@ a:active {
 .page-header h1 {
   background: #444;
   border-radius: 180px;
-  color: rgba(255, 255, 255, 0.13);
+  /* Spun used 13 % white; 45 % gives the 3:1 contrast WCAG 2.2 AA asks for large text. */
+  color: rgba(255, 255, 255, 0.45);
   display: block;
   float: left;
   font-family: Baskerville, 'Playfair Display', 'Times New Roman', serif;
@@ -722,6 +724,12 @@ video {
 .tags-links {
   display: block;
   max-width: 90%;
+}
+/* The date link is a 24 px high target (WCAG 2.2 target size), without moving the line. */
+.post-date a {
+  display: inline-block;
+  margin: -5px 0;
+  padding: 5px 0;
 }
 .comments-link a,
 .comments-link a:visited {
