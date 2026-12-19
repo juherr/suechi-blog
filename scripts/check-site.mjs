@@ -9,13 +9,15 @@
 //   sends them on: the real routing function of src/lib/legacy.ts runs on
 //   each of them and must give the recorded target, #anchor kept, while
 //   unknown paths with the same suffixes stay 404s;
-// - the password-protected posts and the other WordPress-only URLs stay
-//   absent: no built file, and no link, sitemap entry, feed item, wp-ids.json
-//   value or search index entry points to them (checked by hash: their paths
-//   are made from their titles);
-// - if tests/protected-fingerprints.json exists (made on Julien's computer by
-//   scripts/fingerprint-protected.mjs), no text of a protected post appears
-//   in dist/, search index included;
+// - the WordPress-only URLs stay absent (no built file), checked by hash;
+// - the password-protected posts, their tags and date archives stay absent,
+//   no link, sitemap entry, feed item, wp-ids.json value or search index entry
+//   points to them, and no text of theirs appears in dist/, search index
+//   included. Checked with the keyed hashes of tests/protected-fingerprints.json
+//   (made on Julien's computer by scripts/fingerprint-protected.mjs), so only
+//   when PROTECTED_FINGERPRINT_KEY is set. Without it the check is reported
+//   as skipped, never as passed, and fails everywhere in CI except on pull
+//   requests (Dependabot and forks get no secrets);
 // - every comment anchor #comment-N lands on the right comment (author and
 //   date) and replies are nested under the comment they answer, as in
 //   src/data/comments;
@@ -23,11 +25,11 @@
 // - /wp-ids.json covers every wordpressId, and the old sitemap addresses
 //   are copies of the sitemap index.
 import { createHash } from 'node:crypto';
-import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { appendFileSync, existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { notFoundRedirect } from '../src/lib/legacy.ts';
 import { distPath } from './lib/dist-path.ts';
-import { htmlToText, shingleHashes } from './lib/fingerprint.ts';
+import { fingerprintKey, htmlToText, KEY_VARIABLE, keyWitness, keyedHash, shingleHashes } from './lib/fingerprint.ts';
 import { join, relative, sep } from 'node:path';
 
 const root = new URL('..', import.meta.url).pathname;
@@ -162,74 +164,120 @@ for (const path of [
   if (got) fail(`the 404 page sends the unknown ${path} to ${got}; it must stay a 404`);
 }
 
-// Every built page path (with and without the trailing slash), hashed, to
-// check the WordPress-only URLs without writing them down.
-const builtHashes = new Set();
+// Every built page path, with and without the trailing slash, to compare
+// with the hashes of the WordPress-only URLs, which are not written down.
+const builtPaths = new Set();
 for (const file of walk(dist)) {
   const page = pageOf(file);
-  builtHashes.add(sha256(page));
+  builtPaths.add(page);
   if (page.endsWith('/index.html')) {
     const dir = page.slice(0, -'index.html'.length);
-    builtHashes.add(sha256(dir));
-    builtHashes.add(sha256(dir.replace(/\/$/, '')));
+    builtPaths.add(dir);
+    builtPaths.add(dir.replace(/\/$/, ''));
   }
 }
 const absentCounts = {};
-for (const [kind, hashes] of Object.entries(legacy.absent)) {
-  absentCounts[kind] = hashes.length;
-  const found = hashes.filter((h) => builtHashes.has(h)).length;
+const checkAbsent = (kind, hashes, hashOf) => {
+  absentCounts[kind] = hashes.size;
+  let found = 0;
+  for (const page of builtPaths) if (hashes.has(hashOf(page))) found++;
   if (found) fail(`${found} WordPress URL(s) of "${kind}" are built but must stay absent`);
-}
-if (legacy.absent.protectedPosts.length !== 51) fail('tests/legacy-urls.json must list the 51 protected posts');
+};
+for (const [kind, hashes] of Object.entries(legacy.absent)) checkAbsent(kind, new Set(hashes), sha256);
 
-// Nothing in dist/ may point to a protected post either: links, sitemaps,
-// feeds, /wp-ids.json and the Pagefind index (gzipped fragments) are read as
-// text, and every same-site path in them is hashed.
-const protectedHashes = new Set(legacy.absent.protectedPosts);
-const searchFiles = walk(join(dist, 'pagefind')).filter((f) => f.endsWith('.pf_fragment'));
-const textFiles = walk(dist).filter(
-  (f) => /\.(html|xml|json|txt|webmanifest)$/.test(f) && !f.includes(`${sep}pagefind${sep}`),
-);
-const texts = [
-  ...textFiles.map((file) => [pageOf(file), read(file)]),
-  ...searchFiles.map((file) => [pageOf(file), gunzipSync(readFileSync(file)).toString('utf8')]),
-];
-if (!searchFiles.length) fail('dist/pagefind has no fragment: the search index was not built');
-let pointers = 0;
-for (const [name, text] of texts) {
-  const paths = new Set();
-  for (const [, raw] of text.matchAll(/(?:https?:\/\/(?:blog|nouveau)\.sue-chi\.fr)?(\/[^\s"'<>()\\]*)/g)) {
-    const path = raw.split(/[?#]/)[0];
-    try {
-      paths.add(decodeURIComponent(path));
-    } catch {
-      paths.add(path);
-    }
+// Password-protected posts: keyed hashes (HMAC) of their addresses and text,
+// from tests/protected-fingerprints.json. Without the key the file cannot be
+// read: a local run or a pull request (Dependabot, forks) says "SKIPPED", any
+// other CI run (push to main, manual run) fails. The deploy job also refuses
+// to publish unless this check ran (output protected=checked).
+// PROTECTED_FINGERPRINT_FILE replaces the file for the leak test of
+// scripts/check-protected-canary.mjs only.
+const fingerprintFile = process.env.PROTECTED_FINGERPRINT_FILE ?? join(root, 'tests/protected-fingerprints.json');
+// What the file must hold. Regenerating it with other counts fails here on
+// purpose: review the differences (docs/migration/parite.md), then update.
+const EXPECTED = {
+  posts: 51,
+  shingles: 2619,
+  protectedPosts: 51,
+  protectedOnlyTags: 17,
+  protectedOnlyDateArchives: 47,
+};
+const key = fingerprintKey();
+let protectedReport;
+const mayBeSkipped = !process.env.CI || process.env.GITHUB_EVENT_NAME === 'pull_request';
+const fingerprints = existsSync(fingerprintFile) ? JSON.parse(readFileSync(fingerprintFile, 'utf8')) : undefined;
+let protectedChecked = false;
+if (!fingerprints) fail('tests/protected-fingerprints.json is missing (scripts/fingerprint-protected.mjs)');
+else if (!key) {
+  protectedReport = `protected posts: SKIPPED, not checked (${KEY_VARIABLE} is not set): this run proves nothing about them`;
+  if (!mayBeSkipped)
+    fail(
+      `${KEY_VARIABLE} is missing (${process.env.GITHUB_EVENT_NAME ?? 'CI'}): only a pull request may skip this check`,
+    );
+  else if (process.env.GITHUB_ACTIONS)
+    console.log(
+      `::warning title=Protected posts not checked::${KEY_VARIABLE} is not set: a green run does not prove that they are absent.`,
+    );
+} else if (fingerprints.witness !== keyWitness(key)) {
+  // Another key would find nothing and report a clean site (rotation, rollback).
+  fail(
+    `${KEY_VARIABLE} is not the key that made tests/protected-fingerprints.json: regenerate the file or fix the secret`,
+  );
+} else {
+  protectedChecked = true;
+  const keyed = (text) => keyedHash(key, text);
+  for (const [kind, hashes] of Object.entries(fingerprints.paths)) checkAbsent(kind, new Set(hashes), keyed);
+  const counts = {
+    posts: fingerprints.posts,
+    shingles: fingerprints.shingles.length,
+    ...Object.fromEntries(Object.entries(fingerprints.paths).map(([kind, hashes]) => [kind, hashes.length])),
+  };
+  for (const [what, count] of Object.entries(EXPECTED)) {
+    if (counts[what] !== count && !process.env.PROTECTED_FINGERPRINT_FILE)
+      fail(`tests/protected-fingerprints.json has ${counts[what]} ${what}, ${count} expected`);
   }
-  for (const path of paths) {
-    pointers++;
-    for (const variant of [path, path.endsWith('/') ? path.slice(0, -1) : `${path}/`]) {
-      if (protectedHashes.has(sha256(variant))) fail(`${name} points to a password-protected post`);
-    }
-  }
-}
 
-// Text of the protected posts, if Julien has made the fingerprints (hashes of
-// 8-word runs, never the text itself): see docs/migration/parite.md.
-const fingerprintFile = join(root, 'tests/protected-fingerprints.json');
-let fingerprintReport = 'protected text: not checked (tests/protected-fingerprints.json is missing)';
-if (existsSync(fingerprintFile)) {
-  const fingerprints = JSON.parse(readFileSync(fingerprintFile, 'utf8'));
+  // Nothing in dist/ may point to a protected post either: links, sitemaps,
+  // feeds, /wp-ids.json and the Pagefind index (gzipped fragments) are read as
+  // text, and every same-site path in them is hashed.
+  const protectedHashes = new Set(fingerprints.paths.protectedPosts);
   const known = new Set(fingerprints.shingles);
+  const searchFiles = walk(join(dist, 'pagefind')).filter((f) => f.endsWith('.pf_fragment'));
+  const textFiles = walk(dist).filter(
+    (f) => /\.(html|xml|json|txt|webmanifest)$/.test(f) && !f.includes(`${sep}pagefind${sep}`),
+  );
+  const texts = [
+    ...textFiles.map((file) => [pageOf(file), read(file)]),
+    ...searchFiles.map((file) => [pageOf(file), gunzipSync(readFileSync(file)).toString('utf8')]),
+  ];
+  if (!searchFiles.length) fail('dist/pagefind has no fragment: the search index was not built');
+  let pointers = 0;
   let matches = 0;
   for (const [name, text] of texts) {
-    const hits = shingleHashes(htmlToText(text)).filter((h) => known.has(h)).length;
+    const paths = new Set();
+    for (const [, raw] of text.matchAll(/(?:https?:\/\/(?:blog|nouveau)\.sue-chi\.fr)?(\/[^\s"'<>()\\]*)/g)) {
+      const path = raw.split(/[?#]/)[0];
+      try {
+        paths.add(decodeURIComponent(path));
+      } catch {
+        paths.add(path);
+      }
+    }
+    for (const path of paths) {
+      pointers++;
+      for (const variant of [path, path.endsWith('/') ? path.slice(0, -1) : `${path}/`]) {
+        if (protectedHashes.has(keyed(variant))) fail(`${name} points to a password-protected post`);
+      }
+    }
+    const hits = shingleHashes(htmlToText(text), key).filter((h) => known.has(h)).length;
     if (hits) {
       matches += hits;
       fail(`${name} contains ${hits} run(s) of words from a password-protected post`);
     }
   }
-  fingerprintReport = `protected text: ${known.size} fingerprints of ${fingerprints.posts} posts, ${matches} found`;
+  protectedReport =
+    `protected posts: no file and none of ${pointers} paths in ${texts.length} files points to one; ` +
+    `protected text: ${known.size} fingerprints of ${fingerprints.posts} posts, ${matches} found`;
 }
 
 for (const path of legacy.notReproduced) {
@@ -265,9 +313,18 @@ for (const collection of ['posts', 'pages']) {
       body: source.slice(front.length + 8),
       permalink: front.match(/^permalink: "([^"]+)"/m)?.[1],
       wordpressId: front.match(/^wordpressId: (\d+)/m)?.[1],
+      terms: ['categories', 'tags'].flatMap((field) =>
+        JSON.parse(front.match(new RegExp(`^${field}: (.+)$`, 'm'))?.[1] ?? '[]'),
+      ),
     });
   }
 }
+// src/data/terms.json is public: it may only name the categories and tags of
+// public posts (a tag used only by protected posts would give its name away).
+const usedTerms = new Set(entries.flatMap((e) => e.terms));
+const terms = JSON.parse(readFileSync(join(root, 'src/data/terms.json'), 'utf8'));
+const unusedTerms = [...terms.categories, ...terms.tags].filter((t) => !usedTerms.has(t.name)).length;
+if (unusedTerms) fail(`src/data/terms.json lists ${unusedTerms} term(s) that no public post uses`);
 const byId = new Map(entries.filter((e) => e.wordpressId).map((e) => [e.wordpressId, e]));
 
 const idsFile = join(dist, 'wp-ids.json');
@@ -376,6 +433,8 @@ if (errors.length) {
   if (errors.length > shown.length) console.error(`... and ${errors.length - shown.length} more`);
   process.exit(1);
 }
+// Read by the deploy job: written last, once every check of this run passed.
+if (protectedChecked && process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, 'protected=checked\n');
 console.log(
   [
     `OK: ${htmlFiles.length} pages, ${linkCount} internal links and assets.`,
@@ -384,7 +443,7 @@ console.log(
       `${Object.values(absentCounts).reduce((a, b) => a + b, 0)} absent (${Object.entries(absentCounts)
         .map(([k, v]) => `${v} ${k}`)
         .join(', ')}), ${legacy.notReproduced.length} not reproduced.`,
-    `Protected posts: no file and none of ${pointers} paths in ${texts.length} files points to one; ${fingerprintReport}.`,
+    `${protectedReport[0].toUpperCase()}${protectedReport.slice(1)}.`,
     `Known defects already on WordPress: ${preExistingSeen.size} missing target(s), see docs/migration/parite.md.`,
     `Content: ${entries.length} entries in wp-ids.json, ${commentCount} comments on ${commentPosts.length} posts, ` +
       `${galleryCount} galleries with ${galleryImages} images.`,

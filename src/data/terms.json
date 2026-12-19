@@ -101,20 +101,6 @@
       "count": 2
     },
     {
-      "name": "bassin",
-      "slug": "bassin",
-      "permalink": "/tag/bassin/",
-      "taxonomy": "tag",
-      "count": 1
-    },
-    {
-      "name": "carpe",
-      "slug": "carpe",
-      "permalink": "/tag/carpe/",
-      "taxonomy": "tag",
-      "count": 1
-    },
-    {
       "name": "punaise",
       "slug": "punaise",
       "permalink": "/tag/punaise/",
@@ -157,13 +143,6 @@
       "count": 21
     },
     {
-      "name": "stress",
-      "slug": "stress",
-      "permalink": "/tag/stress/",
-      "taxonomy": "tag",
-      "count": 1
-    },
-    {
       "name": "ttv",
       "slug": "ttv",
       "permalink": "/tag/ttv/",
@@ -188,27 +167,6 @@
       "name": "serre",
       "slug": "serre",
       "permalink": "/tag/serre/",
-      "taxonomy": "tag",
-      "count": 1
-    },
-    {
-      "name": "poule d'eau",
-      "slug": "poule-deau",
-      "permalink": "/tag/poule-deau/",
-      "taxonomy": "tag",
-      "count": 1
-    },
-    {
-      "name": "canetons",
-      "slug": "canetons",
-      "permalink": "/tag/canetons/",
-      "taxonomy": "tag",
-      "count": 1
-    },
-    {
-      "name": "poussin d'eau",
-      "slug": "poussin-deau",
-      "permalink": "/tag/poussin-deau/",
       "taxonomy": "tag",
       "count": 1
     },
@@ -255,20 +213,6 @@
       "count": 2
     },
     {
-      "name": "terre",
-      "slug": "terre",
-      "permalink": "/tag/terre/",
-      "taxonomy": "tag",
-      "count": 1
-    },
-    {
-      "name": "larve",
-      "slug": "larve",
-      "permalink": "/tag/larve/",
-      "taxonomy": "tag",
-      "count": 1
-    },
-    {
       "name": "pissenlit",
       "slug": "pissenlit",
       "permalink": "/tag/pissenlit/",
@@ -300,20 +244,6 @@
       "name": "kiwi",
       "slug": "kiwi",
       "permalink": "/tag/kiwi/",
-      "taxonomy": "tag",
-      "count": 1
-    },
-    {
-      "name": "mariage",
-      "slug": "mariage",
-      "permalink": "/tag/mariage/",
-      "taxonomy": "tag",
-      "count": 1
-    },
-    {
-      "name": "faire part",
-      "slug": "faire-part",
-      "permalink": "/tag/faire-part/",
       "taxonomy": "tag",
       "count": 1
     },
@@ -388,13 +318,6 @@
       "count": 1
     },
     {
-      "name": "psychopathe",
-      "slug": "psychopathe",
-      "permalink": "/tag/psychopathe/",
-      "taxonomy": "tag",
-      "count": 1
-    },
-    {
       "name": "tutoriel",
       "slug": "tutoriel",
       "permalink": "/tag/tutoriel/",
@@ -449,20 +372,6 @@
       "permalink": "/tag/nubie/",
       "taxonomy": "tag",
       "count": 2
-    },
-    {
-      "name": "Lily",
-      "slug": "lily",
-      "permalink": "/tag/lily/",
-      "taxonomy": "tag",
-      "count": 1
-    },
-    {
-      "name": "blog",
-      "slug": "blog",
-      "permalink": "/tag/blog/",
-      "taxonomy": "tag",
-      "count": 1
     },
     {
       "name": "Australie",
@@ -640,27 +549,6 @@
       "count": 1
     },
     {
-      "name": "nocturne",
-      "slug": "nocturne",
-      "permalink": "/tag/nocturne/",
-      "taxonomy": "tag",
-      "count": 1
-    },
-    {
-      "name": "courses",
-      "slug": "courses",
-      "permalink": "/tag/courses/",
-      "taxonomy": "tag",
-      "count": 1
-    },
-    {
-      "name": "anecdote",
-      "slug": "anecdote",
-      "permalink": "/tag/anecdote/",
-      "taxonomy": "tag",
-      "count": 1
-    },
-    {
       "name": "église",
       "slug": "eglise",
       "permalink": "/tag/eglise/",
@@ -811,13 +699,6 @@
       "name": "forêt",
       "slug": "foret",
       "permalink": "/tag/foret/",
-      "taxonomy": "tag",
-      "count": 1
-    },
-    {
-      "name": "famille",
-      "slug": "famille",
-      "permalink": "/tag/famille/",
       "taxonomy": "tag",
       "count": 1
     },
