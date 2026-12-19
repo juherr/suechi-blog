@@ -101,8 +101,26 @@ jobs:
           cache: ${{ github.ref != 'refs/heads/main' }}
       - name: Install dependencies
         run: npm ci
+      # The browser cache is keyed on the exact Playwright version in the lock
+      # file. This job only runs tests and never feeds the deployment, and it
+      # restores no cache on main, so a pull request cannot poison what is published.
+      - name: Read the Playwright version
+        id: playwright
+        run: echo "version=$(node -p "require('@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
+      - name: Restore the Playwright browser
+        id: playwright-cache
+        if: github.ref != 'refs/heads/main'
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ runner.arch }}-${{ steps.playwright.outputs.version }}
       - name: Install Chromium
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
         run: npx playwright install --with-deps chromium
+      # The cached browser still needs its system libraries.
+      - name: Install Chromium system dependencies
+        if: steps.playwright-cache.outputs.cache-hit == 'true'
+        run: npx playwright install-deps chromium
       - name: Build
         run: npm run build
       - name: End-to-end and accessibility tests
