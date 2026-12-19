@@ -17,7 +17,7 @@ utilisateur).
 
 ## D2 — Erreurs html-validate connues dans le corpus historique
 
-- **Écart** : 1 443 erreurs html-validate dans 245 pages, toutes dans le HTML
+- **Écart** : 1 440 erreurs html-validate (1 443 au départ) dans 245 pages, toutes dans le HTML
   des articles importés de WordPress.
 - **Justification** : la consigne interdit de reformater le corpus dans ce
   chantier (ADR-0002).
