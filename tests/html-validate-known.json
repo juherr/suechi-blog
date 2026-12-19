@@ -1,0 +1,766 @@
+{
+ "/2008/12/03/les-fees/index.html": {
+  "wcag/h67": 1,
+  "no-implicit-close": 1
+ },
+ "/2008/12/04/egocentrisme-part-i/index.html": {
+  "wcag/h67": 1
+ },
+ "/2008/12/14/le-colorant-alimentaire/index.html": {
+  "wcag/h67": 1
+ },
+ "/2008/12/16/a-louest/index.html": {
+  "wcag/h67": 1,
+  "no-implicit-close": 1
+ },
+ "/2008/12/29/marche-de-nowel/index.html": {
+  "wcag/h30": 19
+ },
+ "/2009/01/12/le-parc-de-pourtales/index.html": {
+  "wcag/h30": 9
+ },
+ "/2009/01/13/le-parc-de-la-citadelle/index.html": {
+  "wcag/h30": 10
+ },
+ "/2009/01/15/parc-du-thabor-rennes-novembre-2008/index.html": {
+  "wcag/h30": 5
+ },
+ "/2009/02/10/les-cactus/index.html": {
+  "wcag/h37": 1
+ },
+ "/2009/02/26/sixties-et-pop-art/index.html": {
+  "wcag/h67": 1
+ },
+ "/2009/03/08/ma-vie-de-gaston-lagaffe/index.html": {
+  "wcag/h37": 1
+ },
+ "/2009/04/10/selestat-mars-2009/index.html": {
+  "wcag/h30": 12
+ },
+ "/2009/04/11/le-tabouret/index.html": {
+  "wcag/h37": 1
+ },
+ "/2009/05/11/plic-ploc/index.html": {
+  "wcag/h37": 1
+ },
+ "/2009/05/12/la-ptite-bete-qui-monte/index.html": {
+  "wcag/h37": 1
+ },
+ "/2009/05/29/traffic-in-the-sky/index.html": {
+  "wcag/h37": 15
+ },
+ "/2009/06/01/valmy-avril-2007/index.html": {
+  "wcag/h37": 4
+ },
+ "/2009/06/15/lac-blanc-lac-noir-octobre-2008/index.html": {
+  "wcag/h37": 3
+ },
+ "/2009/06/16/cathedrale-de-reims-mars-2008/index.html": {
+  "wcag/h37": 3
+ },
+ "/2009/06/22/ile-et-vilaine-mai-2007-part-1/index.html": {
+  "wcag/h30": 5
+ },
+ "/2009/06/22/ile-et-vilaine-mai-2007-part-2/index.html": {
+  "wcag/h30": 10
+ },
+ "/2009/06/22/ile-et-vilaine-mai-2007-part-3/index.html": {
+  "wcag/h67": 1,
+  "wcag/h30": 9
+ },
+ "/2009/06/22/ile-et-vilaine-mai-2007-part-4/index.html": {
+  "wcag/h67": 1,
+  "wcag/h30": 2
+ },
+ "/2009/06/23/lac-du-der-juillet-2007/index.html": {
+  "wcag/h67": 1,
+  "wcag/h30": 3,
+  "wcag/h37": 1
+ },
+ "/2009/06/30/bestioles/index.html": {
+  "wcag/h30": 8
+ },
+ "/2009/07/03/au-detour-de-nos-jardins/index.html": {
+  "wcag/h30": 32
+ },
+ "/2009/07/04/paris-mars-2007/index.html": {
+  "wcag/h30": 8
+ },
+ "/2009/07/05/remember/index.html": {
+  "wcag/h37": 1
+ },
+ "/2009/07/27/work-in-progress/index.html": {
+  "wcag/h37": 1
+ },
+ "/2009/07/28/le-jura/index.html": {
+  "wcag/h37": 7
+ },
+ "/2009/07/30/un-peu-de-fraicheur/index.html": {
+  "wcag/h37": 1
+ },
+ "/2009/08/18/vignoble-alsacien/index.html": {
+  "wcag/h30": 3
+ },
+ "/2009/09/18/vignoble-champenois-du-cote-de-verzy-septembre-2007/index.html": {
+  "deprecated": 1,
+  "element-permitted-content": 1,
+  "wcag/h30": 10
+ },
+ "/2009/09/20/chateau-du-haut-barr-mars-2009/index.html": {
+  "wcag/h30": 6
+ },
+ "/2009/09/22/cats-story/index.html": {
+  "wcag/h30": 13
+ },
+ "/2009/09/24/chateau-du-haut-koenigsbourg-mai-2007/index.html": {
+  "wcag/h30": 7
+ },
+ "/2009/11/04/kenya-oct-2009-part-1-depart-et-debut-du-sejour/index.html": {
+  "no-implicit-close": 1
+ },
+ "/2009/11/05/kenya-oct-2009-part-2-le-tsavo-est/index.html": {
+  "wcag/h30": 40
+ },
+ "/2009/11/06/kenya-oct-2009-part-3-le-tsavo-ouest/index.html": {
+  "wcag/h30": 20
+ },
+ "/2009/11/09/kenya-oct-2009-part-4-kimana/index.html": {
+  "wcag/h30": 35
+ },
+ "/2009/11/12/kenya-oct-2009-part-5-masai-mara/index.html": {
+  "wcag/h30": 42
+ },
+ "/2009/11/19/des-tableaux/index.html": {
+  "wcag/h37": 1
+ },
+ "/2009/12/07/egocentrisme/index.html": {
+  "wcag/h37": 1
+ },
+ "/2009/12/18/jardin-des-papillons/index.html": {
+  "wcag/h67": 45
+ },
+ "/2010/01/04/lecon-n°-1-ne-pas-faire-confiance-a-la-poste/index.html": {
+  "wcag/h37": 1
+ },
+ "/2010/01/09/polaroid/index.html": {
+  "wcag/h37": 1
+ },
+ "/2010/01/11/paint/index.html": {
+  "wcag/h37": 1
+ },
+ "/2010/01/15/tableau-du-matin/index.html": {
+  "wcag/h37": 1
+ },
+ "/2010/03/03/le-petit-dernier/index.html": {
+  "wcag/h37": 1
+ },
+ "/2010/03/16/du-bout-des-pinceaux/index.html": {
+  "wcag/h37": 3
+ },
+ "/2010/04/28/ca-y-est-jai-craque/index.html": {
+  "wcag/h67": 1
+ },
+ "/2010/05/17/coquelicots/index.html": {
+  "wcag/h67": 1
+ },
+ "/2010/05/18/rouge-dore/index.html": {
+  "wcag/h67": 1
+ },
+ "/2010/05/22/tourbillon-vert/index.html": {
+  "wcag/h67": 1
+ },
+ "/2010/05/24/rajasthan-jour2-delhi/index.html": {
+  "wcag/h67": 31
+ },
+ "/2010/06/04/rajasthan-udaipur-6-avril-2010/index.html": {
+  "wcag/h67": 55
+ },
+ "/2010/06/13/essais-macro/index.html": {
+  "wcag/h67": 4
+ },
+ "/2010/06/23/rajasthan-route-vers-jodhpur-7-avril-2010/index.html": {
+  "wcag/h67": 36
+ },
+ "/2010/07/19/rajasthan-de-jodhpur-a-roopangarh-8-avril-2010/index.html": {
+  "wcag/h67": 33,
+  "wcag/h30": 1
+ },
+ "/2010/07/20/libellul/index.html": {
+  "wcag/h67": 1,
+  "wcag/h30": 1
+ },
+ "/2010/07/25/rajasthan-de-roopangarh-a-jaipur-9-avril-2010/index.html": {
+  "wcag/h67": 38
+ },
+ "/2010/07/29/la-coquine/index.html": {
+  "wcag/h67": 1
+ },
+ "/2010/09/13/la-barque/index.html": {
+  "wcag/h67": 1
+ },
+ "/2010/10/02/papillons-et-lavande/index.html": {
+  "wcag/h67": 1
+ },
+ "/2010/10/19/rajasthan-jaipur-10-avril-2010/index.html": {
+  "wcag/h67": 52,
+  "wcag/h30": 26
+ },
+ "/2010/11/03/macro-sauterelles/index.html": {
+  "wcag/h67": 1
+ },
+ "/2010/11/07/la-ferme-p/index.html": {
+  "wcag/h67": 1
+ },
+ "/2010/11/10/au-piquet/index.html": {
+  "wcag/h67": 1
+ },
+ "/2010/11/18/grenouille/index.html": {
+  "wcag/h67": 1
+ },
+ "/2010/12/04/dans-les-champs/index.html": {
+  "wcag/h67": 4
+ },
+ "/2011/01/08/noel-dantan/index.html": {
+  "wcag/h67": 1
+ },
+ "/2011/01/09/les-oiseaux-mesange-en-hiver/index.html": {
+  "wcag/h67": 1
+ },
+ "/2011/01/11/rajasthan-de-jaipur-a-agra-dimanche-11-avril-2010/index.html": {
+  "wcag/h67": 30
+ },
+ "/2011/01/12/rajasthan-dagra-a-delhi-lundi-12-avril-la-fin-du-voyage/index.html": {
+  "no-implicit-close": 1,
+  "wcag/h67": 10
+ },
+ "/2011/01/13/les-oiseaux/index.html": {
+  "wcag/h67": 1
+ },
+ "/2011/01/16/incandescence/index.html": {
+  "wcag/h67": 1
+ },
+ "/2011/01/17/orchid/index.html": {
+  "wcag/h67": 1
+ },
+ "/2011/01/19/les-eperons-de-saint-malo/index.html": {
+  "wcag/h67": 1
+ },
+ "/2011/01/21/un-grain/index.html": {
+  "wcag/h67": 2
+ },
+ "/2011/01/27/les-oiseaux-la-sitelle/index.html": {
+  "wcag/h67": 1
+ },
+ "/2011/01/29/leffet-lomo/index.html": {
+  "wcag/h67": 1,
+  "no-implicit-close": 1
+ },
+ "/2011/02/05/un-signe-de-deprime/index.html": {
+  "wcag/h30": 1,
+  "wcag/h67": 1
+ },
+ "/2011/02/13/repos/index.html": {
+  "wcag/h67": 1
+ },
+ "/2011/02/14/saint-cretin/index.html": {
+  "wcag/h67": 1
+ },
+ "/2011/02/20/parenthese/index.html": {
+  "wcag/h67": 1
+ },
+ "/2011/02/23/matins-divers/index.html": {
+  "wcag/h67": 1
+ },
+ "/2011/02/26/les-oiseaux-les-canards-insolites/index.html": {
+  "wcag/h67": 1
+ },
+ "/2011/03/01/des-plaisirs-simples/index.html": {
+  "wcag/h67": 1
+ },
+ "/2011/03/02/les-oiseaux-loie-de-guinee/index.html": {
+  "wcag/h67": 1
+ },
+ "/2011/03/07/les-oiseaux-le-geai/index.html": {
+  "wcag/h67": 1
+ },
+ "/2011/03/08/my-sweet-teddy-bear/index.html": {
+  "wcag/h67": 1
+ },
+ "/2011/03/21/insolite-drole-de-kiwi/index.html": {
+  "wcag/h67": 1
+ },
+ "/2011/04/02/renaissance/index.html": {
+  "wcag/h67": 1
+ },
+ "/2011/04/03/coucou/index.html": {
+  "wcag/h67": 1
+ },
+ "/2011/04/05/photo-mystere/index.html": {
+  "wcag/h67": 1
+ },
+ "/2011/04/07/mon-petit-jardinier/index.html": {
+  "wcag/h67": 1
+ },
+ "/2011/04/10/petites-annonces/index.html": {
+  "wcag/h67": 1
+ },
+ "/2011/04/12/nostalgie/index.html": {
+  "wcag/h67": 1
+ },
+ "/2011/04/19/longue-vie-aux-spams/index.html": {
+  "wcag/h30": 1,
+  "wcag/h67": 1
+ },
+ "/2011/04/21/dandelion/index.html": {
+  "wcag/h67": 1
+ },
+ "/2011/04/24/joyeuses-paques/index.html": {
+  "wcag/h67": 1
+ },
+ "/2011/05/03/dentelle-vegetale/index.html": {
+  "wcag/h67": 1
+ },
+ "/2011/05/06/des-pages/index.html": {
+  "wcag/h67": 1
+ },
+ "/2011/05/08/alsace/index.html": {
+  "wcag/h67": 1
+ },
+ "/2011/05/11/cache-cache/index.html": {
+  "wcag/h67": 1
+ },
+ "/2011/05/11/sm/index.html": {
+  "wcag/h67": 1
+ },
+ "/2011/05/12/tuto-photoshop-cs4-leffet-lomo-en-3-clics/index.html": {
+  "wcag/h67": 5
+ },
+ "/2011/05/13/ladybug/index.html": {
+  "wcag/h67": 1
+ },
+ "/2011/05/15/miam/index.html": {
+  "wcag/h67": 1
+ },
+ "/2011/05/19/en-courses/index.html": {
+  "wcag/h67": 1
+ },
+ "/2011/05/21/punaise/index.html": {
+  "wcag/h67": 1
+ },
+ "/2011/05/23/sequence-humoristique/index.html": {
+  "wcag/h67": 2,
+  "no-implicit-close": 1
+ },
+ "/2011/05/24/tuto-photoshop-cs4-le-ttv/index.html": {
+  "wcag/h67": 7,
+  "no-implicit-close": 1
+ },
+ "/2011/05/28/mauvaise-pub/index.html": {
+  "wcag/h67": 1
+ },
+ "/2011/05/31/histoire-de-pomper/index.html": {
+  "wcag/h67": 1
+ },
+ "/2011/05/31/retour-de-vacances-2/index.html": {
+  "wcag/h67": 2
+ },
+ "/2011/06/02/punaise-poilue/index.html": {
+  "wcag/h67": 1
+ },
+ "/2011/06/06/escapade-entre-kaysersberg-et-ribeauville/index.html": {
+  "wcag/h67": 39
+ },
+ "/2011/06/08/bugatti/index.html": {
+  "wcag/h67": 1
+ },
+ "/2011/06/17/lautre-jour-au-jardin-des-papillons/index.html": {
+  "wcag/h67": 1
+ },
+ "/2011/06/20/lavande/index.html": {
+  "wcag/h67": 1
+ },
+ "/2011/06/22/un-probleme-epineux/index.html": {
+  "wcag/h67": 1
+ },
+ "/2011/06/24/la-rencontre/index.html": {
+  "wcag/h67": 1
+ },
+ "/2011/06/25/egypte-j1-depart-pour-louxor/index.html": {
+  "wcag/h67": 8,
+  "no-implicit-close": 1
+ },
+ "/2011/06/28/un-marque-page-des-marque-pages/index.html": {
+  "wcag/h67": 10
+ },
+ "/2011/06/29/egypte-j2-edfou/index.html": {
+  "wcag/h67": 21
+ },
+ "/2011/07/02/jolie-demoiselle-acrobate/index.html": {
+  "wcag/h67": 1
+ },
+ "/2011/07/04/egypte-j3-assouan/index.html": {
+  "wcag/h67": 46
+ },
+ "/2011/07/05/elevage/index.html": {
+  "wcag/h67": 1
+ },
+ "/2011/07/08/lezard/index.html": {
+  "wcag/h67": 1
+ },
+ "/2011/07/10/egypte-j4-assouan/index.html": {
+  "wcag/h67": 11
+ },
+ "/2011/07/11/les-hautes-herbes/index.html": {
+  "wcag/h67": 1
+ },
+ "/2011/07/15/les-interdits/index.html": {
+  "wcag/h67": 1
+ },
+ "/2011/07/19/histoire-de-meteo/index.html": {
+  "wcag/h67": 2
+ },
+ "/2011/07/21/egypte-j5-assouan-et-kom-ombo-partie-1/index.html": {
+  "wcag/h67": 30,
+  "attribute-allowed-values": 1
+ },
+ "/2011/07/25/egypte-j5-assouan-et-kom-ombo-partie-2/index.html": {
+  "wcag/h67": 29
+ },
+ "/2011/07/29/egypte-j6-louxor/index.html": {
+  "wcag/h67": 39
+ },
+ "/2011/08/03/punaise-encore/index.html": {
+  "wcag/h67": 1
+ },
+ "/2011/08/07/petit-visiteur/index.html": {
+  "wcag/h67": 1
+ },
+ "/2011/08/12/acrobaties/index.html": {
+  "wcag/h67": 1
+ },
+ "/2011/08/14/indiscretion/index.html": {
+  "wcag/h67": 1
+ },
+ "/2011/08/25/champipi/index.html": {
+  "wcag/h67": 1
+ },
+ "/2011/08/28/rosheim/index.html": {
+  "wcag/h67": 1
+ },
+ "/2011/09/12/overbookee/index.html": {
+  "wcag/h67": 1
+ },
+ "/2011/10/19/miam-2/index.html": {
+  "wcag/h67": 1
+ },
+ "/2011/10/23/automne/index.html": {
+  "wcag/h67": 1
+ },
+ "/2011/10/26/croisiere-en-egypte-mai-2011/index.html": {
+  "wcag/h67": 8
+ },
+ "/2011/10/26/egypte-j7-et-j8-louxor/index.html": {
+  "wcag/h67": 22
+ },
+ "/2011/10/28/perles-de-rosee/index.html": {
+  "wcag/h67": 1
+ },
+ "/2011/10/30/perles-de-rosee-bis/index.html": {
+  "wcag/h67": 1
+ },
+ "/2011/10/31/happy-halloween/index.html": {
+  "wcag/h67": 1
+ },
+ "/2011/11/02/repos-2/index.html": {
+  "wcag/h67": 1
+ },
+ "/2011/12/01/avent-avent-avant-quoi/index.html": {
+  "wcag/h67": 1
+ },
+ "/2011/12/03/j-22-candy-cane/index.html": {
+  "wcag/h67": 1
+ },
+ "/2011/12/05/j-19-casse-noisette/index.html": {
+  "wcag/h67": 1
+ },
+ "/2011/12/08/j-16/index.html": {
+  "wcag/h67": 1
+ },
+ "/2011/12/09/j-15/index.html": {
+  "wcag/h67": 1
+ },
+ "/2011/12/10/j-16-patchwork-et-deco/index.html": {
+  "wcag/h67": 1
+ },
+ "/2011/12/13/j-11/index.html": {
+  "wcag/h67": 1
+ },
+ "/2011/12/14/j-8/index.html": {
+  "wcag/h67": 1
+ },
+ "/2011/12/16/j-10/index.html": {
+  "wcag/h67": 1
+ },
+ "/2011/12/18/j-6/index.html": {
+  "wcag/h67": 1
+ },
+ "/2011/12/19/j-5/index.html": {
+  "wcag/h67": 1
+ },
+ "/2011/12/20/j-4/index.html": {
+  "wcag/h67": 1
+ },
+ "/2011/12/21/cretin-de-noel/index.html": {
+  "element-required-attributes": 1,
+  "no-deprecated-attr": 1
+ },
+ "/2011/12/21/j-2/index.html": {
+  "wcag/h67": 1
+ },
+ "/2011/12/22/j-3/index.html": {
+  "wcag/h67": 1
+ },
+ "/2011/12/23/j-1/index.html": {
+  "wcag/h67": 1,
+  "no-implicit-close": 1
+ },
+ "/2011/12/24/jour-j-reveillonnez/index.html": {
+  "wcag/h67": 1,
+  "element-required-attributes": 1,
+  "no-deprecated-attr": 2
+ },
+ "/2011/12/29/calendrier-macro-2012/index.html": {
+  "wcag/h67": 12
+ },
+ "/2011/12/30/cierges/index.html": {
+  "wcag/h67": 1
+ },
+ "/2012/01/05/serrure/index.html": {
+  "wcag/h67": 1
+ },
+ "/2012/01/07/retro/index.html": {
+  "wcag/h67": 1
+ },
+ "/2012/01/08/1-direction-projet-photo-52/index.html": {
+  "wcag/h67": 1
+ },
+ "/2012/01/08/chevauchee-fantastique/index.html": {
+  "wcag/h67": 1
+ },
+ "/2012/01/08/meteo-2/index.html": {
+  "wcag/h67": 2,
+  "no-implicit-close": 1
+ },
+ "/2012/01/09/cher-boss/index.html": {
+  "wcag/h67": 1
+ },
+ "/2012/01/10/ad-majorem-caneli-gloriam/index.html": {
+  "wcag/h67": 1
+ },
+ "/2012/01/11/antique/index.html": {
+  "wcag/h67": 1
+ },
+ "/2012/01/12/fanes/index.html": {
+  "wcag/h67": 1
+ },
+ "/2012/01/13/bourgeon/index.html": {
+  "wcag/h67": 1
+ },
+ "/2012/01/15/projet-photo-52-2-resolution/index.html": {
+  "wcag/h67": 2
+ },
+ "/2012/01/22/projet-photo-52-3-gourmandise/index.html": {
+  "wcag/h67": 2
+ },
+ "/2012/01/28/fleur-dhiver/index.html": {
+  "wcag/h67": 1
+ },
+ "/2012/01/29/projet-photo-52-4-avarice/index.html": {
+  "wcag/h67": 1
+ },
+ "/2012/01/30/ferme/index.html": {
+  "wcag/h67": 1
+ },
+ "/2012/02/04/projet-photo-52-5-perspective/index.html": {
+  "wcag/h67": 3
+ },
+ "/2012/02/12/projet-photo-52-6-briller/index.html": {
+  "wcag/h67": 1
+ },
+ "/2012/02/13/projet-photo-52-6-briller-bis/index.html": {
+  "wcag/h67": 10,
+  "no-implicit-close": 1
+ },
+ "/2012/02/19/projet-photo-52-7-voler/index.html": {
+  "wcag/h67": 1
+ },
+ "/2012/02/26/pancakes-du-gouter-de-dimanche/index.html": {
+  "wcag/h67": 1
+ },
+ "/2012/02/27/projet-photo-52-8-lumiere/index.html": {
+  "wcag/h67": 1
+ },
+ "/2012/03/02/music-morning-playlist/index.html": {
+  "element-required-attributes": 1,
+  "no-deprecated-attr": 2
+ },
+ "/2012/03/02/rosee/index.html": {
+  "wcag/h67": 1
+ },
+ "/2012/03/04/projet-photo-52-9-trois/index.html": {
+  "wcag/h67": 1
+ },
+ "/2012/03/11/projet-photo-52-10-geometrie/index.html": {
+  "wcag/h67": 1
+ },
+ "/2012/03/18/projet-photo-52-11-bleu/index.html": {
+  "wcag/h67": 2
+ },
+ "/2012/04/01/projet-photo-52-12-autoportrait/index.html": {
+  "wcag/h67": 1
+ },
+ "/2012/04/01/projet-photo-52-13-douceur/index.html": {
+  "wcag/h67": 1
+ },
+ "/2012/04/02/projet-photo-52-14-printemps/index.html": {
+  "wcag/h67": 1
+ },
+ "/2012/05/01/projet-photo-52-15-verre-2/index.html": {
+  "wcag/h67": 1
+ },
+ "/2012/05/01/projet-photo-52-16-paresse-2/index.html": {
+  "wcag/h67": 1
+ },
+ "/2012/05/01/projet-photo-52-17-tourner-2/index.html": {
+  "wcag/h67": 1
+ },
+ "/2012/05/13/projet-photo-52-18-ciel/index.html": {
+  "wcag/h67": 1
+ },
+ "/2012/05/13/projet-photo-52-19-naturel/index.html": {
+  "wcag/h67": 1
+ },
+ "/2012/05/27/green-island/index.html": {
+  "wcag/h67": 1
+ },
+ "/2012/05/27/projet-photo-52-21-chocolat/index.html": {
+  "wcag/h67": 1
+ },
+ "/2012/06/03/projet-photo-52-22-noir-et-blanc/index.html": {
+  "wcag/h67": 6
+ },
+ "/2012/06/10/projet-photo-52-23-ecriture/index.html": {
+  "wcag/h67": 1
+ },
+ "/2012/06/17/projet-photo-52-24-beaute/index.html": {
+  "wcag/h67": 1
+ },
+ "/2012/06/19/projet-photo-52-25-musique/index.html": {
+  "wcag/h67": 1
+ },
+ "/2012/06/27/promnons-nous/index.html": {
+  "wcag/h67": 1
+ },
+ "/2012/07/07/projet-photo-52-27-chaud/index.html": {
+  "wcag/h67": 2
+ },
+ "/2012/07/11/the-watcher/index.html": {
+  "wcag/h67": 1
+ },
+ "/2012/07/14/projet-photo-52-28-dans-la-rue/index.html": {
+  "wcag/h67": 1
+ },
+ "/2012/07/26/projet-photo-52-29-celebration/index.html": {
+  "wcag/h67": 1
+ },
+ "/2012/07/29/projet-photo-52-30-contre-plongee/index.html": {
+  "wcag/h67": 1
+ },
+ "/2012/08/13/projet-photo-52-32-clair-obscur/index.html": {
+  "wcag/h67": 1
+ },
+ "/2012/08/17/geek-cookie/index.html": {
+  "wcag/h67": 1
+ },
+ "/2012/11/12/brouillard/index.html": {
+  "wcag/h67": 1
+ },
+ "/2012/11/19/projet-photo-52-34-simplicite/index.html": {
+  "wcag/h67": 1
+ },
+ "/2012/11/23/projet-photo-52-35-ecole/index.html": {
+  "wcag/h67": 1
+ },
+ "/2012/11/24/projet-photo-52-36-cache/index.html": {
+  "wcag/h67": 1
+ },
+ "/2012/12/03/projet-photo-52-37-vetement/index.html": {
+  "wcag/h67": 2
+ },
+ "/2012/12/04/projet-photo-52-38-orgueil/index.html": {
+  "wcag/h67": 1
+ },
+ "/2012/12/05/projet-photo-52-39-plongee/index.html": {
+  "wcag/h67": 1
+ },
+ "/2012/12/05/projet-photo-52-40-melange/index.html": {
+  "wcag/h67": 1
+ },
+ "/2012/12/06/projet-photo-52-41-repas/index.html": {
+  "wcag/h67": 1
+ },
+ "/2012/12/07/projet-photo-52-42-automne/index.html": {
+  "wcag/h67": 1
+ },
+ "/2012/12/07/projet-photo-52-43-rose/index.html": {
+  "wcag/h67": 1
+ },
+ "/2012/12/12/projet-photo-52-45-luxure/index.html": {
+  "wcag/h67": 3,
+  "no-implicit-close": 1
+ },
+ "/2012/12/13/projet-photo-52-44-nuit/index.html": {
+  "wcag/h67": 1
+ },
+ "/2012/12/13/projet-photo-52-46-envie/index.html": {
+  "wcag/h67": 1
+ },
+ "/2012/12/14/projet-photo-52-47-motif/index.html": {
+  "wcag/h67": 1
+ },
+ "/2012/12/14/projet-photo-52-48-boisson/index.html": {
+  "wcag/h67": 1
+ },
+ "/2012/12/16/projet-photo-52-50-jouets/index.html": {
+  "no-implicit-close": 1
+ },
+ "/2013/04/05/australia-2012/index.html": {
+  "no-implicit-close": 1
+ },
+ "/2013/04/07/australie-2012-6-7-avril-2012-paris-hong-kong-sydney/index.html": {
+  "no-implicit-close": 1
+ },
+ "/2014/01/26/ppr-2014-04-dans-le-detail/index.html": {
+  "no-implicit-close": 1
+ },
+ "/2014/02/16/australia-12-avril-2012-wilsons-promontory/index.html": {
+  "no-implicit-close": 3,
+  "close-order": 15,
+  "element-permitted-content": 183
+ },
+ "/2014/04/11/douceur/index.html": {
+  "no-implicit-close": 1
+ },
+ "/2014/05/09/australia-22-avril-2012-green-island/index.html": {
+  "no-implicit-close": 1
+ },
+ "/2014/05/18/ppr-2014-20-noir-et-blanc/index.html": {
+  "no-implicit-close": 1
+ },
+ "/2014/06/05/australia-24-avril-2012-palm-cove/index.html": {
+  "no-implicit-close": 1
+ },
+ "/les-voyages/index.html": {
+  "no-implicit-close": 2
+ }
+}

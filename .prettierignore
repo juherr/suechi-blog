@@ -14,3 +14,5 @@ src/data/comments/
 src/data/terms.json
 src/data/thumbs.json
 public/
+# Written by scripts/validate-html.mjs --update
+tests/html-validate-known.json
