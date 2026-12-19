@@ -7,7 +7,8 @@ sur GitHub Pages.
 ## Profil L1
 
 Ce dépôt relève du profil **Astro Site L1** : site statique, sans backend,
-sans secret, sans donnée personnelle dans le dépôt. Les seuls services tiers
+sans secret dans le dépôt (le seul secret Actions est la clé des empreintes des
+articles protégés), sans donnée personnelle dans le dépôt. Les seuls services tiers
 sont Giscus (nouveaux commentaires, sur GitHub Discussions) et, s'il est un
 jour configuré, GoatCounter (`src/data/site.json`, champ `services`).
 

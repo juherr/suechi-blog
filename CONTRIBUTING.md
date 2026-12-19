@@ -68,5 +68,8 @@ Ces réglages se font dans GitHub, pas dans le code :
 - Environnement `github-pages` : déploiement depuis `main` seulement.
 - Alertes Dependabot, mises à jour de sécurité, code scanning (CodeQL) et
   signalement privé des vulnérabilités activés.
+- Secret Actions `PROTECTED_FINGERPRINT_KEY` : la clé des empreintes des
+  articles protégés (`docs/migration/parite.md`), la même que sur le Mac de
+  Julien. Sans lui, un push vers `main` échoue.
 - Variable de dépôt `SITE_ENV` : absente (préproduction) jusqu'à la bascule
   DNS, puis `production` (voir `docs/migration/bascule-dns.md`).

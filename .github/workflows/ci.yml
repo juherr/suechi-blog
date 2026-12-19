@@ -62,6 +62,11 @@ jobs:
       # Links, anchors, the old WordPress URLs, comments and galleries (tests/legacy-urls.json).
       - name: Site and WordPress parity checks
         run: npm run test:site
+        env:
+          # Key of the protected-post fingerprints (scripts/lib/fingerprint.ts).
+          # Absent on Dependabot pull requests: the check then says "not
+          # checked", and a push to main fails without it.
+          PROTECTED_FINGERPRINT_KEY: ${{ secrets.PROTECTED_FINGERPRINT_KEY }}
       - name: Known vulnerabilities (high and critical)
         run: npm run audit
       # The site that passed the checks above is the one that gets published.

@@ -83,25 +83,42 @@ Content: 357 entries in wp-ids.json, 677 comments on 175 posts, 66 galleries wit
 
 ### Ce que le contrôle garantit pour les articles protégés
 
-Les adresses empreintées garantissent qu'aucune page d'article protégé n'est
-publiée et que rien ne pointe vers une telle adresse. Elles ne disent rien du
-**texte** : un passage copié dans un autre article, une page ou l'index de
-recherche ne serait pas vu. Pour cela, `test:site` lit, s'il existe,
-`tests/protected-fingerprints.json` : des empreintes SHA-256 tronquées de
-suites de 8 mots des articles protégés (une suite sur quatre, donc tout
-passage copié de 11 mots ou plus est trouvé). Le fichier ne contient ni
-texte, ni titre, ni adresse ; les suites qui existent aussi dans les articles
-ou commentaires publics sont écartées.
+`test:site` lit `tests/protected-fingerprints.json`, fait sur le Mac de
+Julien depuis le projet privé :
 
-Le fichier se fait sur le Mac de Julien, depuis le clone du dépôt :
+- `paths` : les adresses des 51 articles protégés, des étiquettes qu'ils
+  étaient seuls à utiliser et des archives par date qu'ils étaient seuls à
+  remplir. Aucune ne doit être construite, et rien dans `dist/` (liens, plans
+  du site, flux, `/wp-ids.json`, index de recherche) ne doit pointer vers un
+  article protégé ;
+- `shingles` : des empreintes de suites de 8 mots de leur texte (une suite
+  sur quatre, donc tout passage copié de 11 mots ou plus est trouvé). Les
+  suites qui existent aussi dans les articles ou commentaires publics sont
+  écartées.
+
+Tout est haché en **HMAC-SHA256 avec une clé secrète**,
+`PROTECTED_FINGERPRINT_KEY`, gardée sur le Mac de Julien et dans les secrets
+du dépôt. Sans la clé, le fichier public ne permet pas de tester une phrase ou
+un titre deviné (décision de Julien, 2026-12-19). En contrepartie :
+
+- sans la clé (exécution locale, PR Dependabot), `test:site` écrit « protected
+  posts: not checked » ;
+- sur un push vers `main`, c'est-à-dire le site publié, l'absence de clé fait
+  échouer la CI ;
+- changer de clé oblige à refaire le fichier.
+
+`src/data/terms.json` est public lui aussi : `test:site` vérifie qu'il ne
+nomme que des catégories et étiquettes d'articles publics.
+
+Le fichier se fait sur le Mac de Julien, depuis un clone du dépôt, avec la
+clé dans l'environnement :
 
 ```sh
-node scripts/fingerprint-protected.mjs ~/Projects/Perso/sue-chi-prive/src/content/posts
-npm run build && npm run test:site
+PROTECTED_FINGERPRINT_KEY=... node scripts/fingerprint-protected.mjs ~/Projects/Perso/sue-chi-prive
+npm run build && PROTECTED_FINGERPRINT_KEY=... npm run test:site
 ```
 
-puis on committe `tests/protected-fingerprints.json`. Tant qu'il est absent,
-`test:site` l'écrit (« protected text: not checked »).
+puis on committe `tests/protected-fingerprints.json`.
 
 ## Échantillon comparé à la main
 
