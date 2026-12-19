@@ -1,12 +1,18 @@
 # Migration notes
 
+> Kept as a history of the migration. Lines marked **Update** correct what
+> changed later; the current state of WordPress parity is in
+> `docs/migration/parite.md`.
+
 Converted from https://blog.sue-chi.fr using its public REST API (https://blog.sue-chi.fr/wp-json/).
 
 ## What came across
 
 - **Published posts and pages (405 posts, 3 pages).** As Markdown files with title, date, last update, slug, categories, tags, excerpt and featured image in the frontmatter. Blocks that don't convert cleanly are kept as HTML, not dropped.
+  **Update:** 354 posts are published; the 51 password-protected ones were removed (see below).
 - **Images stored on your site (1421 images).** Downloaded into the project at the same /wp-content/uploads/ path and re-linked. Images hosted on another domain keep loading from there.
 - **Your URLs.** Every post and page is built at the path it has today. Plain `?p=123` and `?page_id=45` links are sent to the right post by the home page (GitHub Pages has no server-side redirects).
+  **Update:** old comment links (`/post/comment-page-1/#comment-N`) and pages past the end of an archive are sent on by the 404 page; see `docs/migration/redirections.md`.
 - **Category and tag archives.** Rebuilt at their current paths, listing the posts in each.
 - **RSS feed and sitemap.** Generated on every build. The feed is also written at the old /feed/ address.
 
@@ -14,10 +20,14 @@ Converted from https://blog.sue-chi.fr using its public REST API (https://blog.s
 
 - **Your WordPress database.** Only what the public REST API shows is read; the database is never copied. Settings, plugin data and anything not published stay in WordPress. Keep a backup before you shut it down.
 - **Comments (811 comments).** Comments are not converted. Export them from WordPress (Tools, then Export) if you want to keep them, and add a comment service to the new site if you want new ones.
+  **Update:** the 677 public comments were migrated later, read-only and threaded (see "Comments" below); Giscus can take new ones.
 - **Drafts, private, scheduled and password-protected posts.** Only what anyone can read publicly comes across. Copy unpublished posts across by hand.
 - **Forms, search, shops and logins.** The new site is static: no PHP runs. Contact forms, site search, carts and member areas stop working; replace them with a form or search service, or keep WordPress for those parts.
+  **Update:** site search exists, built at build time by Pagefind (`/search/`, and old `/?s=` links go there).
 - **Shortcodes and plugin output.** The converter saves the HTML WordPress renders. Shortcodes from inactive plugins show up as plain text like [gallery]; page-builder layouts are kept as HTML and look plainer without the theme.
+  **Update:** the 66 `[gallery]` shortcodes are rendered as galleries (380 images), checked by `npm run test:site`.
 - **Your theme, menus and widgets.** The REST API does not expose them. The project ships a plain, readable layout and a menu built from your top-level pages; restyle it in src/layouts/Base.astro.
+  **Update:** the Spun theme, its menu and widgets were ported (see "Theme and content" below).
 - **Secrets, API keys and auth settings.** Nothing from wp-config.php, plugin settings or logins is read. Re-enter any analytics or service keys the new site needs, and users and passwords do not carry over.
 - **Your domain and DNS.** Your domain keeps pointing at WordPress until you change the DNS record yourself.
 
