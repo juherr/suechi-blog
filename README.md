@@ -23,6 +23,7 @@ npx astro preview  # sert dist/ (la recherche ne marche qu'après un build)
 npm run verify     # les contrôles qui suivent, dans cet ordre (ni format ni audit)
 npm run check      # types : astro check, TypeScript strict
 npm run lint       # ESLint (astro, typescript-eslint, jsx-a11y) et Prettier
+npm run check:adr  # décisions de docs/adr conformes à Structured MADR
 npm run test:unit  # Vitest : commentaires, dates, pagination, liens d'images
 npm run build      # génère les vignettes, puis le site (échoue sans vignettes)
 npm run test:thumbs  # chaque vignette générée est affichée et présente dans dist/
@@ -107,3 +108,12 @@ Chacun reste désactivé tant que ses réglages sont vides.
 
 La recherche (Pagefind) ne demande aucun service : l'index est construit à
 chaque `npm run build`.
+
+## Documentation et gouvernance
+
+- [AGENTS.md](AGENTS.md) : ce qu'un agent peut et ne peut pas faire, commandes de validation.
+- [CONTRIBUTING.md](CONTRIBUTING.md) : déroulé d'une modification, vérifications manuelles d'accessibilité, réglages GitHub attendus.
+- [SECURITY.md](SECURITY.md) : signaler une vulnérabilité.
+- [PROPRIETE-INTELLECTUELLE.md](PROPRIETE-INTELLECTUELLE.md) : droits sur les contenus, le thème et les polices.
+- [DEROGATIONS.md](DEROGATIONS.md) : écarts assumés au standard, avec leur date de revue.
+- [CHANGELOG.md](CHANGELOG.md), [docs/adr/](docs/adr/) (décisions), [docs/seo.md](docs/seo.md), [docs/migration/](docs/migration/).
