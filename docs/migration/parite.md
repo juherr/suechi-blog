@@ -114,7 +114,7 @@ un titre deviné (décision de Julien, 2026-12-19). En contrepartie :
   clé : il ajoute dans `dist/` une fausse page « protégée », un lien vers elle
   et son texte, ajoute leurs empreintes à une copie du fichier, et exige que
   `test:site` signale les trois fuites. La page est retirée ensuite ;
-- le fichier garde `keyCheck`, le HMAC d'un texte fixe : si la clé en service
+- le fichier garde `witness`, le HMAC d'un texte fixe : si la clé en service
   n'est pas celle qui a fait le fichier (rotation, retour en arrière), les
   comparaisons ne trouveraient rien et le site paraîtrait propre. `test:site`
   échoue alors au lieu d'annoncer un contrôle réussi ;

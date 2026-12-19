@@ -29,7 +29,7 @@ import { appendFileSync, existsSync, readFileSync, readdirSync, statSync } from 
 import { gunzipSync } from 'node:zlib';
 import { notFoundRedirect } from '../src/lib/legacy.ts';
 import { distPath } from './lib/dist-path.ts';
-import { fingerprintKey, htmlToText, KEY_VARIABLE, keyCheck, keyedHash, shingleHashes } from './lib/fingerprint.ts';
+import { fingerprintKey, htmlToText, KEY_VARIABLE, keyWitness, keyedHash, shingleHashes } from './lib/fingerprint.ts';
 import { join, relative, sep } from 'node:path';
 
 const root = new URL('..', import.meta.url).pathname;
@@ -217,7 +217,7 @@ else if (!key) {
     console.log(
       `::warning title=Protected posts not checked::${KEY_VARIABLE} is not set: a green run does not prove that they are absent.`,
     );
-} else if (JSON.parse(readFileSync(fingerprintFile, 'utf8')).keyCheck !== keyCheck(key)) {
+} else if (JSON.parse(readFileSync(fingerprintFile, 'utf8')).witness !== keyWitness(key)) {
   // Another key would find nothing and report a clean site (rotation, rollback).
   fail(
     `${KEY_VARIABLE} is not the key that made tests/protected-fingerprints.json: regenerate the file or fix the secret`,

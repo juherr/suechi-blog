@@ -63,7 +63,7 @@ export const keyedHash = (key: string, text: string) => createHmac('sha256', key
 const KEY_CHECK_TEXT = 'suechi-blog protected fingerprints key check';
 
 /** Key check value: the HMAC of a fixed text, safe to publish. */
-export const keyCheck = (key: string) => keyedHash(key, KEY_CHECK_TEXT);
+export const keyWitness = (key: string) => keyedHash(key, KEY_CHECK_TEXT);
 
 /**
  * Fingerprints of every run of RUN words of `text`, or of one run in `every`

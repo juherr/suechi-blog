@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   fingerprintKey,
   htmlToText,
-  keyCheck,
+  keyWitness,
   keyedHash,
   RUN,
   shingleHashes,
@@ -49,9 +49,9 @@ describe('fingerprint', () => {
   });
 
   it('tells the key that made a file from any other key', () => {
-    expect(keyCheck(KEY)).toMatch(/^[0-9a-f]{64}$/);
-    expect(keyCheck(KEY)).toBe(keyCheck(KEY));
-    expect(keyCheck(KEY)).not.toBe(keyCheck(KEY.replace(/.$/, 'x')));
+    expect(keyWitness(KEY)).toMatch(/^[0-9a-f]{64}$/);
+    expect(keyWitness(KEY)).toBe(keyWitness(KEY));
+    expect(keyWitness(KEY)).not.toBe(keyWitness(KEY.replace(/.$/, 'x')));
   });
 
   it('reads the key from the environment, and refuses a short one', () => {
