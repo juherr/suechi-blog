@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { labelImageLinks } from '../../src/lib/entry-html';
+import { labelImageLinks, secureEmbeds } from '../../src/lib/entry-html';
 
 describe('labelImageLinks', () => {
   it('names a link to an image file that holds only an image without alt text', () => {
@@ -92,5 +92,24 @@ describe('labelImageLinks', () => {
         '<p><a aria-label="Agrandir la photo" href="/a.jpg"><img src="/a"></a><p><a aria-label="Agrandir la photo" href="/b.png">\n<img src="/b"></a>',
       );
     });
+  });
+});
+
+describe('secureEmbeds', () => {
+  it('loads YouTube and Deezer players over HTTPS, lazily, with a title', () => {
+    expect(secureEmbeds('<iframe src="http://www.youtube.com/embed/_OnM2v8fWzo" width="560" height="315">')).toBe(
+      '<iframe loading="lazy" title="Vidéo YouTube" src="https://www.youtube.com/embed/_OnM2v8fWzo" width="560" height="315">',
+    );
+    expect(secureEmbeds('<iframe src="http://www.deezer.com/fr/plugins/player?a=1&amp;b=2" height="308">')).toBe(
+      '<iframe loading="lazy" title="Lecteur Deezer" src="https://www.deezer.com/fr/plugins/player?a=1&amp;b=2" height="308">',
+    );
+  });
+
+  it('keeps an existing title and leaves other frames alone', () => {
+    expect(secureEmbeds('<iframe title="Ma playlist" src="https://www.deezer.com/x">')).toBe(
+      '<iframe loading="lazy" title="Ma playlist" src="https://www.deezer.com/x">',
+    );
+    const other = '<iframe src="http://example.com/x">';
+    expect(secureEmbeds(other)).toBe(other);
   });
 });

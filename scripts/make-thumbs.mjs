@@ -33,7 +33,7 @@ async function bestSource(path) {
   return (await exists(join(root, 'public', path))) ? path : null;
 }
 
-// "<post> <source>" per line, from the previous run (or the CI cache).
+// "<post> <source>" per line, from the previous local run (CI starts empty).
 const previous = new Map(
   (await readFile(sourcesFile, 'utf8').catch(() => ''))
     .split('\n')
