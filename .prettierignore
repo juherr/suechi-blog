@@ -1,0 +1,16 @@
+# Generated
+dist/
+.astro/
+.cache/
+node_modules/
+package-lock.json
+playwright-report/
+test-results/
+.lighthouseci/
+# Historical WordPress corpus and data extracted from the export: kept byte
+# for byte, reformatting them could change how a post renders.
+src/content/
+src/data/comments/
+src/data/terms.json
+src/data/thumbs.json
+public/
