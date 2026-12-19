@@ -1,8 +1,0 @@
-{
-  "/feed": "/rss.xml",
-  "/feed/": "/rss.xml",
-  "/rss/": "/rss.xml",
-  "/sitemap.xml": "/sitemap-index.xml",
-  "/sitemap_index.xml": "/sitemap-index.xml",
-  "/wp-sitemap.xml": "/sitemap-index.xml"
-}

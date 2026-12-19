@@ -6,9 +6,9 @@ Converted from https://blog.sue-chi.fr using its public REST API (https://blog.s
 
 - **Published posts and pages (405 posts, 3 pages).** As Markdown files with title, date, last update, slug, categories, tags, excerpt and featured image in the frontmatter. Blocks that don't convert cleanly are kept as HTML, not dropped.
 - **Images stored on your site (1421 images).** Downloaded into the project at the same /wp-content/uploads/ path and re-linked. Images hosted on another domain keep loading from there.
-- **Your URLs.** Every post and page is built at the path it has today. When a path can't be kept (plain ?p=123 links), the old URL gets a 301 redirect to the new one.
+- **Your URLs.** Every post and page is built at the path it has today. Plain `?p=123` and `?page_id=45` links are sent to the right post by the home page (GitHub Pages has no server-side redirects).
 - **Category and tag archives.** Rebuilt at their current paths, listing the posts in each.
-- **RSS feed and sitemap.** Generated on every build. The old /feed/ and sitemap addresses redirect to them.
+- **RSS feed and sitemap.** Generated on every build. The feed is also written at the old /feed/ address.
 
 ## What did not
 

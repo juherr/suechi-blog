@@ -10,7 +10,6 @@
     "build": "astro build",
     "dev": "astro dev",
     "preview": "astro preview",
-    "start": "node serve.mjs",
     "import:comments": "node scripts/extract-comments.mjs",
     "predev": "node scripts/make-thumbs.mjs",
     "prebuild": "node scripts/make-thumbs.mjs",
