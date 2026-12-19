@@ -148,7 +148,10 @@ jobs:
   deploy:
     name: Deploy to GitHub Pages
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    needs: quality-gate
+    # quality uploads the Pages artifact that this job publishes; quality-gate
+    # holds the result of every check. Both are named so that the dependency
+    # on the artifact is explicit.
+    needs: [quality, quality-gate]
     runs-on: ubuntu-latest
     # Only this job may publish.
     permissions:
