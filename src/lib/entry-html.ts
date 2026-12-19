@@ -82,6 +82,9 @@ const PLAYERS: Record<string, string> = {
   'www.deezer.com': 'Lecteur Deezer',
 };
 
+// Attribute of one start tag written as a string (the <iframe> tags matched below).
+const tagAttr = (tag: string, name: string) => tag.match(new RegExp(`\\s${name}="([^"]*)"`, 'i'))?.[1];
+
 /**
  * Embedded players of old posts (YouTube, Deezer): loads them over HTTPS,
  * which browsers require on an HTTPS site, only when they come into view,
@@ -90,7 +93,7 @@ const PLAYERS: Record<string, string> = {
  */
 export function secureEmbeds(html: string): string {
   return html.replace(/<iframe\s[^>]*>/gi, (tag) => {
-    const src = attr(tag, 'src');
+    const src = tagAttr(tag, 'src');
     if (!src) return tag;
     let url: URL;
     try {
@@ -101,8 +104,8 @@ export function secureEmbeds(html: string): string {
     const player = PLAYERS[url.hostname];
     if (!player) return tag;
     let out = tag.replace(/(\ssrc=")http:\/\//i, '$1https://');
-    if (attr(out, 'title') === undefined) out = out.replace(/^<iframe/i, `<iframe title="${player}"`);
-    if (attr(out, 'loading') === undefined) out = out.replace(/^<iframe/i, '<iframe loading="lazy"');
+    if (tagAttr(out, 'title') === undefined) out = out.replace(/^<iframe/i, `<iframe title="${player}"`);
+    if (tagAttr(out, 'loading') === undefined) out = out.replace(/^<iframe/i, '<iframe loading="lazy"');
     return out;
   });
 }
