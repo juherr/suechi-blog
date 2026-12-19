@@ -3,64 +3,80 @@
 // photo that links to an image file opens it full screen, with previous /
 // next among the photos of the same post.
 ---
+
 <div class="lightbox" role="dialog" aria-modal="true" aria-label="Photo" hidden>
   <figure>
     <img alt="" />
     <figcaption></figcaption>
   </figure>
-  <button class="lb-prev" type="button" aria-label="Photo précédente">‹</button>
-  <button class="lb-next" type="button" aria-label="Photo suivante">›</button>
-  <button class="lb-close" type="button" aria-label="Fermer">×</button>
+  <button class="lb-prev" type="button" aria-label="Photo précédente">
+    ‹
+  </button>
+  <button class="lb-next" type="button" aria-label="Photo suivante">
+    ›
+  </button>
+  <button class="lb-close" type="button" aria-label="Fermer">
+    ×
+  </button>
 </div>
 
 <script>
   const IMAGE = /\.(jpe?g|png|gif|webp)(\?.*)?$/i;
 
-  const box = document.querySelector<HTMLElement>('.lightbox')!;
-  const img = box.querySelector('img')!;
-  const caption = box.querySelector('figcaption')!;
-  const links = [...document.querySelectorAll<HTMLAnchorElement>('.entry-content a')].filter(
-    (a) => IMAGE.test(a.getAttribute('href') ?? '') && a.querySelector('img'),
-  );
-  let current = -1;
+  const box = document.querySelector<HTMLElement>('.lightbox');
+  const img = box?.querySelector('img');
+  const caption = box?.querySelector('figcaption');
+  if (box && img && caption) setUp(box, img, caption);
 
-  function show(index: number) {
-    current = (index + links.length) % links.length;
-    const link = links[current];
-    const thumb = link.querySelector('img');
-    img.src = link.href;
-    img.alt = thumb?.alt ?? '';
-    caption.textContent =
-      link.closest('.tiled-gallery-item, .wp-caption')?.querySelector('.tiled-gallery-caption, .wp-caption-text')?.textContent?.trim() ||
-      link.title || thumb?.title || '';
-    box.hidden = false;
-    box.classList.add('open');
-  }
-  function close() {
-    box.classList.remove('open');
-    box.hidden = true;
-    img.removeAttribute('src');
-    links[current]?.focus();
-  }
+  function setUp(box: HTMLElement, img: HTMLImageElement, caption: HTMLElement) {
+    const links = [...document.querySelectorAll<HTMLAnchorElement>('.entry-content a')].filter(
+      (a) => IMAGE.test(a.getAttribute('href') ?? '') && a.querySelector('img'),
+    );
+    let current = -1;
 
-  links.forEach((link, index) =>
-    link.addEventListener('click', (event) => {
-      if (event.metaKey || event.ctrlKey || event.shiftKey) return;
-      event.preventDefault();
-      show(index);
-    }),
-  );
-  box.querySelector('.lb-prev')!.addEventListener('click', () => show(current - 1));
-  box.querySelector('.lb-next')!.addEventListener('click', () => show(current + 1));
-  box.querySelector('.lb-close')!.addEventListener('click', close);
-  box.addEventListener('click', (event) => {
-    if (event.target === box) close();
-  });
-  addEventListener('keydown', (event) => {
-    if (box.hidden) return;
-    if (event.key === 'Escape') close();
-    if (event.key === 'ArrowLeft') show(current - 1);
-    if (event.key === 'ArrowRight') show(current + 1);
-  });
-  if (links.length < 2) box.querySelectorAll<HTMLElement>('.lb-prev, .lb-next').forEach((b) => (b.hidden = true));
+    function show(index: number) {
+      current = (index + links.length) % links.length;
+      const link = links[current];
+      const thumb = link.querySelector('img');
+      img.src = link.href;
+      img.alt = thumb?.alt ?? '';
+      caption.textContent =
+        link
+          .closest('.tiled-gallery-item, .wp-caption')
+          ?.querySelector('.tiled-gallery-caption, .wp-caption-text')
+          ?.textContent?.trim() ||
+        link.title ||
+        thumb?.title ||
+        '';
+      box.hidden = false;
+      box.classList.add('open');
+    }
+    function close() {
+      box.classList.remove('open');
+      box.hidden = true;
+      img.removeAttribute('src');
+      links[current]?.focus();
+    }
+
+    links.forEach((link, index) =>
+      link.addEventListener('click', (event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+        event.preventDefault();
+        show(index);
+      }),
+    );
+    box.querySelector('.lb-prev')?.addEventListener('click', () => show(current - 1));
+    box.querySelector('.lb-next')?.addEventListener('click', () => show(current + 1));
+    box.querySelector('.lb-close')?.addEventListener('click', close);
+    box.addEventListener('click', (event) => {
+      if (event.target === box) close();
+    });
+    addEventListener('keydown', (event) => {
+      if (box.hidden) return;
+      if (event.key === 'Escape') close();
+      if (event.key === 'ArrowLeft') show(current - 1);
+      if (event.key === 'ArrowRight') show(current + 1);
+    });
+    if (links.length < 2) box.querySelectorAll<HTMLElement>('.lb-prev, .lb-next').forEach((b) => (b.hidden = true));
+  }
 </script>

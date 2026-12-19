@@ -6,6 +6,7 @@ import { allPosts, paginate } from '../lib/content';
 
 const [first] = paginate(await allPosts(), '/');
 ---
+
 <Base permalink="/" bodyClass="home blog">
   <PostGrid posts={first.posts} older={first.older} />
 </Base>

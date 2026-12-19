@@ -13,10 +13,13 @@ interface Props {
 
 const { posts, heading, older, newer } = Astro.props;
 ---
+
 <div class="grid" data-infinite-grid>
   {heading && (
     <header class="page-header">
-      <h1 class="page-title">{heading.label} <span>{heading.value}</span></h1>
+      <h1 class="page-title">
+        {heading.label} <span>{heading.value}</span>
+      </h1>
     </header>
   )}
   {posts.map((post) => {
@@ -35,12 +38,22 @@ const { posts, heading, older, newer } = Astro.props;
   <nav id="nav-below" class="site-navigation paging-navigation" aria-label="Navigation des articles">
     {older && (
       <div class="nav-previous">
-        <a href={older}><span class="arrow" aria-hidden="true">←</span><span class="screen-reader-text">Articles plus anciens</span></a>
+        <a href={older}>
+          <span class="arrow" aria-hidden="true">
+            ←
+          </span>
+          <span class="screen-reader-text">Articles plus anciens</span>
+        </a>
       </div>
     )}
     {newer && (
       <div class="nav-next">
-        <a href={newer}><span class="arrow" aria-hidden="true">→</span><span class="screen-reader-text">Articles plus récents</span></a>
+        <a href={newer}>
+          <span class="arrow" aria-hidden="true">
+            →
+          </span>
+          <span class="screen-reader-text">Articles plus récents</span>
+        </a>
       </div>
     )}
   </nav>
@@ -72,7 +85,8 @@ const { posts, heading, older, newer } = Astro.props;
         const response = await fetch(next);
         if (!response.ok) throw new Error(String(response.status));
         const page = new DOMParser().parseFromString(await response.text(), 'text/html');
-        for (const post of page.querySelectorAll('[data-infinite-grid] > article')) grid.append(document.importNode(post, true));
+        for (const post of page.querySelectorAll('[data-infinite-grid] > article'))
+          grid.append(document.importNode(post, true));
         next = page.querySelector<HTMLElement>('[data-infinite-loader]')?.dataset.next;
         status.textContent = '';
         if (!next) {

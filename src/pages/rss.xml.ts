@@ -1,13 +1,14 @@
 import rss from '@astrojs/rss';
+import type { APIRoute } from 'astro';
 import site from '../data/site.json';
 import { allPosts } from '../lib/content';
 
-export async function GET(context) {
+export const GET: APIRoute = async (context) => {
   const posts = (await allPosts()).slice(0, 50);
   return rss({
     title: site.name,
     description: site.description || site.name,
-    site: context.site,
+    site: context.site ?? site.home,
     items: posts.map((post) => ({
       title: post.data.title,
       pubDate: post.data.date,
@@ -16,4 +17,4 @@ export async function GET(context) {
       categories: [...post.data.categories, ...post.data.tags],
     })),
   });
-}
+};

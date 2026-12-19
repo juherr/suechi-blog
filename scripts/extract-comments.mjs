@@ -64,8 +64,7 @@ for (const item of items) {
       authorUrl: text(c['wp:comment_author_url']).trim() || null,
       avatar: gravatarHash(text(c['wp:comment_author_email'])),
       // Flags replies written by the blog's own account.
-      isOwner:
-        Number(text(c['wp:comment_user_id'])) > 0 || /sue-chi\.fr/i.test(text(c['wp:comment_author_url'])),
+      isOwner: Number(text(c['wp:comment_user_id'])) > 0 || /sue-chi\.fr/i.test(text(c['wp:comment_author_url'])),
       date: toIso(text(c['wp:comment_date_gmt'])) ?? text(c['wp:comment_date']).replace(' ', 'T'),
       // Date and time as the blog displayed them, in its own time zone.
       localDate: text(c['wp:comment_date']).replace(' ', 'T'),
