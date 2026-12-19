@@ -45,7 +45,9 @@ const recipe = createHash('sha256')
   .slice(0, 16);
 
 // What a thumbnail depends on: the image path, its size and modification time
-// (a retouched photo keeps its name), and the recipe.
+// (a retouched photo keeps its name), and the recipe. A replaced image with
+// the same size and time is not seen; a content hash would catch it, but
+// would read every image at each build.
 async function fingerprint(source) {
   const info = await stat(join(root, 'public', source));
   return `${source}\t${info.size}:${Math.trunc(info.mtimeMs)}\t${recipe}`;
