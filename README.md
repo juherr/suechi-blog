@@ -27,7 +27,9 @@ npm run test:unit  # Vitest : commentaires, dates, pagination, liens d'images
 npm run build      # génère les vignettes, puis le site (échoue sans vignettes)
 npm run test:thumbs  # chaque vignette générée est affichée et présente dans dist/
 npm run test:html  # html-validate sur dist/ (voir ci-dessous)
+npm run test:seo   # indexation, sitemap, titres, descriptions, données structurées
 npm run test:e2e   # Playwright et axe (WCAG 2.2 AA), ordinateur et mobile
+npm run test:lighthouse  # budgets Lighthouse sur dist/ (pas dans verify, voir docs/seo.md)
 npm run audit      # npm audit, vulnérabilités hautes et critiques
 npm run format     # corrige la mise en forme
 ```
@@ -65,6 +67,12 @@ publié sur GitHub Pages (`.github/workflows/ci.yml`). Réglages à faire une fo
 - Chez l'hébergeur DNS : un enregistrement CNAME de ce domaine vers
   `juherr.github.io`.
 
+Tant que la variable `SITE_ENV` vaut `preproduction` (par défaut), chaque page
+demande aux moteurs de ne pas l'indexer. À la bascule DNS vers
+`blog.sue-chi.fr`, créer la variable de dépôt `SITE_ENV` = `production`
+(Settings > Secrets and variables > Actions > Variables) : procédure complète
+et suivi après migration dans [docs/seo.md](docs/seo.md).
+
 ## Contenu
 
 - Articles dans `src/content/posts/`, pages dans `src/content/pages/` : en-tête
@@ -91,7 +99,7 @@ Chacun reste désactivé tant que ses réglages sont vides.
   l'application https://github.com/apps/giscus installée. Les valeurs `repo`,
   `repoId`, `category` et `categoryId` sont données par https://giscus.app.
 - **GoatCounter** (statistiques de visite sans cookie) : code du site, la partie
-  avant `.goatcounter.com`.
+  avant `.goatcounter.com`. Actif seulement sur un build `SITE_ENV=production`.
 
 La recherche (Pagefind) ne demande aucun service : l'index est construit à
 chaque `npm run build`.
