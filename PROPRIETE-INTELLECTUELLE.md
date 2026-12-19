@@ -26,8 +26,9 @@ auteurs ; ils sont repris du blog d'origine, sans e-mail ni adresse IP.
 ## Code écrit pour ce site
 
 Composants, scripts, tests et configuration : tous droits réservés tant
-qu'aucune licence n'est choisie. Le choix d'une licence pour ce code est une
-décision de Julien ; si elle est prise, elle ne couvrira que ce code, jamais
+qu'aucune licence n'est choisie. Julien a décidé le 2026-12-19 de ne pas
+lui donner de licence pour l'instant. Le choix d'une licence reste sa
+décision ; si elle est prise, elle ne couvrira que ce code, jamais
 les contenus éditoriaux ni les photographies, et restera compatible avec la
 GPL de `spun.css`.
 
